@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Walkthrough } from "@/lib/content-schema";
 import { UI } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 import { StepPlayer } from "./StepPlayer";
-import { ISO_PARTS, isoScale } from "@/lib/walkthrough";
+import { ISO_PARTS, isoLayout } from "@/lib/walkthrough";
+import type { IsoLayout } from "@/lib/walkthrough";
 
 /** The scale of the isometric look for a walk-through, or undefined for the flat boxes. */
-function isoLook(path: string, walk: Walkthrough): number | undefined {
+function isoLook(path: string, walk: Walkthrough): IsoLayout | undefined {
   const slug = path.split("/")[2];
   if (!ISO_PARTS.has(slug)) return undefined;
-  return isoScale(walk) ?? undefined;
+  return isoLayout(walk) ?? undefined;
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -80,7 +81,9 @@ export function LazyStepPlayer({ path, sectionId, lang }: { path: string; sectio
     };
   }, [seen, path, attempt]);
 
-  if (walkthrough) return <StepPlayer walkthrough={walkthrough} sectionId={sectionId} lang={lang} look={isoLook(path, walkthrough)} />;
+  const look = useMemo(() => (walkthrough ? isoLook(path, walkthrough) : undefined), [path, walkthrough]);
+
+  if (walkthrough) return <StepPlayer walkthrough={walkthrough} sectionId={sectionId} lang={lang} look={look} />;
 
   return (
     <div
