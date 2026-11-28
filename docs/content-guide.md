@@ -411,6 +411,16 @@ section, and the build writes it to `walkthroughs/<slug>/<section id>.json`.
 The section loads that file when it is first shown, and the offline list saves
 it ([architecture](architecture.md#walk-throughs)).
 
+### The isometric look
+
+Every walk-through is drawn as solid objects on a floor tile (a laptop, hexagonal blocks, cylinders), with the name on a pill under each object and the step's second line on a pill over it. You write nothing for this: it is drawn from the same nodes, steps and positions.
+
+- `isoLayout()` in `src/lib/walkthrough.ts` picks the biggest object scale (1.6 down to 0.5) and, if it must, stretches the diagram down and pushes overlapping objects apart, so that in every step and in both languages the objects stay inside the diagram and clear of each other. `tests/iso-look.test.ts` checks it.
+- `ISO_PARTS` lists the Parts that use it. A walk-through for which no layout fits would keep the flat boxes; add a Part to the list when you add its first walk-through.
+- Box `kind` picks the object: `browser` is a laptop; `database`, `storage` and `file` are cylinders; `dns` and `server` are blocks with a mark on them; every other kind is a block with its icon standing above it. A `note` box stays flat.
+- The look is in `src/components/content/IsoNode.tsx` and the `.iso-*` rules in `src/app/globals.css`; the colors are the `--wk-*` variables.
+- Keys: left and right move between steps, R replays, Space pauses.
+
 ## Citations and sources
 
 ```json

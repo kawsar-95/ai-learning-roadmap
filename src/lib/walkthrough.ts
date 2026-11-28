@@ -191,65 +191,154 @@ export function findWalkthrough(topics: readonly WithWalkthroughs[], slug: strin
 }
 
 /** The Parts that draw their walk-throughs in the isometric look (where a walk-through fits it). Parts are added one at a time. */
-export const ISO_PARTS: ReadonlySet<string> = new Set(["system-design", "llm-fundamentals", "prompt-engineering", "context-engineering", "fine-tuning-roadmap", "rag-knowledge-systems", "agents-and-agentic-systems", "tool-use-and-integrations", "inference", "multimodal-engineering", "evaluation-engineering", "deploying-and-operating-ai-systems", "ai-engineering-book", "visual-learning-resources"]);
+export const ISO_PARTS: ReadonlySet<string> = new Set(["system-design", "llm-fundamentals", "prompt-engineering", "context-engineering", "fine-tuning-roadmap", "rag-knowledge-systems", "agents-and-agentic-systems", "tool-use-and-integrations", "inference", "multimodal-engineering", "evaluation-engineering", "deploying-and-operating-ai-systems", "ai-engineering-book", "visual-learning-resources", "ai-application-architecture", "cost-and-performance-optimization", "llmops-and-observability", "safety-security-and-guardrails"]);
 
 /** The scales an isometric object may be drawn at, from the biggest down. */
-export const ISO_SCALES = [1, 0.8, 0.65] as const;
+export const ISO_SCALES = [1.6, 1.3, 1, 0.8, 0.65, 0.5] as const;
+
+/** How much taller than its flat layout a diagram may grow to make room for isometric objects. */
+const ISO_STRETCH = [1, 1.2, 1.4, 1.65, 1.9] as const;
 
 /** Where an isometric object's name and second line sit, from the centre of its box, at a scale. */
 export function isoPillY(scale: number): { name: number; sub: number } {
-  return { name: Math.round(30 * scale + 18), sub: -Math.round(30 * scale + 16) };
+  const ps = isoPillScale(scale);
+  return { name: Math.round(28 * scale + 14 * ps), sub: -Math.round(28 * scale + 12 * ps) };
 }
 
-const isoPillW = (text: string) => Math.max(34, [...text].length * 6.6 + 18);
+/** How much bigger than the usual 11.5 px a name and a second line are drawn when the objects are big. */
+export function isoPillScale(scale: number): number {
+  return scale > 1 ? 1 + (scale - 1) * 0.6 : 1;
+}
+
+const isoPillW = (text: string, ps: number) => ps * Math.max(34, [...text].length * 6.6 + 18);
 
 /**
  * The room an isometric object takes at a scale: the floor tile, the name under it and the second
  * line over it. A box of kind `note` is drawn flat, so it keeps its own box.
  */
-function isoFootprint(box: Box, kind: WalkNodeKind, texts: string[], scale: number): Box {
-  if (kind === "note") return box;
+function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeKind, texts: string[], scale: number): Box {
+  if (kind === "note") return { x, y, w: boxW, h: NODE_H };
   const pills = isoPillY(scale);
-  const half = Math.max(42 * scale, ...texts.map((t) => isoPillW(t) / 2));
-  const top = box.y + (texts.length > 1 ? pills.sub - 10 : -34 * scale - 4);
-  const bottom = box.y + pills.name + 10;
-  return { x: box.x, y: (top + bottom) / 2, w: half * 2, h: bottom - top };
+  const ps = isoPillScale(scale);
+  const half = Math.max(42 * scale, ...texts.map((t) => isoPillW(t, ps) / 2));
+  const top = y + (texts.length > 1 ? pills.sub - 10 * ps : -34 * scale - 4);
+  const bottom = y + pills.name + 10 * ps;
+  return { x, y: (top + bottom) / 2, w: half * 2, h: bottom - top };
 }
 
+/** Where every box of an isometric walk-through stands, and how big the diagram and the objects are. */
+export type IsoLayout = {
+  scale: number;
+  height: number;
+  /** The place of a box in every step; `step:id` for a box a step moves, `id` for the rest. */
+  pos: Map<string, { x: number; y: number }>;
+};
+
+/** The place of a box in one step of an isometric layout. */
+export function isoAt(layout: IsoLayout, step: number, id: string): { x: number; y: number } | undefined {
+  return layout.pos.get(`${step}:${id}`) ?? layout.pos.get(id);
+}
+
+const AIR = 8;
+/** Empty space kept above and below the objects, so a pill never touches the edge of the diagram. */
+const EDGE = 6;
+
 /**
- * The biggest scale at which every step of a walk-through, in both languages, draws its isometric objects
- * inside the diagram and clear of each other; null when none does (the walk-through then keeps the flat boxes).
+ * Finds a scale, a height and a place for every box such that, in every step and in both languages, the
+ * isometric objects stay inside the diagram and clear of each other. It starts from the flat layout,
+ * stretches it down, and pushes overlapping objects apart. Null when nothing fits; the walk-through then
+ * keeps its flat boxes.
  */
-export function isoScale(w: Walkthrough): number | null {
+export function isoLayout(w: Walkthrough): IsoLayout | null {
   const byId = new Map(w.nodes.map((n) => [n.id, n]));
+  const widths = { en: nodeWidths(w, "en"), bn: nodeWidths(w, "bn") };
+  const moved = new Set<string>();
+  w.steps.forEach((step, i) => {
+    for (const s of step.show) if (s.x !== undefined || s.y !== undefined) moved.add(`${i}:${s.id}`);
+  });
   for (const scale of ISO_SCALES) {
-    let fits = true;
-    for (const lang of ["en", "bn"] as const) {
-      const widths = nodeWidths(w, lang);
-      for (const step of w.steps) {
-        const rects = step.show.flatMap((s) => {
+    for (const stretch of ISO_STRETCH) {
+      const height = Math.round(w.height * stretch);
+      const pos = new Map<string, { x: number; y: number }>();
+      for (const n of w.nodes) pos.set(n.id, { x: n.x, y: n.y * stretch });
+      w.steps.forEach((step, i) => {
+        for (const s of step.show) {
+          if (!moved.has(`${i}:${s.id}`)) continue;
+          const n = byId.get(s.id);
+          if (n) pos.set(`${i}:${s.id}`, { x: s.x ?? n.x, y: (s.y ?? n.y) * stretch });
+        }
+      });
+      const at = (i: number, id: string) => pos.get(`${i}:${id}`) ?? pos.get(id) as { x: number; y: number };
+      const rects = (i: number) =>
+        w.steps[i].show.flatMap((s) => {
           const n = byId.get(s.id);
           if (!n) return [];
-          const box = { x: s.x ?? n.x, y: s.y ?? n.y, w: widths.get(n.id) ?? 112, h: NODE_H };
-          const texts = [n.label[lang], ...(s.sub ? [s.sub[lang]] : [])];
-          return [isoFootprint(box, n.kind, texts, scale)];
+          const p = at(i, s.id);
+          const wide = Math.max(widths.en.get(n.id) ?? 112, widths.bn.get(n.id) ?? 112);
+          const texts = [n.label.en, n.label.bn, ...(s.sub ? [s.sub.en, s.sub.bn] : [])];
+          const subOnly = s.sub ? texts : texts.slice(0, 2);
+          const longest = [...subOnly].sort((a, b) => [...b].length - [...a].length)[0];
+          return [{ id: s.id, key: moved.has(`${i}:${s.id}`) ? `${i}:${s.id}` : s.id, p, r: isoFootprint(p.x, p.y, wide, n.kind, s.sub ? [longest, longest] : [longest], scale) }];
         });
-        for (const r of rects) {
-          if (r.y - r.h / 2 < 0 || r.y + r.h / 2 > w.height || r.x - r.w / 2 < -8 || r.x + r.w / 2 > w.width + 8) fits = false;
-        }
-        for (let i = 0; i < rects.length && fits; i++) {
-          for (let j = i + 1; j < rects.length; j++) {
-            const a = rects[i];
-            const b = rects[j];
-            // Keep 8 units of air between two objects, so a name never touches the next pill.
-            if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 8 && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + 8) fits = false;
+      for (let round = 0; round < 120; round++) {
+        let changed = false;
+        for (let i = 0; i < w.steps.length; i++) {
+          const rs = rects(i);
+          for (let a = 0; a < rs.length; a++) {
+            for (let b = a + 1; b < rs.length; b++) {
+              const A = rs[a];
+              const B = rs[b];
+              const ox = (A.r.w + B.r.w) / 2 + AIR - Math.abs(A.r.x - B.r.x);
+              const oy = (A.r.h + B.r.h) / 2 + AIR - Math.abs(A.r.y - B.r.y);
+              if (ox <= 0 || oy <= 0) continue;
+              changed = true;
+              const free = (r: (typeof rs)[number]) => !moved.has(r.key) || r.key.startsWith(`${i}:`);
+              const fa = free(A) ? 1 : 0;
+              const fb = free(B) ? 1 : 0;
+              const total = fa + fb || 1;
+              if (oy <= ox) {
+                const d = oy * (A.r.y <= B.r.y ? 1 : -1);
+                A.p.y -= (d * fa) / total;
+                B.p.y += (d * fb) / total;
+              } else {
+                const d = ox * (A.r.x <= B.r.x ? 1 : -1);
+                A.p.x -= (d * fa) / total;
+                B.p.x += (d * fb) / total;
+              }
+            }
+          }
+          for (const r of rs) {
+            const half = r.r.w / 2;
+            const above = r.p.y - r.r.y;
+            const lo = r.r.h / 2 - above;
+            const hi = height - r.r.h / 2 - above;
+            r.p.x = Math.min(w.width + 8 - half, Math.max(-8 + half, r.p.x));
+            r.p.y = Math.min(hi - EDGE, Math.max(lo + EDGE, r.p.y));
           }
         }
-        if (!fits) break;
+        if (!changed) break;
       }
-      if (!fits) break;
+      let fits = true;
+      for (let i = 0; i < w.steps.length && fits; i++) {
+        const rs = rects(i);
+        for (const { r } of rs) {
+          if (r.y - r.h / 2 < EDGE - 0.5 || r.y + r.h / 2 > height - EDGE + 0.5 || r.x - r.w / 2 < -8.5 || r.x + r.w / 2 > w.width + 8.5) fits = false;
+        }
+        for (let a = 0; a < rs.length && fits; a++) {
+          for (let b = a + 1; b < rs.length; b++) {
+            const A = rs[a].r;
+            const B = rs[b].r;
+            if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + AIR - 0.5 && Math.abs(A.y - B.y) < (A.h + B.h) / 2 + AIR - 0.5) fits = false;
+          }
+        }
+      }
+      if (fits) return { scale, height, pos };
     }
-    if (fits) return scale;
   }
   return null;
+}
+
+/** The scale an isometric walk-through is drawn at, or null when it keeps the flat boxes. */
+export function isoScale(w: Walkthrough): number | null {
+  return isoLayout(w)?.scale ?? null;
 }

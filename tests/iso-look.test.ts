@@ -25,10 +25,10 @@ const parts = readdirSync(dir)
   });
 const walks = parts.flatMap((p) => p.sections.flatMap((s) => (s.walkthrough ? [{ key: `${p.slug}#${s.id}`, walk: s.walkthrough }] : [])));
 
-test("the isometric look: the pilot fits at full size", () => {
+test("the isometric look: the pilot fits at full size or bigger", () => {
   const pilot = walks.find((w) => w.key === "system-design#s1");
   assert.ok(pilot);
-  assert.equal(isoScale(pilot.walk), 1);
+  assert.ok((isoScale(pilot.walk) ?? 0) >= 1);
 });
 
 test("the isometric look: the name sits under the object and the second line over it, closer at a smaller scale", () => {

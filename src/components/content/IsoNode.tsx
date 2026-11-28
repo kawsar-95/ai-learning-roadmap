@@ -1,7 +1,7 @@
 import type { WalkNode, WalkShow } from "@/lib/content-schema";
 import type { Lang } from "@/lib/i18n";
 import type { Box } from "@/lib/walkthrough";
-import { NODE_ROLE, isoPillY } from "@/lib/walkthrough";
+import { NODE_ROLE, isoPillScale, isoPillY } from "@/lib/walkthrough";
 import { Icon } from "./WalkIcon";
 
 /**
@@ -101,10 +101,10 @@ function Object3d({ kind }: { kind: WalkNode["kind"] }) {
 }
 
 /** A name or a second line on a pill. */
-function Pill({ x, y, text, kind }: { x: number; y: number; text: string; kind: "name" | "note" | "hot" | "warn" }) {
+function Pill({ x, y, text, kind, ps }: { x: number; y: number; text: string; kind: "name" | "note" | "hot" | "warn"; ps: number }) {
   const w = Math.max(34, [...text].length * 6.6 + 18);
   return (
-    <g className="iso-pill" data-kind={kind} transform={`translate(${x} ${y})`}>
+    <g className="iso-pill" data-kind={kind} transform={`translate(${x} ${y}) scale(${ps})`}>
       <rect x={-w / 2} y={-10} width={w} height={20} rx={10} />
       <text y={4}>{text}</text>
     </g>
@@ -113,6 +113,7 @@ function Pill({ x, y, text, kind }: { x: number; y: number; text: string; kind: 
 
 export function IsoNode({ node, show, box, lang, scale = 1 }: { node: WalkNode; show: WalkShow | undefined; box: Box; lang: Lang; scale?: number }) {
   const pills = isoPillY(scale);
+  const ps = isoPillScale(scale);
   const state = show?.state;
   const sub = show?.sub?.[lang];
   return (
@@ -130,8 +131,8 @@ export function IsoNode({ node, show, box, lang, scale = 1 }: { node: WalkNode; 
         <Floor />
         <Object3d kind={node.kind} />
       </g>
-      <Pill x={0} y={pills.name} text={node.label[lang]} kind="name" />
-      {sub && <Pill x={0} y={pills.sub} text={sub} kind={state === "warn" ? "warn" : state === "hot" ? "hot" : "note"} />}
+      <Pill x={0} y={pills.name} ps={ps} text={node.label[lang]} kind="name" />
+      {sub && <Pill x={0} y={pills.sub} ps={ps} text={sub} kind={state === "warn" ? "warn" : state === "hot" ? "hot" : "note"} />}
     </g>
   );
 }

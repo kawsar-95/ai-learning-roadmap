@@ -11,6 +11,7 @@ import {
   NODE_ROLE,
   changedValues,
   focusX,
+  isoAt,
   labelPads,
   linkEnds,
   localDigits,
@@ -19,7 +20,7 @@ import {
   valueText,
   walkUses,
 } from "@/lib/walkthrough";
-import type { Box } from "@/lib/walkthrough";
+import type { Box, IsoLayout } from "@/lib/walkthrough";
 import { Inline } from "./Inline";
 import { IsoNode } from "./IsoNode";
 import { Icon } from "./WalkIcon";
@@ -240,7 +241,7 @@ function Scene({
   label,
   look,
 }: {
-  look?: number;
+  look?: IsoLayout;
   walk: Walkthrough;
   step: WalkStep;
   lang: Lang;
@@ -248,7 +249,8 @@ function Scene({
   idBase: string;
   label: string;
 }) {
-  const scale = look ?? 1;
+  const scale = look?.scale ?? 1;
+  const stepIndex = walk.steps.indexOf(step);
   const widths = useMemo(() => nodeWidths(walk, lang), [walk, lang]);
   const shown = useMemo(() => new Map(step.show.map((s) => [s.id, s])), [step]);
   const boxes = useMemo(
@@ -256,10 +258,11 @@ function Scene({
       new Map<string, Box>(
         walk.nodes.map((n) => {
           const s = shown.get(n.id);
-          return [n.id, { x: s?.x ?? n.x, y: s?.y ?? n.y, w: widths.get(n.id) ?? 112, h: NODE_H }];
+          const place = look ? isoAt(look, stepIndex, n.id) : undefined;
+          return [n.id, { x: place?.x ?? s?.x ?? n.x, y: place?.y ?? s?.y ?? n.y, w: widths.get(n.id) ?? 112, h: NODE_H }];
         }),
       ),
-    [walk, shown, widths],
+    [walk, shown, widths, look, stepIndex],
   );
   // The boxes a line label has to keep clear of: the ones this step shows.
   const obstacles = useMemo(
@@ -284,7 +287,7 @@ function Scene({
   return (
     <svg
       ref={svgRef}
-      viewBox={`${-DIAGRAM_PAD} 0 ${walk.width + 2 * DIAGRAM_PAD} ${walk.height}`}
+      viewBox={`${-DIAGRAM_PAD} 0 ${walk.width + 2 * DIAGRAM_PAD} ${look?.height ?? walk.height}`}
       role="img"
       aria-label={label}
       className="block h-auto w-full min-w-[540px]"
@@ -309,7 +312,7 @@ function Scene({
           </marker>
         ))}
       </defs>
-      <rect x={-DIAGRAM_PAD} width={walk.width + 2 * DIAGRAM_PAD} height={walk.height} fill={`url(#${idBase}-lattice)`} />
+      <rect x={-DIAGRAM_PAD} width={walk.width + 2 * DIAGRAM_PAD} height={look?.height ?? walk.height} fill={`url(#${idBase}-lattice)`} />
       {step.links.map((link, i) => {
         if (!byId.has(link.from) || !byId.has(link.to)) return null;
         return <SceneLink key={`${link.from}-${link.to}-${i}`} link={link} from={meet(link.from)} to={meet(link.to)} lang={lang} markerId={markerId} obstacles={obstacles} />;
@@ -332,7 +335,7 @@ function Scene({
  * steps. Pause stops the dots. Readers who ask for reduced motion get the
  * same steps without dots or sliding boxes.
  */
-export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough: Walkthrough; sectionId: string; lang: Lang; look?: number }) {
+export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough: Walkthrough; sectionId: string; lang: Lang; look?: IsoLayout }) {
   const ui = UI[lang];
   const steps = walkthrough.steps;
   const [index, setIndex] = useState(0);
@@ -413,7 +416,14 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
     else if (event.key === "ArrowLeft") next = index - 1;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = steps.length - 1;
-    else return;
+    else if (event.key === "r" || event.key === "R") {
+      replay();
+      return;
+    } else if (event.key === " " && !(event.target instanceof HTMLButtonElement) && !(event.target instanceof HTMLInputElement)) {
+      event.preventDefault();
+      setPaused((p) => !p);
+      return;
+    } else return;
     event.preventDefault();
     go(next);
   }
