@@ -118,7 +118,7 @@
   --wk-measure: #e5e9f0;
 }
 
-/* The font variables (--font-crimson, --font-inter, --font-mono-jb,
+/* The font variables (--font-sofia, --font-mono-jb,
    --font-noto-bengali) come from next/font on <html>. */
 @theme inline {
   --color-bg: var(--bg);
@@ -152,10 +152,10 @@
      `xl` is not used. See Design rules in docs/architecture.md. */
   --radius-lg: 10px;
 
-  --font-display: var(--font-crimson), var(--font-noto-bengali), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter), var(--font-noto-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sofia), var(--font-noto-bengali), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-sofia), var(--font-noto-bengali), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), var(--font-noto-bengali), ui-monospace, SFMono-Regular, monospace;
-  --font-bengali: var(--font-noto-bengali), var(--font-inter), sans-serif;
+  --font-bengali: var(--font-noto-bengali), var(--font-sofia), sans-serif;
 }
 
 html {
@@ -166,7 +166,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-inter), var(--font-noto-bengali), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-sofia), var(--font-noto-bengali), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
