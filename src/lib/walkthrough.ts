@@ -216,7 +216,7 @@ const isoPillW = (text: string, ps: number) => ps * Math.max(34, [...text].lengt
  * The room an isometric object takes at a scale: the floor tile, the name under it and the second
  * line over it. A box of kind `note` is drawn flat, so it keeps its own box.
  */
-function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeKind, texts: string[], scale: number): Box {
+export function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeKind, texts: string[], scale: number): Box {
   if (kind === "note") return { x, y, w: boxW, h: NODE_H };
   const pills = isoPillY(scale);
   const ps = isoPillScale(scale);
@@ -329,6 +329,28 @@ export function isoLayout(w: Walkthrough): IsoLayout | null {
             const A = rs[a].r;
             const B = rs[b].r;
             if (Math.abs(A.x - B.x) < (A.w + B.w) / 2 + AIR - 0.5 && Math.abs(A.y - B.y) < (A.h + B.h) / 2 + AIR - 0.5) fits = false;
+          }
+        }
+      }
+      // A line label sits mid-line; it must not land on an object or on its name pill.
+      for (let i = 0; i < w.steps.length && fits; i++) {
+        const rs = rects(i);
+        const byKey = new Map(rs.map((r) => [r.id, r]));
+        for (const link of w.steps[i].links) {
+          const a = byKey.get(link.from);
+          const b = byKey.get(link.to);
+          if (!link.label || !a || !b) continue;
+          for (const lang of ["en", "bn"] as const) {
+            const text = link.label[lang];
+            if (!text) continue;
+            const lw = [...text].length * 6.8 + 12;
+            const cx = (a.p.x + b.p.x) / 2;
+            const cy = (a.p.y + b.p.y) / 2 - 12;
+            for (const o of rs) {
+              if (o === a || o === b) {
+                if (Math.abs(o.r.x - cx) < o.r.w / 2 + lw / 2 && Math.abs(o.r.y - cy) < o.r.h / 2 + 8) fits = false;
+              } else if (Math.abs(o.r.x - cx) < o.r.w / 2 + lw / 2 && Math.abs(o.r.y - cy) < o.r.h / 2 + 8) fits = false;
+            }
           }
         }
       }

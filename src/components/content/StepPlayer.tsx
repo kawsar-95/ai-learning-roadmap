@@ -12,6 +12,7 @@ import {
   changedValues,
   focusX,
   isoAt,
+  isoFootprint,
   labelPads,
   linkEnds,
   localDigits,
@@ -269,9 +270,12 @@ function Scene({
     () =>
       walk.nodes.flatMap((n) => {
         const b = boxes.get(n.id);
-        return b && shown.has(n.id) ? [b] : [];
+        if (!b || !shown.has(n.id)) return [];
+        if (!look || n.kind === "note") return [b];
+        const texts = [n.label[lang], ...(shown.get(n.id)?.sub ? [shown.get(n.id)!.sub![lang]] : [])];
+        return [isoFootprint(b.x, b.y, b.w, n.kind, texts.length > 1 ? [texts[0], texts[1]] : [texts[0]], look.scale)];
       }),
-    [walk, boxes, shown],
+    [walk, boxes, shown, look, lang],
   );
   const byIdEarly = new Map(walk.nodes.map((n) => [n.id, n]));
   const at = (id: string): Box => boxes.get(id) ?? { x: 0, y: 0, w: 112, h: NODE_H };
