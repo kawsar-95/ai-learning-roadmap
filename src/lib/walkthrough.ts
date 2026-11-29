@@ -197,7 +197,7 @@ export const ISO_PARTS: ReadonlySet<string> = new Set(["system-design", "llm-fun
 export const ISO_SCALES = [1.6, 1.3, 1, 0.8, 0.65, 0.5] as const;
 
 /** How much taller than its flat layout a diagram may grow to make room for isometric objects. */
-const ISO_STRETCH = [1, 1.2, 1.4, 1.65, 1.9] as const;
+const ISO_STRETCH = [1, 1.2, 1.4, 1.65, 1.9, 2.2] as const;
 
 /** Where an isometric object's name and second line sit, from the centre of its box, at a scale. */
 export function isoPillY(scale: number): { name: number; sub: number } {
@@ -239,7 +239,7 @@ export function isoAt(layout: IsoLayout, step: number, id: string): { x: number;
   return layout.pos.get(`${step}:${id}`) ?? layout.pos.get(id);
 }
 
-const AIR = 8;
+const AIR = 26;
 /** Empty space kept above and below the objects, so a pill never touches the edge of the diagram. */
 const EDGE = 6;
 
