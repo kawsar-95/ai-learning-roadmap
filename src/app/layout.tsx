@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Crimson_Pro, Inter, JetBrains_Mono, Noto_Sans_Bengali } from "next/font/google";
+import { JetBrains_Mono, Noto_Sans_Bengali, Sofia_Sans } from "next/font/google";
 import "./globals.css";
 import { initScript } from "@/lib/init-script";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-const crimson = Crimson_Pro({
-  variable: "--font-crimson",
+const sofia = Sofia_Sans({
+  variable: "--font-sofia",
   subsets: ["latin"],
   display: "swap",
   style: ["normal", "italic"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -64,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${crimson.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoBengali.variable} h-full antialiased`}
+      className={`${sofia.variable} ${jetbrainsMono.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <head>
         {/* One script for the theme, the side columns, and the language, so
