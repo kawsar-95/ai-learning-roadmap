@@ -69,6 +69,83 @@ export function linkEnds(a: Box, b: Box, gap = 6): { x1: number; y1: number; x2:
   return { x1: r(ax + ux * gap), y1: r(ay + uy * gap), x2: r(bx - ux * gap), y2: r(by - uy * gap) };
 }
 
+/** Where a line meets something: its middle, and the point where a line from that middle towards (tx, ty) leaves it. */
+export type LinkAnchor = { cx: number; cy: number; gap: number; exit: (tx: number, ty: number) => [number, number] };
+
+/** The anchor of a flat box: its middle, and its edge. */
+export function boxAnchor(box: Box): LinkAnchor {
+  return { cx: box.x, cy: box.y, gap: 6, exit: (tx, ty) => boxExit(box, tx, ty) };
+}
+
+/**
+ * Whether a point is on an isometric object drawn at (x, y): the floor tile with its two sides, or the
+ * block that stands on it. Same numbers as IsoNode (the tile is 42 wide, the object group is lowered 6 units).
+ */
+function onIsoObject(x: number, y: number, scale: number, px: number, py: number): boolean {
+  const gx = (px - x) / scale;
+  const gy = (py - y - 6 * scale) / scale;
+  const tile = Math.abs(gx) / 42 + Math.abs(gy) / 21 <= 1 || (Math.abs(gx) / 42 + Math.abs(gy - 7) / 21 <= 1 && gy > 0);
+  const body = Math.abs(gx) <= 26 && gy >= -36 && gy <= 17;
+  return tile || body;
+}
+
+/** The anchor of a block: its outline is a hexagon, 22 units to each side and 24 up and down, at a size. */
+export function blockAnchor(x: number, y: number, scale: number): LinkAnchor {
+  const k = blockK(scale);
+  const inside = (px: number, py: number) => {
+    const ax = Math.abs(px - x) / k;
+    const ay = Math.abs(py - y) / k;
+    return ax <= 22 && ay <= 24 - (12 / 22) * ax;
+  };
+  return {
+    cx: x,
+    cy: y,
+    gap: 3,
+    exit: (tx, ty) => {
+      const len = Math.hypot(tx - x, ty - y);
+      if (len === 0) return [x, y];
+      const ux = (tx - x) / len;
+      const uy = (ty - y) / len;
+      let d = 0;
+      while (d < len && d < 200 && inside(x + ux * (d + 0.5), y + uy * (d + 0.5))) d += 0.5;
+      return [x + ux * d, y + uy * d];
+    },
+  };
+}
+
+/** The anchor of an isometric object: its middle is the middle of the object, and a line leaves it at the object's outline, not at the corner of a box around it. */
+export function isoAnchor(x: number, y: number, scale: number): LinkAnchor {
+  const cx = x;
+  const cy = y + 6 * scale;
+  return {
+    cx,
+    cy,
+    gap: 3,
+    exit: (tx, ty) => {
+      const len = Math.hypot(tx - cx, ty - cy);
+      if (len === 0) return [cx, cy];
+      const ux = (tx - cx) / len;
+      const uy = (ty - cy) / len;
+      let d = 0;
+      // Walk out from the middle until the line is off the object (the object is under 120 units across).
+      while (d < len && d < 120 && onIsoObject(x, y, scale, cx + ux * (d + 0.5), cy + uy * (d + 0.5))) d += 0.5;
+      return [cx + ux * d, cy + uy * d];
+    },
+  };
+}
+
+/** The ends of a line between two anchors, each end clear of its anchor by that anchor's `gap`. */
+export function anchorEnds(a: LinkAnchor, b: LinkAnchor): { x1: number; y1: number; x2: number; y2: number } {
+  const [ax, ay] = a.exit(b.cx, b.cy);
+  const [bx, by] = b.exit(a.cx, a.cy);
+  const len = Math.hypot(bx - ax, by - ay);
+  const r = (n: number) => Math.round(n * 10) / 10;
+  if (len <= (a.gap + b.gap) * 2) return { x1: r(ax), y1: r(ay), x2: r(bx), y2: r(by) };
+  const ux = (bx - ax) / len;
+  const uy = (by - ay) / len;
+  return { x1: r(ax + ux * a.gap), y1: r(ay + uy * a.gap), x2: r(bx - ux * b.gap), y2: r(by - uy * b.gap) };
+}
+
 /**
  * The middle, in diagram units, of the boxes a step is about (hot or warn),
  * or null when it marks none. A narrow screen scrolls the diagram to it.
@@ -193,6 +270,11 @@ export function findWalkthrough(topics: readonly WithWalkthroughs[], slug: strin
 /** The Parts that draw their walk-throughs in the isometric look (where a walk-through fits it). Parts are added one at a time. */
 export const ISO_PARTS: ReadonlySet<string> = new Set(["system-design", "llm-fundamentals", "prompt-engineering", "context-engineering", "fine-tuning-roadmap", "rag-knowledge-systems", "agents-and-agentic-systems", "tool-use-and-integrations", "inference", "multimodal-engineering", "evaluation-engineering", "deploying-and-operating-ai-systems", "ai-engineering-book", "visual-learning-resources", "ai-application-architecture", "cost-and-performance-optimization", "llmops-and-observability", "safety-security-and-guardrails"]);
 
+/** The size of a block, in units of its drawing (22 units half-width), at an isometric scale. */
+export function blockK(scale: number): number {
+  return Math.round(scale * 1.7 * 100) / 100;
+}
+
 /** The scales an isometric object may be drawn at, from the biggest down. */
 export const ISO_SCALES = [1.6, 1.3, 1, 0.8, 0.65, 0.5] as const;
 
@@ -216,8 +298,16 @@ const isoPillW = (text: string, ps: number) => ps * Math.max(34, [...text].lengt
  * The room an isometric object takes at a scale: the floor tile, the name under it and the second
  * line over it. A box of kind `note` is drawn flat, so it keeps its own box.
  */
-export function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeKind, texts: string[], scale: number): Box {
+export function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeKind, texts: string[], scale: number, block = false): Box {
   if (kind === "note") return { x, y, w: boxW, h: NODE_H };
+  if (block) {
+    // A block carries its name, so only the second line adds a pill, over the block.
+    const k = blockK(scale);
+    const half = Math.max(22 * k, texts.length > 1 ? isoPillW(texts[1], 1) / 2 : 0);
+    const top = y - 24 * k - (texts.length > 1 ? 28 : 0);
+    const bottom = y + 24 * k;
+    return { x, y: (top + bottom) / 2, w: half * 2, h: bottom - top };
+  }
   const pills = isoPillY(scale);
   const ps = isoPillScale(scale);
   const half = Math.max(42 * scale, ...texts.map((t) => isoPillW(t, ps) / 2));
@@ -230,6 +320,8 @@ export function isoFootprint(x: number, y: number, boxW: number, kind: WalkNodeK
 export type IsoLayout = {
   scale: number;
   height: number;
+  /** Whether the objects are big blocks with their name on them. */
+  block: boolean;
   /** The place of a box in every step; `step:id` for a box a step moves, `id` for the rest. */
   pos: Map<string, { x: number; y: number }>;
 };
@@ -249,7 +341,7 @@ const EDGE = 6;
  * stretches it down, and pushes overlapping objects apart. Null when nothing fits; the walk-through then
  * keeps its flat boxes.
  */
-export function isoLayout(w: Walkthrough): IsoLayout | null {
+export function isoLayout(w: Walkthrough, block = false): IsoLayout | null {
   const byId = new Map(w.nodes.map((n) => [n.id, n]));
   const widths = { en: nodeWidths(w, "en"), bn: nodeWidths(w, "bn") };
   const moved = new Set<string>();
@@ -278,7 +370,7 @@ export function isoLayout(w: Walkthrough): IsoLayout | null {
           const texts = [n.label.en, n.label.bn, ...(s.sub ? [s.sub.en, s.sub.bn] : [])];
           const subOnly = s.sub ? texts : texts.slice(0, 2);
           const longest = [...subOnly].sort((a, b) => [...b].length - [...a].length)[0];
-          return [{ id: s.id, key: moved.has(`${i}:${s.id}`) ? `${i}:${s.id}` : s.id, p, r: isoFootprint(p.x, p.y, wide, n.kind, s.sub ? [longest, longest] : [longest], scale) }];
+          return [{ id: s.id, key: moved.has(`${i}:${s.id}`) ? `${i}:${s.id}` : s.id, p, r: isoFootprint(p.x, p.y, wide, n.kind, s.sub ? [longest, longest] : [longest], scale, block) }];
         });
       for (let round = 0; round < 120; round++) {
         let changed = false;
@@ -354,7 +446,7 @@ export function isoLayout(w: Walkthrough): IsoLayout | null {
           }
         }
       }
-      if (fits) return { scale, height, pos };
+      if (fits) return { scale, height, block, pos };
     }
   }
   return null;

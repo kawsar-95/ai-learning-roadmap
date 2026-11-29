@@ -12,7 +12,8 @@ import type { IsoLayout } from "@/lib/walkthrough";
 function isoLook(path: string, walk: Walkthrough): IsoLayout | undefined {
   const slug = path.split("/")[2];
   if (!ISO_PARTS.has(slug)) return undefined;
-  return isoLayout(walk) ?? undefined;
+  // Big blocks with the name on them; a diagram that does not fit as blocks keeps the objects on floor tiles.
+  return isoLayout(walk, true) ?? isoLayout(walk) ?? undefined;
 }
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

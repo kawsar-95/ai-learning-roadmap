@@ -427,6 +427,39 @@ html {
 
 .wk-card {
   border: 1.5px solid var(--wk-soft);
+  container-type: inline-size;
+}
+/* The stage and its explanation: one column in a narrow card, side by side in a wide one (the expanded card). */
+.wk-split {
+  display: block;
+}
+@container (min-width: 880px) {
+  .wk-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .wk-split .wk-panel {
+    margin-top: 12px;
+  }
+  .wk-side {
+    position: sticky;
+    top: 0;
+  }
+}
+.wk-card[data-expanded] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: auto;
+  border-radius: 0;
+  border-width: 0;
+  background: var(--color-bg-raised);
+  padding: 20px 28px 28px;
+}
+.wk-card[data-expanded] .wk-frame svg {
+  min-width: 0;
 }
 .wk-frame {
   background: var(--wk-canvas);
@@ -917,6 +950,51 @@ a[data-online-only] { opacity: 0.55; }
 }
 .iso-node[data-state="warn"] .iso-top {
   fill: var(--wk-red);
+}
+/* Big blocks with the name on them (BLOCK_WALKS): glossy faces in the role color, a dark edge. */
+.iso-block .blk-l {
+  fill: color-mix(in srgb, var(--role) 92%, var(--wk-ink));
+}
+.iso-block .blk-r {
+  fill: color-mix(in srgb, var(--role) 78%, var(--wk-ink));
+}
+.iso-block .blk-top {
+  fill: color-mix(in srgb, var(--role) 55%, #fff);
+}
+.iso-block .blk-rim {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.85;
+  stroke-width: 1.1px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.iso-block {
+  filter: drop-shadow(0 4px 3px color-mix(in srgb, var(--wk-ink) 28%, transparent));
+}
+.iso-block .blk-shine {
+  pointer-events: none;
+}
+.iso-block .blk-edge {
+  fill: none;
+  stroke: var(--wk-ink);
+  stroke-width: 0.7px;
+  stroke-linejoin: round;
+}
+.iso-block[data-state="warn"] .blk-top {
+  fill: var(--wk-red);
+}
+.iso-block .blk-icon {
+  color: var(--wk-ink);
+}
+.iso-block .blk-name {
+  font-family: var(--wk-mono);
+  font-weight: 700;
+  fill: var(--wk-ink);
+  stroke: color-mix(in srgb, #fff 80%, transparent);
+  stroke-width: 2.4px;
+  paint-order: stroke;
+  stroke-linejoin: round;
 }
 .iso-pill rect {
   fill: var(--wk-paper);

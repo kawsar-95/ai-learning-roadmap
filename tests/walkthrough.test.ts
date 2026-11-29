@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { WALK_NODE_KINDS } from "../src/lib/content-schema.ts";
 import type { TopicFile, Walkthrough } from "../src/lib/content-schema.ts";
 import { attachWalkthroughs } from "../src/lib/walkthrough-files.ts";
-import { NODE_H, NODE_ROLE, boxExit, boxWidth, changedValues, findWalkthrough, focusX, labelPads, linkEnds, localDigits, nodeWidths, roundedRectPath, valueText, walkUses, walkthroughParams, walkthroughPath } from "../src/lib/walkthrough.ts";
+import { NODE_H, NODE_ROLE, anchorEnds, boxAnchor, boxExit, isoAnchor, boxWidth, changedValues, findWalkthrough, focusX, labelPads, linkEnds, localDigits, nodeWidths, roundedRectPath, valueText, walkUses, walkthroughParams, walkthroughPath } from "../src/lib/walkthrough.ts";
 
 test("localDigits writes Bangla digits on the Bangla site only", () => {
   assert.equal(localDigits("1,085 ms", "bn"), "১,০৮৫ ms");
@@ -35,6 +35,25 @@ test("boxExit and linkEnds stop at the edges of the boxes", () => {
   const ends = linkEnds(a, c);
   assert.equal(ends.x1, 160);
   assert.equal(ends.x2, 160);
+});
+
+test("a line ends on the outline of an isometric object, not at a box around it", () => {
+  const scale = 1.3;
+  const a = isoAnchor(100, 300, scale);
+  const b = isoAnchor(400, 100, scale);
+  const { x1, y1, x2, y2 } = anchorEnds(a, b);
+  // Each end is a few units off the object along the line between the two middles, so it is not far from the object.
+  const gapA = Math.hypot(x1 - a.cx, y1 - a.cy);
+  const gapB = Math.hypot(x2 - b.cx, y2 - b.cy);
+  const [ex, ey] = a.exit(b.cx, b.cy);
+  assert.ok(Math.abs(Math.hypot(x1 - ex, y1 - ey) - 3) < 0.2);
+  assert.ok(gapA > 20 * scale && gapA < 60 * scale);
+  assert.ok(gapB > 20 * scale && gapB < 60 * scale);
+  // Straight right: the line leaves at the tile's point (42 units, scaled).
+  assert.ok(Math.abs(isoAnchor(0, 0, 1).exit(200, 6)[0] - 42) <= 0.5);
+  // A flat box keeps its old ends.
+  const f = { x: 100, y: 100, w: 120, h: 56 };
+  assert.deepEqual(anchorEnds(boxAnchor(f), boxAnchor({ ...f, x: 400 })), { x1: 166, y1: 100, x2: 334, y2: 100 });
 });
 
 test("changedValues marks only the readouts that changed since the step before", () => {
