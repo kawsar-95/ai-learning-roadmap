@@ -23,7 +23,7 @@ function MenuButtonPlaceholder() {
 }
 
 const NAV_LINK =
-  "rounded-md px-3 py-1.5 text-[15px] font-medium text-text-dim no-underline transition-colors hover:bg-bg-raised-2 hover:text-text";
+  "rounded-lg border-2 border-transparent px-3 py-1.5 font-mono text-[14px] font-medium text-text-dim no-underline transition-colors hover:border-[var(--wk-ink)] hover:bg-[var(--wk-paper)] hover:text-text";
 
 /**
  * The sticky 64px top bar: the menu button (below `lg`), the logo, the
@@ -55,7 +55,7 @@ export function SiteHeader({
         <Link href={homeHref(lang)} className="flex min-w-0 items-center gap-2.5 text-text no-underline pointer-coarse:min-h-11">
           <span
             aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent font-display text-[17px] font-semibold leading-none text-on-accent shadow-card"
+            className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-[var(--wk-ink)] bg-accent font-display text-[17px] font-semibold leading-none text-on-accent shadow-[2px_2.5px_0_var(--wk-shadow)]"
           >
             Ai
           </span>
