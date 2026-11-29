@@ -11,17 +11,20 @@ import {
   NODE_ROLE,
   changedValues,
   focusX,
+  anchorEnds,
+  blockAnchor,
+  boxAnchor,
+  isoAnchor,
   isoAt,
   isoFootprint,
   labelPads,
-  linkEnds,
   localDigits,
   nodeWidths,
   roundedRectPath,
   valueText,
   walkUses,
 } from "@/lib/walkthrough";
-import type { Box, IsoLayout } from "@/lib/walkthrough";
+import type { Box, IsoLayout, LinkAnchor } from "@/lib/walkthrough";
 import { Inline } from "./Inline";
 import { IsoNode } from "./IsoNode";
 import { Icon } from "./WalkIcon";
@@ -203,13 +206,13 @@ function SceneLink({
   obstacles,
 }: {
   link: WalkLink;
-  from: Box;
-  to: Box;
+  from: LinkAnchor;
+  to: LinkAnchor;
   lang: Lang;
   markerId: (state: string) => string;
   obstacles: Box[];
 }) {
-  const { x1, y1, x2, y2 } = linkEnds(from, to);
+  const { x1, y1, x2, y2 } = anchorEnds(from, to);
   const forward = `M${x1} ${y1} L${x2} ${y2}`;
   const backward = `M${x2} ${y2} L${x1} ${y1}`;
   const state = link.state ?? "plain";
@@ -273,18 +276,18 @@ function Scene({
         if (!b || !shown.has(n.id)) return [];
         if (!look || n.kind === "note") return [b];
         const texts = [n.label[lang], ...(shown.get(n.id)?.sub ? [shown.get(n.id)!.sub![lang]] : [])];
-        return [isoFootprint(b.x, b.y, b.w, n.kind, texts.length > 1 ? [texts[0], texts[1]] : [texts[0]], look.scale)];
+        return [isoFootprint(b.x, b.y, b.w, n.kind, texts.length > 1 ? [texts[0], texts[1]] : [texts[0]], look.scale, look.block)];
       }),
     [walk, boxes, shown, look, lang],
   );
   const byIdEarly = new Map(walk.nodes.map((n) => [n.id, n]));
   const at = (id: string): Box => boxes.get(id) ?? { x: 0, y: 0, w: 112, h: NODE_H };
-  // Where a line meets a box: an isometric object is smaller than its box, so the line runs up to the object.
-  const meet = (id: string): Box => {
+  // Where a line meets a box: an isometric object is smaller than its box and not square, so the line runs up to the outline of the object.
+  const meet = (id: string): LinkAnchor => {
     const b = at(id);
     const kind = byIdEarly.get(id)?.kind;
-    if (look === undefined || kind === undefined || kind === "note") return b;
-    return { x: b.x, y: b.y - 4 * scale, w: 84 * scale + 8, h: 64 * scale };
+    if (look === undefined || kind === undefined || kind === "note") return boxAnchor(b);
+    return look.block ? blockAnchor(b.x, b.y, scale) : isoAnchor(b.x, b.y, scale);
   };
   const byId = new Map(walk.nodes.map((n) => [n.id, n]));
   const markerId = (state: string) => `${idBase}-arrow-${state}`;
@@ -300,6 +303,10 @@ function Scene({
         <pattern id={`${idBase}-lattice`} width="48" height="24" patternUnits="userSpaceOnUse">
           <path className="wk-lattice" d={look !== undefined ? "M0 12 48 0M0 12 48 24M0 0V24" : "M0 0L48 24M0 24L48 0"} />
         </pattern>
+        <linearGradient id={`${idBase}-gloss`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0.08" />
+        </linearGradient>
         {(["plain", "dim", "hot", "warn"] as const).map((state) => (
           <marker
             key={state}
@@ -323,7 +330,7 @@ function Scene({
       })}
       {walk.nodes.map((node) => (
         look !== undefined && node.kind !== "note" ? (
-          <IsoNode key={node.id} node={node} show={shown.get(node.id)} box={at(node.id)} lang={lang} scale={scale} />
+          <IsoNode key={node.id} node={node} show={shown.get(node.id)} box={at(node.id)} lang={lang} scale={scale} block={look.block} glossId={`${idBase}-gloss`} />
         ) : (
           <SceneNode key={node.id} node={node} show={shown.get(node.id)} box={at(node.id)} lang={lang} />
         )
@@ -344,6 +351,7 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
   const steps = walkthrough.steps;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLOListElement>(null);
@@ -408,6 +416,21 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
     return () => observer?.disconnect();
   }, [index, steps, walkthrough]);
 
+  // Expanded: the card fills the screen so the stage and the explanation stand side by side. Esc closes it; the page does not scroll behind it.
+  useEffect(() => {
+    if (!expanded) return;
+    const close = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", close);
+    return () => {
+      document.body.style.overflow = before;
+      window.removeEventListener("keydown", close);
+    };
+  }, [expanded]);
+
   const replay = () => {
     svgRef.current?.setCurrentTime(0);
     setPaused(false);
@@ -441,6 +464,7 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
       aria-labelledby={headingId}
       onKeyDown={onKeyDown}
       lang={lang}
+      data-expanded={expanded ? "" : undefined}
       className={"wk-card rounded-2xl bg-bg-raised px-4 py-4 sm:px-5 sm:py-5 " + (bangla ? "font-bengali" : "")}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -450,14 +474,20 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
           </h3>
           <span className={`wk-stepchip ${label}`}>{ui.walkStepOf(index + 1, steps.length)}</span>
         </div>
-        <div className="flex gap-1.5 motion-reduce:hidden">
-          <button type="button" onClick={replay} className={toolButton}>
+        <div className="flex gap-1.5">
+          <button type="button" onClick={() => setExpanded((e) => !e)} aria-pressed={expanded} className={toolButton}>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              {expanded ? <path d="M8 3v5H3M12 17v-5h5" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M3 8V3h5M17 12v5h-5" strokeLinecap="round" strokeLinejoin="round" />}
+            </svg>
+            {expanded ? ui.walkCollapse : ui.walkExpand}
+          </button>
+          <button type="button" onClick={replay} className={toolButton + " motion-reduce:hidden"}>
             <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M4 10a6 6 0 1 0 2-4.5M4 3.5V6h2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {ui.walkReplay}
           </button>
-          <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className={toolButton}>
+          <button type="button" onClick={() => setPaused((p) => !p)} aria-pressed={paused} className={toolButton + " motion-reduce:hidden"}>
             <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden>
               {paused ? <path d="M6 4.5v11l9-5.5z" /> : <path d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z" />}
             </svg>
@@ -466,6 +496,8 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
         </div>
       </div>
 
+      <div className="wk-split">
+      <div className="wk-stage min-w-0">
       {walkthrough.metrics.length > 0 && (
         <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-2">
           {walkthrough.metrics.map((metric, i) => {
@@ -516,6 +548,8 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
         )}
       </p>
 
+      </div>
+      <div className="wk-side min-w-0">
       <p aria-live="polite" className="sr-only">
         {ui.walkStepOf(index + 1, steps.length)}: {text.title}
       </p>
@@ -559,6 +593,9 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
             </ul>
           </div>
         )}
+      </div>
+
+      </div>
       </div>
 
       <div className="wk-nav mt-5 pt-4">

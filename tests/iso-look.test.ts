@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import type { TopicFile } from "../src/lib/content-schema.ts";
 import { attachWalkthroughs } from "../src/lib/walkthrough-files.ts";
-import { ISO_SCALES, isoPillY, isoScale } from "../src/lib/walkthrough.ts";
+import { ISO_SCALES, blockAnchor, blockK, isoLayout, isoPillY, isoScale } from "../src/lib/walkthrough.ts";
 
 const dir = new URL("../src/content/", import.meta.url);
 const ownDir = new URL("walkthroughs/", dir);
@@ -44,4 +44,17 @@ test("the isometric look: every scale it picks is one of the allowed scales", ()
     const s = isoScale(walk);
     assert.ok(s === null || (ISO_SCALES as readonly number[]).includes(s), key);
   }
+});
+
+test("the block look: every walk-through fits as big blocks, and a line ends on the outline of a block", () => {
+  for (const { key, walk } of walks) {
+    const layout = isoLayout(walk, true);
+    assert.ok(layout?.block, `${key} fits as blocks`);
+  }
+  const a = blockAnchor(0, 0, 1);
+  const k = blockK(1);
+  const [x] = a.exit(500, 0);
+  assert.ok(Math.abs(x - 22 * k) <= 0.6);
+  const [, y] = a.exit(0, 500);
+  assert.ok(Math.abs(y - 24 * k) <= 0.6);
 });

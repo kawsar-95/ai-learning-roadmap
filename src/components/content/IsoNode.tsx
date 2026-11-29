@@ -1,7 +1,7 @@
 import type { WalkNode, WalkShow } from "@/lib/content-schema";
 import type { Lang } from "@/lib/i18n";
 import type { Box } from "@/lib/walkthrough";
-import { NODE_ROLE, isoPillScale, isoPillY } from "@/lib/walkthrough";
+import { NODE_ROLE, blockK, isoPillScale, isoPillY } from "@/lib/walkthrough";
 import { Icon } from "./WalkIcon";
 
 /**
@@ -111,11 +111,78 @@ function Pill({ x, y, text, kind, ps }: { x: number; y: number; text: string; ki
   );
 }
 
-export function IsoNode({ node, show, box, lang, scale = 1 }: { node: WalkNode; show: WalkShow | undefined; box: Box; lang: Lang; scale?: number }) {
+/** The name of a block in one or two lines, and the size of its letters. */
+function blockName(text: string): { lines: string[]; size: number } {
+  const words = text.split(" ");
+  let lines = [text];
+  if (words.length > 1 && text.length > 9) {
+    // Split where the two lines are the most alike.
+    let best = 0;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(" ").length;
+      const b = words.slice(i).join(" ").length;
+      if (Math.abs(a - b) < Math.abs(words.slice(0, best || 1).join(" ").length - words.slice(best || 1).join(" ").length) || best === 0) best = i;
+    }
+    lines = [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+  }
+  const longest = Math.max(...lines.map((l) => [...l].length));
+  return { lines, size: Math.min(6, 64 / Math.max(longest, 1)) };
+}
+
+/**
+ * A big glossy block with its name printed on it: the top face, two sides, a shine, the icon of its kind
+ * standing on the top and the name over the two sides. Drawn at (0, 0) as the middle of the block.
+ */
+function Block({ node, lang, scale, glossId }: { node: WalkNode; lang: Lang; scale: number; glossId: string }) {
+  const k = blockK(scale);
+  const { lines, size } = blockName(node.label[lang]);
+  const fs = size * k;
+  const first = lines.length > 1 ? 8 * k : 11 * k;
+  return (
+    <g>
+      <g transform={`scale(${k})`}>
+        <path className="blk-l" d="M-22 -12 0 0V24L-22 12z" />
+        <path className="blk-r" d="M0 0 22 -12V12L0 24z" />
+        <path className="blk-top" d="M0 -24 22 -12 0 0-22 -12z" />
+        <path className="blk-shine" d="M0 -24 22 -12 0 0-22 -12z" fill={`url(#${glossId})`} />
+        <path className="blk-shine" d="M-22 -12 0 0 22 -12V12L0 24-22 12z" fill={`url(#${glossId})`} opacity={0.3} />
+        <path className="blk-rim" d="M-22 -12 0 -24 22 -12" />
+        <path className="blk-edge" d="M0 -24 22 -12V12L0 24-22 12V-12z" />
+      </g>
+      <g className="blk-icon" transform={`translate(${-10 * 0.7 * k} ${-7 * k - 10 * 0.7 * k}) scale(${0.7 * k})`}>
+        <Icon kind={node.kind} />
+      </g>
+      <text className="blk-name" textAnchor="middle" style={{ fontSize: fs }}>
+        {lines.map((line, i) => (
+          <tspan key={i} x={0} y={first + i * fs * 1.15}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </g>
+  );
+}
+
+export function IsoNode({ node, show, box, lang, scale = 1, block = false, glossId = "" }: { node: WalkNode; show: WalkShow | undefined; box: Box; lang: Lang; scale?: number; block?: boolean; glossId?: string }) {
   const pills = isoPillY(scale);
   const ps = isoPillScale(scale);
   const state = show?.state;
   const sub = show?.sub?.[lang];
+  if (block) {
+    const k = blockK(scale);
+    return (
+      <g
+        data-node={node.id}
+        data-role={NODE_ROLE[node.kind]}
+        data-state={show ? (state ?? "plain") : "off"}
+        className="wk-node iso-node iso-block"
+        style={{ translate: `${box.x}px ${box.y}px`, opacity: show ? (state === "dim" ? 0.5 : 1) : 0 }}
+      >
+        <Block node={node} lang={lang} scale={scale} glossId={glossId} />
+        {sub && <Pill x={0} y={-24 * k - 14} ps={1} text={sub} kind={state === "warn" ? "warn" : state === "hot" ? "hot" : "note"} />}
+      </g>
+    );
+  }
   return (
     <g
       data-node={node.id}
