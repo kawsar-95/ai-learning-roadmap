@@ -51,9 +51,9 @@ export function SidebarList({
                 // to open. The link is prefetched on hover instead.
                 prefetch={false}
                 className={
-                  "group flex items-baseline gap-2.5 rounded-r-md border-l-2 px-3 py-1.5 pointer-coarse:min-h-11 pointer-coarse:items-center no-underline transition-colors " +
+                  "group flex items-baseline gap-2.5 rounded-lg border-2 px-3 py-1.5 pointer-coarse:min-h-11 pointer-coarse:items-center no-underline transition-colors " +
                   (active
-                    ? "border-accent bg-bg-raised-2"
+                    ? "wk-navon border-[var(--wk-ink)] bg-[var(--wk-paper)]"
                     : "border-transparent hover:border-border-strong hover:bg-bg-raised-2/60")
                 }
               >

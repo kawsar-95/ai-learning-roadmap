@@ -960,3 +960,8 @@ a[data-online-only] { opacity: 0.55; }
 .wk-kicker {
   color: var(--color-accent);
 }
+
+/* The Part you are on, in the sidebar: an outlined chip with a hard offset shadow, as in the walk-throughs. */
+.wk-navon {
+  box-shadow: 2px 2.5px 0 var(--wk-shadow);
+}
