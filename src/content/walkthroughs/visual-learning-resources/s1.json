@@ -1,0 +1,503 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "prompt",
+      "kind": "file",
+      "label": {
+        "en": "Prompt",
+        "bn": "প্রম্পট"
+      },
+      "x": 110,
+      "y": 70
+    },
+    {
+      "id": "tok",
+      "kind": "tool",
+      "label": {
+        "en": "Tokens",
+        "bn": "টোকেন"
+      },
+      "x": 290,
+      "y": 70
+    },
+    {
+      "id": "emb",
+      "kind": "model",
+      "label": {
+        "en": "Embedding",
+        "bn": "এমবেডিং"
+      },
+      "x": 470,
+      "y": 70
+    },
+    {
+      "id": "blocks",
+      "kind": "model",
+      "label": {
+        "en": "Blocks",
+        "bn": "ব্লক"
+      },
+      "x": 650,
+      "y": 70
+    },
+    {
+      "id": "soft",
+      "kind": "chart",
+      "label": {
+        "en": "Softmax",
+        "bn": "সফটম্যাক্স"
+      },
+      "x": 580,
+      "y": 250
+    },
+    {
+      "id": "samp",
+      "kind": "tool",
+      "label": {
+        "en": "Sample",
+        "bn": "স্যাম্পল"
+      },
+      "x": 340,
+      "y": 250
+    },
+    {
+      "id": "browser",
+      "kind": "browser",
+      "label": {
+        "en": "Your browser",
+        "bn": "আপনার ব্রাউজার"
+      },
+      "x": 100,
+      "y": 250
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Parameters",
+      "bn": "প্যারামিটার"
+    },
+    {
+      "en": "Embedding",
+      "bn": "এমবেডিং"
+    },
+    {
+      "en": "Blocks",
+      "bn": "ব্লক"
+    },
+    {
+      "en": "Vocabulary",
+      "bn": "ভোকাবুলারি"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels and numbers are the section's own.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেল আর সংখ্যাগুলো সেকশনের নিজের।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Open",
+        "title": "A GPT-2 that runs in your browser",
+        "body": [
+          "Transformer Explainer is a free web page that runs a small GPT-2 model in your browser.",
+          "It shows each stage that turns your text into a guess for the next token. No install and no account."
+        ]
+      },
+      "bn": {
+        "short": "খুলুন",
+        "title": "ব্রাউজারে চলা একটি GPT-2",
+        "body": [
+          "Transformer Explainer একটি ফ্রি ওয়েব পাতা। এটি ব্রাউজারে একটি ছোট GPT-2 মডেল চালায়।",
+          "আপনার লেখা কীভাবে পরের টোকেনের অনুমানে পৌঁছায়, প্রতিটি ধাপ দেখিয়ে দেয়। ইনস্টল বা অ্যাকাউন্ট লাগে না।"
+        ]
+      },
+      "show": [
+        {
+          "id": "prompt",
+          "state": "hot"
+        },
+        {
+          "id": "browser",
+          "state": "hot",
+          "sub": {
+            "en": "GPT-2 (small)",
+            "bn": "GPT-2 (small)"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "prompt",
+          "to": "browser",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Embed",
+        "title": "Text becomes tokens, then numbers",
+        "body": [
+          "Text is cut into tokens, and each token gets an integer id.",
+          "Each id becomes a vector, and a position vector is added so the model knows the order."
+        ]
+      },
+      "bn": {
+        "short": "এমবেড",
+        "title": "লেখা হয় টোকেন, তারপর সংখ্যা",
+        "body": [
+          "লেখাকে টোকেনে কাটা হয়, আর প্রতিটি টোকেন একটি পূর্ণসংখ্যার আইডি পায়।",
+          "প্রতিটি আইডি একটি ভেক্টর হয়, আর ক্রম বোঝাতে একটি পজিশন ভেক্টর যোগ করা হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "prompt",
+          "state": "dim"
+        },
+        {
+          "id": "tok",
+          "state": "hot",
+          "sub": {
+            "en": "ids",
+            "bn": "আইডি"
+          }
+        },
+        {
+          "id": "emb",
+          "state": "hot",
+          "sub": {
+            "en": "768 numbers",
+            "bn": "৭৬৮টি সংখ্যা"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "prompt",
+          "to": "tok",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "tok",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        "768",
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Blocks",
+        "title": "Attention and MLP, repeated",
+        "body": [
+          "In attention, each token looks at the earlier tokens and takes in the useful ones. Several heads do this in parallel.",
+          "The MLP then refines each token on its own. The pair repeats, and each repeat is one transformer block."
+        ]
+      },
+      "bn": {
+        "short": "ব্লক",
+        "title": "অ্যাটেনশন আর MLP, বারবার",
+        "body": [
+          "অ্যাটেনশনে প্রতিটি টোকেন আগের টোকেনগুলোর দিকে তাকিয়ে দরকারি তথ্য নেয়। কয়েকটি হেড একসাথে কাজ করে।",
+          "এরপর MLP প্রতিটি টোকেনকে আলাদাভাবে পরিশোধন করে। এই জোড়া বারবার আসে, আর প্রতিটি পুনরাবৃত্তি একটি ট্রান্সফর্মার ব্লক।"
+        ]
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "dim"
+        },
+        {
+          "id": "blocks",
+          "state": "hot",
+          "sub": {
+            "en": "12 blocks",
+            "bn": "১২টি ব্লক"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "blocks",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        "768",
+        "12",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Output",
+        "title": "Scores become probabilities",
+        "body": [
+          "The last vector becomes one score for every token in the vocabulary.",
+          "Softmax turns the scores into probabilities."
+        ]
+      },
+      "bn": {
+        "short": "আউটপুট",
+        "title": "স্কোর হয় সম্ভাবনা",
+        "body": [
+          "শেষ ভেক্টর ভোকাবুলারির প্রতিটি টোকেনের জন্য একটি করে স্কোর হয়।",
+          "সফটম্যাক্স স্কোরগুলোকে সম্ভাবনায় বদলায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "blocks",
+          "state": "dim"
+        },
+        {
+          "id": "soft",
+          "state": "hot",
+          "sub": {
+            "en": "50,257 probabilities",
+            "bn": "৫০,২৫৭টি সম্ভাবনা"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "blocks",
+          "to": "soft",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        "768",
+        "12",
+        "50,257"
+      ]
+    },
+    {
+      "en": {
+        "short": "Sample",
+        "title": "One token is picked",
+        "body": [
+          "One token is picked from the probabilities. Temperature, top-k and top-p control this pick.",
+          "A low temperature favors the top token. A high temperature flattens the list."
+        ],
+        "changes": [
+          {
+            "sign": "+",
+            "html": "Top-k: keeps the k likeliest tokens"
+          },
+          {
+            "sign": "+",
+            "html": "Top-p: keeps the smallest group whose chances add up to at least p"
+          }
+        ]
+      },
+      "bn": {
+        "short": "বাছাই",
+        "title": "একটি টোকেন বাছা হয়",
+        "body": [
+          "সম্ভাবনার তালিকা থেকে একটি টোকেন বাছা হয়। টেম্পারেচার, top-k আর top-p এই বাছাই নিয়ন্ত্রণ করে।",
+          "টেম্পারেচার কম হলে সেরা টোকেন এগিয়ে যায়। বেশি হলে তালিকা সমান হয়ে আসে।"
+        ],
+        "changes": [
+          {
+            "sign": "+",
+            "html": "top-k: সবচেয়ে সম্ভাব্য kটি টোকেন রাখে"
+          },
+          {
+            "sign": "+",
+            "html": "top-p: এমন ছোট দল রাখে, যার সম্ভাবনার যোগফল অন্তত p"
+          }
+        ]
+      },
+      "show": [
+        {
+          "id": "soft",
+          "state": "dim"
+        },
+        {
+          "id": "samp",
+          "state": "hot",
+          "sub": {
+            "en": "new token",
+            "bn": "নতুন টোকেন"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "soft",
+          "to": "samp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Loop",
+        "title": "One token at a time",
+        "body": [
+          "The model never writes a whole answer at once.",
+          "It picks a token, adds it to the prompt, and repeats."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "Low temperature gives safe words. High temperature gives more creative text and also more mistakes."
+        }
+      },
+      "bn": {
+        "short": "লুপ",
+        "title": "একবারে একটি টোকেন",
+        "body": [
+          "মডেল একবারে পুরো উত্তর লেখে না।",
+          "সে একটি টোকেন বাছে, প্রম্পটে জুড়ে দেয়, আবার চলে।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "টেম্পারেচার কম হলে নিরাপদ শব্দ আসে। বেশি হলে সৃজনশীল লেখা আসে, ভুলও বাড়ে।"
+        }
+      },
+      "show": [
+        {
+          "id": "prompt",
+          "state": "hot"
+        },
+        {
+          "id": "samp",
+          "state": "hot",
+          "sub": {
+            "en": "new token",
+            "bn": "নতুন টোকেন"
+          }
+        },
+        {
+          "id": "tok",
+          "state": "dim"
+        },
+        {
+          "id": "emb",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "samp",
+          "to": "prompt",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "prompt",
+          "to": "tok",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "tok",
+          "to": "emb",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: the shape, not the quality",
+        "body": [
+          "GPT-2 (small) has 124 million parameters. It shows the shape of a transformer, not the quality of a modern model.",
+          "Setting top-k to 1 gives the same output every time. This is greedy decoding."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "A transformer from 2019 shows the shape of the design. Newer models change parts."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: গঠন, মান নয়",
+        "body": [
+          "GPT-2 (small)-এ ১২৪ মিলিয়ন প্যারামিটার। এটি ট্রান্সফর্মারের গঠন দেখায়, আজকের মডেলের মান নয়।",
+          "top-k 1 করলে প্রতিবার একই আউটপুট আসে। একে গ্রিডি ডিকোডিং বলে।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "২০১৯ সালের একটি ট্রান্সফর্মার নকশার গঠন দেখায়। নতুন মডেলগুলো কিছু অংশ বদলেছে।"
+        }
+      },
+      "show": [
+        {
+          "id": "browser",
+          "state": "hot",
+          "sub": {
+            "en": "GPT-2 (small)",
+            "bn": "GPT-2 (small)"
+          }
+        },
+        {
+          "id": "blocks",
+          "state": "hot"
+        },
+        {
+          "id": "samp",
+          "state": "hot",
+          "sub": {
+            "en": "same output",
+            "bn": "একই আউটপুট"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "browser",
+          "to": "samp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "124 million",
+          "bn": "১২৪ মিলিয়ন"
+        },
+        "768",
+        "12",
+        "50,257"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "width": 760,
+  "height": 400,
+  "nodes": [
+    {
+      "id": "core",
+      "kind": "database",
+      "label": {
+        "en": "Same core job",
+        "bn": "একই মূল কাজ"
+      },
+      "x": 380,
+      "y": 205
+    },
+    {
+      "id": "hy",
+      "kind": "note",
+      "label": {
+        "en": "Hybrid search",
+        "bn": "হাইব্রিড সার্চ"
+      },
+      "x": 380,
+      "y": 205
+    },
+    {
+      "id": "byoc",
+      "kind": "service",
+      "label": {
+        "en": "BYOC",
+        "bn": "BYOC"
+      },
+      "x": 380,
+      "y": 205
+    },
+    {
+      "id": "ns",
+      "kind": "key",
+      "label": {
+        "en": "Namespace",
+        "bn": "নেমস্পেস"
+      },
+      "x": 380,
+      "y": 205
+    },
+    {
+      "id": "acid",
+      "kind": "shield",
+      "label": {
+        "en": "ACID",
+        "bn": "ACID"
+      },
+      "x": 130,
+      "y": 205
+    },
+    {
+      "id": "qd",
+      "kind": "database",
+      "label": {
+        "en": "Qdrant",
+        "bn": "Qdrant"
+      },
+      "x": 130,
+      "y": 70
+    },
+    {
+      "id": "pc",
+      "kind": "database",
+      "label": {
+        "en": "Pinecone",
+        "bn": "Pinecone"
+      },
+      "x": 380,
+      "y": 70
+    },
+    {
+      "id": "wv",
+      "kind": "database",
+      "label": {
+        "en": "Weaviate",
+        "bn": "Weaviate"
+      },
+      "x": 630,
+      "y": 70
+    },
+    {
+      "id": "pg",
+      "kind": "database",
+      "label": {
+        "en": "pgvector",
+        "bn": "pgvector"
+      },
+      "x": 130,
+      "y": 340
+    },
+    {
+      "id": "ch",
+      "kind": "database",
+      "label": {
+        "en": "Chroma",
+        "bn": "Chroma"
+      },
+      "x": 380,
+      "y": 340
+    },
+    {
+      "id": "mv",
+      "kind": "database",
+      "label": {
+        "en": "Milvus",
+        "bn": "Milvus"
+      },
+      "x": 630,
+      "y": 340
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Run it",
+      "bn": "চালানো"
+    },
+    {
+      "en": "Hybrid",
+      "bn": "হাইব্রিড"
+    },
+    {
+      "en": "Isolation",
+      "bn": "আলাদা রাখা"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Same job",
+        "title": "Six databases, one core job",
+        "body": [
+          "Six vector databases do the same core job.",
+          "They differ in how you run them, which indexes they offer, how they handle hybrid search, and how they keep customers apart."
+        ]
+      },
+      "bn": {
+        "short": "একই কাজ",
+        "title": "ছয় ডেটাবেস, একই মূল কাজ",
+        "body": [
+          "ছয়টি ভেক্টর ডেটাবেস মূল কাজ একই করে।",
+          "তফাত হলো কীভাবে চালাবেন, কোন ইনডেক্স পাবেন, হাইব্রিড সার্চ কেমন, আর গ্রাহকদের ডেটা কীভাবে আলাদা রাখে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "core",
+          "state": "hot"
+        },
+        {
+          "id": "qd",
+          "state": "hot"
+        },
+        {
+          "id": "pc",
+          "state": "hot"
+        },
+        {
+          "id": "wv",
+          "state": "hot"
+        },
+        {
+          "id": "pg",
+          "state": "hot"
+        },
+        {
+          "id": "ch",
+          "state": "hot"
+        },
+        {
+          "id": "mv",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "qd",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pc",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "wv",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pg",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "ch",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mv",
+          "to": "core",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Run it",
+        "title": "How you run each one",
+        "body": [
+          "Pinecone is managed and serverless, and pgvector is a Postgres extension.",
+          "Milvus runs as Lite, Standalone or Distributed."
+        ]
+      },
+      "bn": {
+        "short": "চালানো",
+        "title": "কোনটা কীভাবে চালাবেন",
+        "body": [
+          "Pinecone ম্যানেজড সার্ভারলেস, আর pgvector Postgres এক্সটেনশন।",
+          "Milvus চলে Lite, Standalone বা Distributed রূপে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "qd",
+          "state": "dim"
+        },
+        {
+          "id": "pc",
+          "state": "hot",
+          "sub": {
+            "en": "managed, serverless",
+            "bn": "ম্যানেজড সার্ভারলেস"
+          }
+        },
+        {
+          "id": "wv",
+          "state": "dim"
+        },
+        {
+          "id": "pg",
+          "state": "hot",
+          "sub": {
+            "en": "Postgres extension",
+            "bn": "Postgres এক্সটেনশন"
+          }
+        },
+        {
+          "id": "ch",
+          "state": "dim"
+        },
+        {
+          "id": "mv",
+          "state": "hot",
+          "sub": {
+            "en": "Lite, Standalone, Distributed",
+            "bn": "Lite, Standalone, Distributed"
+          }
+        }
+      ],
+      "links": [],
+      "values": [
+        {
+          "en": "Managed, serverless",
+          "bn": "ম্যানেজড সার্ভারলেস"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "BYOC",
+        "title": "BYOC: runs in your own cloud",
+        "body": [
+          "BYOC means bring your own cloud: a service that runs inside your own cloud account instead of the vendor's.",
+          "The table lists Pinecone as managed and serverless, with a BYOC option."
+        ]
+      },
+      "bn": {
+        "short": "BYOC",
+        "title": "BYOC: আপনার নিজের ক্লাউডে চলে",
+        "body": [
+          "BYOC মানে যে সেবা বিক্রেতার নয়, আপনার নিজের ক্লাউড অ্যাকাউন্টের ভেতরে চলে।",
+          "টেবিলে Pinecone ম্যানেজড ও সার্ভারলেস, সঙ্গে BYOC বিকল্প।"
+        ]
+      },
+      "show": [
+        {
+          "id": "pc",
+          "state": "hot",
+          "sub": {
+            "en": "managed, serverless",
+            "bn": "ম্যানেজড সার্ভারলেস"
+          }
+        },
+        {
+          "id": "byoc",
+          "state": "hot",
+          "sub": {
+            "en": "your own cloud",
+            "bn": "আপনার নিজের ক্লাউড"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "pc",
+          "to": "byoc",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "BYOC option",
+          "bn": "BYOC বিকল্প"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Hybrid",
+        "title": "Hybrid search: meaning plus keywords",
+        "body": [
+          "Hybrid search uses meaning-based vector search together with keyword search in one query.",
+          "The table shows hybrid for Qdrant, Pinecone, Weaviate, Chroma and Milvus. pgvector's hybrid is not covered in the notes."
+        ]
+      },
+      "bn": {
+        "short": "হাইব্রিড",
+        "title": "হাইব্রিড সার্চ: অর্থ আর কিওয়ার্ড",
+        "body": [
+          "হাইব্রিড সার্চ মানে অর্থ ধরে ভেক্টর সার্চ আর কিওয়ার্ড সার্চ এক কুয়েরিতে একসাথে ব্যবহার করা।",
+          "টেবিলে Qdrant, Pinecone, Weaviate, Chroma ও Milvus-এ হাইব্রিড আছে। pgvector-এর হাইব্রিড নোটে নেই।"
+        ]
+      },
+      "show": [
+        {
+          "id": "hy",
+          "state": "hot",
+          "sub": {
+            "en": "vector + keyword",
+            "bn": "ভেক্টর + কিওয়ার্ড"
+          }
+        },
+        {
+          "id": "qd",
+          "state": "hot",
+          "sub": {
+            "en": "dense, sparse",
+            "bn": "ডেন্স, স্পার্স"
+          }
+        },
+        {
+          "id": "pc",
+          "state": "hot",
+          "sub": {
+            "en": "one index",
+            "bn": "এক ইনডেক্সে"
+          }
+        },
+        {
+          "id": "wv",
+          "state": "hot",
+          "sub": {
+            "en": "vector + BM25",
+            "bn": "ভেক্টর + BM25"
+          }
+        },
+        {
+          "id": "pg",
+          "state": "dim",
+          "sub": {
+            "en": "not covered",
+            "bn": "নোটে নেই"
+          }
+        },
+        {
+          "id": "ch",
+          "state": "hot",
+          "sub": {
+            "en": "dense, sparse",
+            "bn": "ডেন্স, স্পার্স"
+          }
+        },
+        {
+          "id": "mv",
+          "state": "hot",
+          "sub": {
+            "en": "BM25, reranking",
+            "bn": "BM25, রির্যাঙ্কিং"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "qd",
+          "to": "hy",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pc",
+          "to": "hy",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "wv",
+          "to": "hy",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "ch",
+          "to": "hy",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mv",
+          "to": "hy",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        {
+          "en": "vector + keyword",
+          "bn": "ভেক্টর + কিওয়ার্ড"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Index",
+        "title": "Which indexes each offers",
+        "body": [
+          "Weaviate lists HNSW (default), flat and dynamic. pgvector lists HNSW and IVFFlat. Milvus lists many, such as IVF_SQ8 and HNSW_PQ.",
+          "Pinecone says not stated and Chroma says not verified. That means the page did not say, not that the feature is missing."
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "In SQ, quantization stores one byte per value. Quantization means storing numbers with less precision to save space."
+        }
+      },
+      "bn": {
+        "short": "ইনডেক্স",
+        "title": "কোনটা কোন ইনডেক্স দেয়",
+        "body": [
+          "Weaviate-এর তালিকায় HNSW (ডিফল্ট), flat ও dynamic। pgvector-এ HNSW ও IVFFlat। Milvus-এ অনেক, যেমন IVF_SQ8 ও HNSW_PQ।",
+          "Pinecone-এ not stated আর Chroma-তে not verified। মানে সেই পাতায় লেখা নেই, ফিচারটি নেই এমন নয়।"
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "SQ-তে কোয়ান্টাইজেশন প্রতিটি মানের জন্য এক বাইট রাখে। কোয়ান্টাইজেশন মানে জায়গা বাঁচাতে সংখ্যা কম নির্ভুলতায় জমানো।"
+        }
+      },
+      "show": [
+        {
+          "id": "qd",
+          "state": "hot",
+          "sub": {
+            "en": "HNSW",
+            "bn": "HNSW"
+          }
+        },
+        {
+          "id": "pc",
+          "state": "dim",
+          "sub": {
+            "en": "not stated",
+            "bn": "not stated"
+          }
+        },
+        {
+          "id": "wv",
+          "state": "hot",
+          "sub": {
+            "en": "HNSW, flat",
+            "bn": "HNSW, flat"
+          }
+        },
+        {
+          "id": "pg",
+          "state": "hot",
+          "sub": {
+            "en": "HNSW, IVFFlat",
+            "bn": "HNSW, IVFFlat"
+          }
+        },
+        {
+          "id": "ch",
+          "state": "dim",
+          "sub": {
+            "en": "not verified",
+            "bn": "not verified"
+          }
+        },
+        {
+          "id": "mv",
+          "state": "hot",
+          "sub": {
+            "en": "IVF_SQ8, HNSW_PQ",
+            "bn": "IVF_SQ8, HNSW_PQ"
+          }
+        }
+      ],
+      "links": [],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Isolation",
+        "title": "Keeping customers apart",
+        "body": [
+          "Multitenancy means keeping the data of many customers apart inside one system.",
+          "Pinecone uses namespaces, and Milvus works at database, collection, partition or partition-key level."
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "Weaviate docs suggest a flat index for multi-tenant SaaS with small per-tenant data."
+        }
+      },
+      "bn": {
+        "short": "আলাদা রাখা",
+        "title": "গ্রাহকদের আলাদা রাখা",
+        "body": [
+          "মাল্টিটেন্যান্সি মানে একটি সিস্টেমের ভেতরে অনেক গ্রাহকের ডেটা আলাদা রাখা।",
+          "Pinecone নেমস্পেস ব্যবহার করে; Milvus ডেটাবেস, কালেকশন, পার্টিশন বা পার্টিশন-কী স্তরে কাজ করে।"
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "প্রতি টেন্যান্টের ডেটা ছোট হলে Weaviate-এর ডকুমেন্টেশন মাল্টি-টেন্যান্ট SaaS-এ ফ্ল্যাট ইনডেক্সের পরামর্শ দেয়।"
+        }
+      },
+      "show": [
+        {
+          "id": "ns",
+          "state": "hot",
+          "sub": {
+            "en": "named section",
+            "bn": "নাম দেওয়া ভাগ"
+          }
+        },
+        {
+          "id": "pc",
+          "state": "hot",
+          "sub": {
+            "en": "namespaces",
+            "bn": "নেমস্পেস"
+          }
+        },
+        {
+          "id": "wv",
+          "state": "hot",
+          "sub": {
+            "en": "flat index",
+            "bn": "ফ্ল্যাট ইনডেক্স"
+          }
+        },
+        {
+          "id": "mv",
+          "state": "hot",
+          "sub": {
+            "en": "partition-key level",
+            "bn": "পার্টিশন-কী স্তর"
+          }
+        },
+        {
+          "id": "qd",
+          "state": "dim"
+        },
+        {
+          "id": "pg",
+          "state": "dim"
+        },
+        {
+          "id": "ch",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "pc",
+          "to": "ns",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        {
+          "en": "Namespaces",
+          "bn": "নেমস্পেস"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "ACID",
+        "title": "pgvector lives in Postgres",
+        "body": [
+          "pgvector is an open-source Postgres extension, with ACID and point-in-time recovery.",
+          "ACID means a group of changes is applied safely, or not at all."
+        ]
+      },
+      "bn": {
+        "short": "ACID",
+        "title": "pgvector থাকে Postgres-এর ভেতরে",
+        "body": [
+          "pgvector ওপেন-সোর্স Postgres এক্সটেনশন, সঙ্গে ACID আর পয়েন্ট-ইন-টাইম রিকভারি।",
+          "ACID মানে একগুচ্ছ পরিবর্তন নিরাপদে পুরোটা হয়, না হলে একেবারেই হয় না।"
+        ]
+      },
+      "show": [
+        {
+          "id": "pg",
+          "state": "hot",
+          "sub": {
+            "en": "Postgres extension",
+            "bn": "Postgres এক্সটেনশন"
+          }
+        },
+        {
+          "id": "acid",
+          "state": "hot",
+          "sub": {
+            "en": "safe, or not at all",
+            "bn": "নিরাপদে, নয়তো একেবারেই না"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "pg",
+          "to": "acid",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "Postgres extension",
+          "bn": "Postgres এক্সটেনশন"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: not stated is not missing",
+        "body": [
+          "Not stated in the table means the page did not say, not that the feature is missing.",
+          "No choice is best for everyone."
+        ]
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: not stated মানে নেই নয়",
+        "body": [
+          "টেবিলে not stated মানে সেই পাতায় লেখা নেই, ফিচারটি নেই এমন নয়।",
+          "কোনো একটি পছন্দ সবার জন্য সেরা নয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "core",
+          "state": "hot"
+        },
+        {
+          "id": "qd",
+          "state": "dim"
+        },
+        {
+          "id": "pc",
+          "state": "dim"
+        },
+        {
+          "id": "wv",
+          "state": "dim"
+        },
+        {
+          "id": "pg",
+          "state": "dim"
+        },
+        {
+          "id": "ch",
+          "state": "dim"
+        },
+        {
+          "id": "mv",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "qd",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "pc",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "wv",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "pg",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "ch",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "mv",
+          "to": "core",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

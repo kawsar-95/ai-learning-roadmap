@@ -1,0 +1,648 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "emb",
+      "kind": "model",
+      "label": {
+        "en": "Token embedding",
+        "bn": "টোকেন এমবেডিং"
+      },
+      "x": 95,
+      "y": 160
+    },
+    {
+      "id": "q",
+      "kind": "tool",
+      "label": {
+        "en": "Query (Q)",
+        "bn": "কুয়েরি (Q)"
+      },
+      "x": 280,
+      "y": 60
+    },
+    {
+      "id": "k",
+      "kind": "key",
+      "label": {
+        "en": "Key (K)",
+        "bn": "কী (K)"
+      },
+      "x": 280,
+      "y": 160
+    },
+    {
+      "id": "v",
+      "kind": "file",
+      "label": {
+        "en": "Value (V)",
+        "bn": "ভ্যালু (V)"
+      },
+      "x": 280,
+      "y": 260
+    },
+    {
+      "id": "score",
+      "kind": "chart",
+      "label": {
+        "en": "Scores",
+        "bn": "স্কোর"
+      },
+      "x": 520,
+      "y": 90
+    },
+    {
+      "id": "soft",
+      "kind": "chart",
+      "label": {
+        "en": "Softmax weights",
+        "bn": "সফটম্যাক্স ওজন"
+      },
+      "x": 640,
+      "y": 175
+    },
+    {
+      "id": "z",
+      "kind": "model",
+      "label": {
+        "en": "New vector",
+        "bn": "নতুন ভেক্টর"
+      },
+      "x": 640,
+      "y": 280
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Scale factor",
+      "bn": "স্কেল ফ্যাক্টর"
+    },
+    {
+      "en": "Weights add up to",
+      "bn": "ওজনের যোগফল"
+    },
+    {
+      "en": "Output",
+      "bn": "ফল"
+    },
+    {
+      "en": "Model width",
+      "bn": "মডেলের প্রস্থ"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels and numbers are the section's own.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেল আর সংখ্যাগুলো সেকশনের নিজের।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Post",
+        "title": "A blog post with one drawing per step",
+        "body": [
+          "The Illustrated Transformer is a blog post that explains the transformer with one drawing for each step.",
+          "Many readers find it the clearest explanation of how queries, keys and values work in attention."
+        ]
+      },
+      "bn": {
+        "short": "পোস্ট",
+        "title": "প্রতি ধাপে একটি ছবির ব্লগ পোস্ট",
+        "body": [
+          "The Illustrated Transformer একটি ব্লগ পোস্ট, যা প্রতিটি ধাপের একটি করে ছবি দিয়ে ট্রান্সফর্মার বোঝায়।",
+          "অনেকের মতে অ্যাটেনশনে কুয়েরি, কী আর ভ্যালু কীভাবে কাজ করে, তার সবচেয়ে পরিষ্কার ব্যাখ্যা এটিই।"
+        ]
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "q",
+          "state": "hot"
+        },
+        {
+          "id": "k",
+          "state": "hot"
+        },
+        {
+          "id": "v",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "q",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "k",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "v",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Q, K, V",
+        "title": "Every token makes a query, a key and a value",
+        "body": [
+          "Every token creates three vectors from its own embedding.",
+          "The three vectors have three different jobs."
+        ],
+        "changes": [
+          {
+            "sign": "+",
+            "html": "Query (Q): what this token is looking for"
+          },
+          {
+            "sign": "+",
+            "html": "Key (K): a label for what this token offers"
+          },
+          {
+            "sign": "+",
+            "html": "Value (V): the content it hands over when another token picks it"
+          }
+        ]
+      },
+      "bn": {
+        "short": "Q, K, V",
+        "title": "প্রতিটি টোকেন বানায় কুয়েরি, কী ও ভ্যালু",
+        "body": [
+          "প্রতিটি টোকেন নিজের এমবেডিং থেকে তিনটি ভেক্টর বানায়।",
+          "তিনটি ভেক্টরের কাজ তিন রকম।"
+        ],
+        "changes": [
+          {
+            "sign": "+",
+            "html": "কুয়েরি (Q): এই টোকেন কী খুঁজছে"
+          },
+          {
+            "sign": "+",
+            "html": "কী (K): এই টোকেন কী দিতে পারে তার লেবেল"
+          },
+          {
+            "sign": "+",
+            "html": "ভ্যালু (V): অন্য টোকেন বাছলে সে যে বিষয়বস্তু দেয়"
+          }
+        ]
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "q",
+          "state": "hot",
+          "sub": {
+            "en": "what it looks for",
+            "bn": "কী খুঁজছে"
+          }
+        },
+        {
+          "id": "k",
+          "state": "hot",
+          "sub": {
+            "en": "a label",
+            "bn": "একটি লেবেল"
+          }
+        },
+        {
+          "id": "v",
+          "state": "hot",
+          "sub": {
+            "en": "the content",
+            "bn": "বিষয়বস্তু"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "q",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "k",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "v",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Scores",
+        "title": "Compare a query with the keys",
+        "body": [
+          "A token compares its query with the key of every token it may read.",
+          "A high match gives a high score."
+        ]
+      },
+      "bn": {
+        "short": "স্কোর",
+        "title": "কুয়েরিকে কী-এর সাথে মেলান",
+        "body": [
+          "একটি টোকেন তার কুয়েরিকে পড়তে পারে এমন প্রতিটি টোকেনের কী-এর সাথে মেলায়।",
+          "বেশি মিললে স্কোর বেশি হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "q",
+          "state": "hot"
+        },
+        {
+          "id": "k",
+          "state": "hot"
+        },
+        {
+          "id": "score",
+          "state": "hot",
+          "sub": {
+            "en": "high match, high score",
+            "bn": "বেশি মিল, বেশি স্কোর"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "q",
+          "to": "score",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "k",
+          "to": "score",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Scale",
+        "title": "Divide the scores by the scale factor",
+        "body": [
+          "The scores are divided by the scale factor so they do not grow too large.",
+          "In the base model it is √64 = 8."
+        ]
+      },
+      "bn": {
+        "short": "স্কেল",
+        "title": "স্কোরকে স্কেল ফ্যাক্টর দিয়ে ভাগ করুন",
+        "body": [
+          "স্কোরগুলোকে স্কেল ফ্যাক্টর দিয়ে ভাগ করা হয়, যাতে সেগুলো খুব বড় না হয়ে যায়।",
+          "বেস মডেলে এটি √৬৪ = ৮।"
+        ]
+      },
+      "show": [
+        {
+          "id": "q",
+          "state": "dim"
+        },
+        {
+          "id": "k",
+          "state": "dim"
+        },
+        {
+          "id": "score",
+          "state": "hot",
+          "sub": {
+            "en": "÷ √64",
+            "bn": "÷ √৬৪"
+          }
+        },
+        {
+          "id": "soft",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "q",
+          "to": "score",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "k",
+          "to": "score",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "score",
+          "to": "soft",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        "√64 = 8",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Softmax",
+        "title": "Softmax makes weights",
+        "body": [
+          "Softmax turns the scores into weights.",
+          "The weights add up to 1."
+        ]
+      },
+      "bn": {
+        "short": "সফটম্যাক্স",
+        "title": "সফটম্যাক্স বানায় ওজন",
+        "body": [
+          "সফটম্যাক্স স্কোরকে ওজনে বদলায়।",
+          "ওজনের যোগফল ১।"
+        ]
+      },
+      "show": [
+        {
+          "id": "score",
+          "state": "dim"
+        },
+        {
+          "id": "soft",
+          "state": "hot",
+          "sub": {
+            "en": "add up to 1",
+            "bn": "যোগফল ১"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "score",
+          "to": "soft",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        "√64 = 8",
+        "1",
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Output",
+        "title": "A weighted sum of the values",
+        "body": [
+          "The token takes a weighted sum of the values. The output leans toward the values of tokens whose keys match best.",
+          "In the worked example the output sits closer to the value of token 1, because its key matched the query better."
+        ]
+      },
+      "bn": {
+        "short": "ফল",
+        "title": "ভ্যালুগুলোর ওজনযুক্ত যোগফল",
+        "body": [
+          "টোকেন ভ্যালুগুলোর ওজনযুক্ত যোগফল নেয়। যে টোকেনগুলোর কী বেশি মেলে, ফল সেগুলোর ভ্যালুর দিকে ঝোঁকে।",
+          "হিসাবের উদাহরণে ফল টোকেন 1-এর ভ্যালুর কাছে থাকে, কারণ তার কী কুয়েরির সাথে ভালো মিলেছে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "soft",
+          "state": "hot",
+          "sub": {
+            "en": "0.670 and 0.330",
+            "bn": "০.৬৭০ আর ০.৩৩০"
+          }
+        },
+        {
+          "id": "v",
+          "state": "hot"
+        },
+        {
+          "id": "z",
+          "state": "hot",
+          "sub": {
+            "en": "[1.66, 2.66]",
+            "bn": "[১.৬৬, ২.৬৬]"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "soft",
+          "to": "z",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "v",
+          "to": "z",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        "√64 = 8",
+        "1",
+        "[1.66, 2.66]",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Heads",
+        "title": "Multi-head attention",
+        "body": [
+          "Multi-head attention runs several copies of attention with different weights.",
+          "The outputs are joined and turned into one vector of the model's width, 512 in the base model."
+        ]
+      },
+      "bn": {
+        "short": "হেড",
+        "title": "মাল্টি-হেড অ্যাটেনশন",
+        "body": [
+          "মাল্টি-হেড অ্যাটেনশন আলাদা ওয়েটসহ অ্যাটেনশনের কয়েকটি কপি চালায়।",
+          "ফলগুলো জুড়ে মডেলের প্রস্থের একটি ভেক্টরে আনা হয়, বেস মডেলে ৫১২।"
+        ]
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "q",
+          "state": "dim"
+        },
+        {
+          "id": "k",
+          "state": "dim"
+        },
+        {
+          "id": "v",
+          "state": "dim"
+        },
+        {
+          "id": "z",
+          "state": "hot",
+          "sub": {
+            "en": "width 512",
+            "bn": "প্রস্থ ৫১২"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "q",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "emb",
+          "to": "k",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "emb",
+          "to": "v",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "v",
+          "to": "z",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        "512"
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: attention in an LLM today",
+        "body": [
+          "Each token makes a query, a key and a value. Scores come from comparing a query with keys, and softmax makes weights that add up to 1.",
+          "Most LLMs today are decoder only, and many heads share K and V."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "The output is a weighted sum of values, so it leans toward the values of tokens whose keys match best."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: আজকের LLM-এর অ্যাটেনশন",
+        "body": [
+          "প্রতিটি টোকেন একটি কুয়েরি, একটি কী ও একটি ভ্যালু বানায়। কুয়েরিকে কী-এর সাথে মিলিয়ে স্কোর আসে, আর সফটম্যাক্স এমন ওজন দেয় যার যোগফল ১।",
+          "আজকের বেশিরভাগ LLM শুধু ডিকোডার, আর অনেক হেড একই K ও V ভাগ করে।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "ফল হলো ভ্যালুগুলোর ওজনযুক্ত যোগফল, তাই যে টোকেনগুলোর কী বেশি মেলে, ফল সেগুলোর ভ্যালুর দিকে ঝোঁকে।"
+        }
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "q",
+          "state": "hot"
+        },
+        {
+          "id": "k",
+          "state": "hot"
+        },
+        {
+          "id": "v",
+          "state": "hot"
+        },
+        {
+          "id": "z",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "q",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "k",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "v",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "v",
+          "to": "z",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        "1",
+        null,
+        null
+      ]
+    }
+  ]
+}

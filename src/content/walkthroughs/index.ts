@@ -34,6 +34,7 @@ import contextEngineeringS7 from "./context-engineering/s7.json";
 import ragKnowledgeSystemsS1 from "./rag-knowledge-systems/s1.json";
 import ragKnowledgeSystemsS18 from "./rag-knowledge-systems/s18.json";
 import ragKnowledgeSystemsS2 from "./rag-knowledge-systems/s2.json";
+import ragKnowledgeSystemsS11 from "./rag-knowledge-systems/s11.json";
 import ragKnowledgeSystemsS16 from "./rag-knowledge-systems/s16.json";
 import ragKnowledgeSystemsS3 from "./rag-knowledge-systems/s3.json";
 import ragKnowledgeSystemsS4 from "./rag-knowledge-systems/s4.json";
@@ -69,7 +70,17 @@ import costAndPerformanceOptimizationS6 from "./cost-and-performance-optimizatio
 import safetySecurityAndGuardrailsS7 from "./safety-security-and-guardrails/s7.json";
 import multimodalEngineeringS8 from "./multimodal-engineering/s8.json";
 import aiApplicationArchitectureS9 from "./ai-application-architecture/s9.json";
+import visualLearningResourcesS1 from "./visual-learning-resources/s1.json";
+import visualLearningResourcesS2 from "./visual-learning-resources/s2.json";
+import visualLearningResourcesS3 from "./visual-learning-resources/s3.json";
+import visualLearningResourcesS4 from "./visual-learning-resources/s4.json";
+import visualLearningResourcesS5 from "./visual-learning-resources/s5.json";
+import visualLearningResourcesS6 from "./visual-learning-resources/s6.json";
 import visualLearningResourcesS11 from "./visual-learning-resources/s11.json";
+import visualLearningResourcesS7 from "./visual-learning-resources/s7.json";
+import visualLearningResourcesS8 from "./visual-learning-resources/s8.json";
+import visualLearningResourcesS9 from "./visual-learning-resources/s9.json";
+import visualLearningResourcesS10 from "./visual-learning-resources/s10.json";
 import aiEngineeringBookCh1 from "./ai-engineering-book/ch1.json";
 import aiEngineeringBookCh2 from "./ai-engineering-book/ch2.json";
 import aiEngineeringBookCh2b from "./ai-engineering-book/ch2b.json";
@@ -147,6 +158,7 @@ export const WALKTHROUGH_FILES: Record<string, Record<string, unknown>> = {
     s1: ragKnowledgeSystemsS1,
     s18: ragKnowledgeSystemsS18,
     s2: ragKnowledgeSystemsS2,
+    s11: ragKnowledgeSystemsS11,
     s16: ragKnowledgeSystemsS16,
     s3: ragKnowledgeSystemsS3,
     s4: ragKnowledgeSystemsS4,
@@ -202,7 +214,17 @@ export const WALKTHROUGH_FILES: Record<string, Record<string, unknown>> = {
     s9: aiApplicationArchitectureS9,
   },
   "visual-learning-resources": {
+    s1: visualLearningResourcesS1,
+    s2: visualLearningResourcesS2,
+    s3: visualLearningResourcesS3,
+    s4: visualLearningResourcesS4,
+    s5: visualLearningResourcesS5,
+    s6: visualLearningResourcesS6,
     s11: visualLearningResourcesS11,
+    s7: visualLearningResourcesS7,
+    s8: visualLearningResourcesS8,
+    s9: visualLearningResourcesS9,
+    s10: visualLearningResourcesS10,
   },
   "ai-engineering-book": {
     ch1: aiEngineeringBookCh1,
