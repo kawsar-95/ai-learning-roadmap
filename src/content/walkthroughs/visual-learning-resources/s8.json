@@ -1,0 +1,573 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "inf",
+      "kind": "model",
+      "label": {
+        "en": "Inference",
+        "bn": "ইনফারেন্স"
+      },
+      "x": 200,
+      "y": 100
+    },
+    {
+      "id": "srv",
+      "kind": "server",
+      "label": {
+        "en": "Inference server",
+        "bn": "ইনফারেন্স সার্ভার"
+      },
+      "x": 560,
+      "y": 100
+    },
+    {
+      "id": "svc",
+      "kind": "balancer",
+      "label": {
+        "en": "Serving",
+        "bn": "সার্ভিং"
+      },
+      "x": 200,
+      "y": 240
+    },
+    {
+      "id": "opt",
+      "kind": "tool",
+      "label": {
+        "en": "Optimization",
+        "bn": "অপটিমাইজেশন"
+      },
+      "x": 110,
+      "y": 162
+    },
+    {
+      "id": "tk",
+      "kind": "file",
+      "label": {
+        "en": "Tokenize",
+        "bn": "টোকেনাইজ"
+      },
+      "x": 110,
+      "y": 60
+    },
+    {
+      "id": "q",
+      "kind": "queue",
+      "label": {
+        "en": "Schedule",
+        "bn": "শিডিউল"
+      },
+      "x": 340,
+      "y": 60
+    },
+    {
+      "id": "pf",
+      "kind": "server",
+      "label": {
+        "en": "Prefill",
+        "bn": "প্রিফিল"
+      },
+      "x": 570,
+      "y": 60
+    },
+    {
+      "id": "dc",
+      "kind": "server",
+      "label": {
+        "en": "Decode",
+        "bn": "ডিকোড"
+      },
+      "x": 570,
+      "y": 262
+    },
+    {
+      "id": "kv",
+      "kind": "cache",
+      "label": {
+        "en": "KV cache",
+        "bn": "KV ক্যাশ"
+      },
+      "x": 340,
+      "y": 162
+    },
+    {
+      "id": "usr",
+      "kind": "user",
+      "label": {
+        "en": "Stream",
+        "bn": "স্ট্রিম"
+      },
+      "x": 110,
+      "y": 262
+    }
+  ],
+  "metrics": [
+    {
+      "en": "TTFT",
+      "bn": "TTFT"
+    },
+    {
+      "en": "TPOT",
+      "bn": "TPOT"
+    },
+    {
+      "en": "End-to-end",
+      "bn": "এন্ড-টু-এন্ড"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words, and the example numbers are made up.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা, আর উদাহরণের সংখ্যাগুলো বানানো।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Terms",
+        "title": "Four different things",
+        "body": [
+          "Inference, inference server, serving, and inference optimization are four different things.",
+          "The difference matters when you design infrastructure."
+        ]
+      },
+      "bn": {
+        "short": "শব্দ",
+        "title": "চারটি আলাদা জিনিস",
+        "body": [
+          "ইনফারেন্স, ইনফারেন্স সার্ভার, সার্ভিং আর ইনফারেন্স অপটিমাইজেশন চারটি আলাদা জিনিস।",
+          "ইনফ্রাস্ট্রাকচার বানানোর সময় এই পার্থক্য কাজে লাগে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "inf",
+          "state": "hot",
+          "sub": {
+            "en": "the computation",
+            "bn": "গণনা নিজে"
+          }
+        },
+        {
+          "id": "srv",
+          "state": "hot",
+          "sub": {
+            "en": "loads the model",
+            "bn": "মডেল লোড করে"
+          }
+        },
+        {
+          "id": "svc",
+          "state": "hot",
+          "sub": {
+            "en": "whole service",
+            "bn": "পুরো সেবা"
+          }
+        },
+        {
+          "id": "opt",
+          "state": "hot",
+          "sub": {
+            "en": "faster, cheaper",
+            "bn": "দ্রুত, সস্তা"
+          },
+          "x": 560,
+          "y": 240
+        }
+      ],
+      "links": [],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Request",
+        "title": "One request, five steps",
+        "body": [
+          "One request goes through five steps: tokenize, schedule, prefill, decode, and stream."
+        ]
+      },
+      "bn": {
+        "short": "রিকোয়েস্ট",
+        "title": "একটি রিকোয়েস্ট, পাঁচ ধাপ",
+        "body": [
+          "একটি রিকোয়েস্ট পাঁচ ধাপ পার হয়: টোকেনাইজ, শিডিউল, প্রিফিল, ডিকোড ও স্ট্রিম।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tk",
+          "state": "hot"
+        },
+        {
+          "id": "q",
+          "state": "hot"
+        },
+        {
+          "id": "pf",
+          "state": "hot"
+        },
+        {
+          "id": "dc",
+          "state": "hot"
+        },
+        {
+          "id": "usr",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "tk",
+          "to": "q",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "q",
+          "to": "pf",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pf",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "dc",
+          "to": "usr",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Phases",
+        "title": "Prefill, then decode",
+        "body": [
+          "Prefill reads the whole prompt in one pass. Decode then makes the answer one token per step.",
+          "The KV cache is a memory of saved results for every token so far, so the model can look back at them while it writes."
+        ]
+      },
+      "bn": {
+        "short": "ফেজ",
+        "title": "প্রিফিল, তারপর ডিকোড",
+        "body": [
+          "প্রিফিল একবারে পুরো প্রম্পট পড়ে। ডিকোড তারপর প্রতি ধাপে একটি টোকেন করে উত্তর বানায়।",
+          "KV ক্যাশ হলো এখন পর্যন্ত আসা প্রতিটি টোকেনের হিসাবের ফল জমিয়ে রাখার জায়গা, যাতে মডেল লেখার সময় সেগুলো দেখে নিতে পারে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "q",
+          "state": "dim"
+        },
+        {
+          "id": "pf",
+          "state": "hot",
+          "sub": {
+            "en": "whole prompt",
+            "bn": "পুরো প্রম্পট"
+          }
+        },
+        {
+          "id": "dc",
+          "state": "hot",
+          "sub": {
+            "en": "one token per step",
+            "bn": "প্রতি ধাপে একটি টোকেন"
+          }
+        },
+        {
+          "id": "kv",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "pf",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pf",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "kv",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Times",
+        "title": "TTFT and TPOT",
+        "body": [
+          "TTFT is how long you wait for the first token. TPOT is the gap between the later tokens.",
+          "The example numbers are made up. The end-to-end time is 5,375 ms for 200 output tokens."
+        ]
+      },
+      "bn": {
+        "short": "সময়",
+        "title": "TTFT আর TPOT",
+        "body": [
+          "TTFT হলো প্রথম টোকেনের জন্য অপেক্ষার সময়। TPOT হলো পরের টোকেনগুলোর মাঝের সময়।",
+          "উদাহরণের সংখ্যাগুলো বানানো। ২০০টি আউটপুট টোকেনে মোট সময় ৫,৩৭৫ ms।"
+        ]
+      },
+      "show": [
+        {
+          "id": "pf",
+          "state": "hot",
+          "sub": {
+            "en": "TTFT",
+            "bn": "TTFT"
+          }
+        },
+        {
+          "id": "dc",
+          "state": "hot",
+          "sub": {
+            "en": "TPOT",
+            "bn": "TPOT"
+          }
+        },
+        {
+          "id": "usr",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "pf",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "dc",
+          "to": "usr",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "400 ms",
+          "bn": "৪০০ ms"
+        },
+        {
+          "en": "25 ms",
+          "bn": "২৫ ms"
+        },
+        {
+          "en": "5,375 ms",
+          "bn": "৫,৩৭৫ ms"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Stream",
+        "title": "Stream each token as it exists",
+        "body": [
+          "The server sends each token to the user as soon as it exists.",
+          "So the user starts reading early."
+        ]
+      },
+      "bn": {
+        "short": "স্ট্রিম",
+        "title": "প্রতিটি টোকেন তৈরি হওয়ামাত্র স্ট্রিম",
+        "body": [
+          "সার্ভার প্রতিটি টোকেন তৈরি হওয়ামাত্র ইউজারকে পাঠায়।",
+          "তাই ইউজার তাড়াতাড়ি পড়া শুরু করে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "dc",
+          "state": "hot",
+          "sub": {
+            "en": "a token exists",
+            "bn": "টোকেন তৈরি"
+          }
+        },
+        {
+          "id": "usr",
+          "state": "hot",
+          "sub": {
+            "en": "reads early",
+            "bn": "তাড়াতাড়ি পড়ে"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "dc",
+          "to": "usr",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Optimize",
+        "title": "Techniques that help certain things",
+        "body": [
+          "Inference optimization means techniques that make inference faster, cheaper, or both, without lowering quality much.",
+          "Each technique helps certain things most, such as TTFT, TPOT, throughput, or memory."
+        ]
+      },
+      "bn": {
+        "short": "অপটিমাইজ",
+        "title": "কৌশল, যা কিছু জিনিসে সাহায্য করে",
+        "body": [
+          "ইনফারেন্স অপটিমাইজেশন মানে যেসব কৌশল ইনফারেন্সকে দ্রুত, সস্তা বা দুটোই করে, মান খুব বেশি না কমিয়ে।",
+          "প্রতিটি কৌশল কিছু নির্দিষ্ট জিনিস সবচেয়ে বেশি ভালো করে, যেমন TTFT, TPOT, থ্রুপুট বা মেমরি।"
+        ]
+      },
+      "show": [
+        {
+          "id": "opt",
+          "state": "hot"
+        },
+        {
+          "id": "pf",
+          "state": "hot",
+          "sub": {
+            "en": "TTFT",
+            "bn": "TTFT"
+          }
+        },
+        {
+          "id": "dc",
+          "state": "hot",
+          "sub": {
+            "en": "TPOT",
+            "bn": "TPOT"
+          }
+        },
+        {
+          "id": "kv",
+          "state": "hot",
+          "sub": {
+            "en": "memory",
+            "bn": "মেমরি"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "opt",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "opt",
+          "to": "pf",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "opt",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Limit",
+        "title": "Measure your own system",
+        "body": [
+          "Speed numbers depend on the model, the GPU, the batch size, and the prompt length.",
+          "Measure your own system."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "The example numbers are made up: do not treat them as your own speed."
+        }
+      },
+      "bn": {
+        "short": "সীমা",
+        "title": "নিজের সিস্টেম মাপুন",
+        "body": [
+          "গতির সংখ্যা নির্ভর করে মডেল, GPU, ব্যাচ সাইজ ও প্রম্পটের দৈর্ঘ্যের উপর।",
+          "নিজের সিস্টেমে মেপে দেখুন।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "উদাহরণের সংখ্যাগুলো বানানো: এগুলোকে নিজের গতি ভাববেন না।"
+        }
+      },
+      "show": [
+        {
+          "id": "pf",
+          "state": "hot"
+        },
+        {
+          "id": "dc",
+          "state": "hot"
+        },
+        {
+          "id": "usr",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "pf",
+          "to": "dc",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "dc",
+          "to": "usr",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

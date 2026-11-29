@@ -1,0 +1,641 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "tok",
+      "kind": "user",
+      "label": {
+        "en": "Token",
+        "bn": "টোকেন"
+      },
+      "x": 85,
+      "y": 162
+    },
+    {
+      "id": "rt",
+      "kind": "tool",
+      "label": {
+        "en": "Router",
+        "bn": "রাউটার"
+      },
+      "x": 265,
+      "y": 162
+    },
+    {
+      "id": "e1",
+      "kind": "model",
+      "label": {
+        "en": "Expert",
+        "bn": "এক্সপার্ট"
+      },
+      "x": 470,
+      "y": 62
+    },
+    {
+      "id": "e2",
+      "kind": "model",
+      "label": {
+        "en": "Expert",
+        "bn": "এক্সপার্ট"
+      },
+      "x": 470,
+      "y": 162
+    },
+    {
+      "id": "e3",
+      "kind": "model",
+      "label": {
+        "en": "Expert",
+        "bn": "এক্সপার্ট"
+      },
+      "x": 470,
+      "y": 262
+    },
+    {
+      "id": "out",
+      "kind": "note",
+      "label": {
+        "en": "Output",
+        "bn": "আউটপুট"
+      },
+      "x": 650,
+      "y": 162
+    },
+    {
+      "id": "bal",
+      "kind": "shield",
+      "label": {
+        "en": "Balancing",
+        "bn": "ব্যালেন্সিং"
+      },
+      "x": 150,
+      "y": 270
+    },
+    {
+      "id": "tot",
+      "kind": "model",
+      "label": {
+        "en": "Sparse (total)",
+        "bn": "স্পার্স (মোট)"
+      },
+      "x": 200,
+      "y": 162
+    },
+    {
+      "id": "act",
+      "kind": "model",
+      "label": {
+        "en": "Active",
+        "bn": "অ্যাকটিভ"
+      },
+      "x": 560,
+      "y": 162
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Total size",
+      "bn": "মোট আকার"
+    },
+    {
+      "en": "Active size",
+      "bn": "অ্যাকটিভ আকার"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Idea",
+        "title": "A big layer where few parts work",
+        "body": [
+          "A Mixture of Experts is a big layer where only a few parts work for each token. The parts are experts: each one is one of many FFNs, feed-forward networks.",
+          "A small router chooses which parts, and it must be kept fair."
+        ]
+      },
+      "bn": {
+        "short": "ধারণা",
+        "title": "বড় লেয়ার, মাত্র কয়েকটি অংশ কাজ করে",
+        "body": [
+          "মিক্সচার অফ এক্সপার্টস একটি বড় লেয়ার, যার মাত্র কয়েকটি অংশ প্রতিটি টোকেনের জন্য কাজ করে। অংশগুলো এক্সপার্ট: প্রতিটি অনেকগুলো FFN-এর (feed-forward network) একটি।",
+          "একটি ছোট রাউটার অংশগুলো বাছে, আর তাকে ন্যায্য রাখতে হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tok",
+          "state": "hot"
+        },
+        {
+          "id": "rt",
+          "state": "hot",
+          "sub": {
+            "en": "small network",
+            "bn": "ছোট নেটওয়ার্ক"
+          }
+        },
+        {
+          "id": "e1",
+          "state": "hot",
+          "sub": {
+            "en": "one of many FFNs",
+            "bn": "অনেক FFN-এর একটি"
+          }
+        },
+        {
+          "id": "e2",
+          "state": "hot"
+        },
+        {
+          "id": "e3",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "tok",
+          "to": "rt",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e1",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e2",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e3",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Router",
+        "title": "The router keeps the top k",
+        "body": [
+          "The router scores the experts for each token and picks a few. The others do no work for that token.",
+          "Top-k keeps only the k largest router scores, for example 2, and masks the others out so they get zero probability."
+        ]
+      },
+      "bn": {
+        "short": "রাউটার",
+        "title": "রাউটার সেরা k-টি রাখে",
+        "body": [
+          "রাউটার প্রতিটি টোকেনের জন্য এক্সপার্টদের স্কোর দেয় এবং কয়েকটি বাছে। বাকিরা সেই টোকেনের জন্য কাজ করে না।",
+          "Top-k মানে রাউটারের সবচেয়ে বড় k-টি স্কোর রাখা, যেমন ২টি, আর বাকিগুলো বাদ দিয়ে শূন্য সম্ভাবনা দেওয়া।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tok",
+          "state": "dim"
+        },
+        {
+          "id": "rt",
+          "state": "hot",
+          "sub": {
+            "en": "top-k",
+            "bn": "top-k"
+          }
+        },
+        {
+          "id": "e1",
+          "state": "hot",
+          "sub": {
+            "en": "chosen",
+            "bn": "বাছা"
+          }
+        },
+        {
+          "id": "e2",
+          "state": "hot",
+          "sub": {
+            "en": "chosen",
+            "bn": "বাছা"
+          }
+        },
+        {
+          "id": "e3",
+          "state": "dim",
+          "sub": {
+            "en": "no work",
+            "bn": "কাজ করে না"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "rt",
+          "to": "e1",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e2",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e3",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Combine",
+        "title": "Add the outputs of the chosen experts",
+        "body": [
+          "The router scores the experts, keeps the top k, and adds their outputs using the router probabilities."
+        ]
+      },
+      "bn": {
+        "short": "যোগ",
+        "title": "বাছা এক্সপার্টদের আউটপুট যোগ",
+        "body": [
+          "রাউটার এক্সপার্টদের স্কোর দেয়, সেরা k-টি রাখে এবং রাউটারের সম্ভাবনা দিয়ে তাদের আউটপুট যোগ করে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "rt",
+          "state": "dim"
+        },
+        {
+          "id": "e1",
+          "state": "hot"
+        },
+        {
+          "id": "e2",
+          "state": "hot"
+        },
+        {
+          "id": "e3",
+          "state": "dim"
+        },
+        {
+          "id": "out",
+          "state": "hot",
+          "sub": {
+            "en": "probabilities",
+            "bn": "সম্ভাবনা"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "e1",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "e2",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Experts",
+        "title": "What an expert handles",
+        "body": [
+          "Experts seem to handle patterns of tokens and syntax, not subjects."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "The word expert does not mean a subject specialist: they seem to handle patterns, not subjects."
+        }
+      },
+      "bn": {
+        "short": "এক্সপার্ট",
+        "title": "এক্সপার্ট কী সামলায়",
+        "body": [
+          "এক্সপার্টরা বিষয় নয়, টোকেন আর সিনট্যাক্সের ধরন সামলায় বলে মনে হয়।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "এক্সপার্ট মানে বিষয়ের বিশেষজ্ঞ নয়: তারা বিষয় নয়, ধরন সামলায় বলে মনে হয়।"
+        }
+      },
+      "show": [
+        {
+          "id": "e1",
+          "state": "hot",
+          "sub": {
+            "en": "tokens and syntax",
+            "bn": "টোকেন আর সিনট্যাক্স"
+          }
+        },
+        {
+          "id": "e2",
+          "state": "hot",
+          "sub": {
+            "en": "tokens and syntax",
+            "bn": "টোকেন আর সিনট্যাক্স"
+          }
+        },
+        {
+          "id": "e3",
+          "state": "hot",
+          "sub": {
+            "en": "tokens and syntax",
+            "bn": "টোকেন আর সিনট্যাক্স"
+          }
+        }
+      ],
+      "links": [],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Balance",
+        "title": "Without balancing, a few experts win",
+        "body": [
+          "Load balancing means keeping all experts busy, so a few experts do not get most tokens while the rest hardly train.",
+          "Without balancing, popular experts learn faster and get even more tokens."
+        ]
+      },
+      "bn": {
+        "short": "ব্যালেন্স",
+        "title": "ব্যালেন্সিং ছাড়া কয়েকজনই জেতে",
+        "body": [
+          "লোড ব্যালেন্সিং মানে সব এক্সপার্টকে ব্যস্ত রাখা, যাতে কয়েকজন বেশিরভাগ টোকেন না পায় আর বাকিরা প্রায় ট্রেন না হয়।",
+          "ব্যালেন্সিং ছাড়া জনপ্রিয় এক্সপার্টরা দ্রুত শেখে আর আরও টোকেন পায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "rt",
+          "state": "warn"
+        },
+        {
+          "id": "e1",
+          "state": "warn",
+          "sub": {
+            "en": "popular",
+            "bn": "জনপ্রিয়"
+          }
+        },
+        {
+          "id": "e2",
+          "state": "dim"
+        },
+        {
+          "id": "e3",
+          "state": "dim",
+          "sub": {
+            "en": "hardly train",
+            "bn": "প্রায় ট্রেন হয় না"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "rt",
+          "to": "e1",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "rt",
+          "to": "e2",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "rt",
+          "to": "e3",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Fixes",
+        "title": "Fixes keep the router fair",
+        "body": [
+          "Fixes include a balancing loss and expert capacity."
+        ]
+      },
+      "bn": {
+        "short": "সমাধান",
+        "title": "সমাধান রাউটারকে ন্যায্য রাখে",
+        "body": [
+          "সমাধান: ব্যালেন্সিং লস, এক্সপার্ট ক্যাপাসিটি।"
+        ]
+      },
+      "show": [
+        {
+          "id": "bal",
+          "state": "hot",
+          "sub": {
+            "en": "balancing loss",
+            "bn": "ব্যালেন্সিং লস"
+          }
+        },
+        {
+          "id": "rt",
+          "state": "hot"
+        },
+        {
+          "id": "e1",
+          "state": "hot"
+        },
+        {
+          "id": "e2",
+          "state": "hot"
+        },
+        {
+          "id": "e3",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "bal",
+          "to": "rt",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e1",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e2",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "rt",
+          "to": "e3",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Sizes",
+        "title": "Total size versus active size",
+        "body": [
+          "The sparse (total) size counts every expert in the model, and all of them must be loaded into memory. The active size counts only the experts that run for one token.",
+          "Mixtral 8x7B has about 47B total parameters but about 13B active per token."
+        ]
+      },
+      "bn": {
+        "short": "আকার",
+        "title": "মোট আকার বনাম অ্যাকটিভ আকার",
+        "body": [
+          "স্পার্স (মোট) আকারে মডেলের প্রতিটি এক্সপার্ট গোনা হয়, আর সবগুলোকেই মেমরিতে লোড করতে হয়। অ্যাকটিভ আকারে শুধু সেই এক্সপার্টরা গোনা হয়, যারা একটি টোকেনের জন্য চলে।",
+          "Mixtral 8x7B-তে মোট প্যারামিটার প্রায় ৪৭B, কিন্তু প্রতি টোকেনে সক্রিয় প্রায় ১৩B।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tot",
+          "state": "hot",
+          "sub": {
+            "en": "about 47B",
+            "bn": "প্রায় ৪৭B"
+          }
+        },
+        {
+          "id": "act",
+          "state": "hot",
+          "sub": {
+            "en": "about 13B",
+            "bn": "প্রায় ১৩B"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "tot",
+          "to": "act",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "about 47B",
+          "bn": "প্রায় ৪৭B"
+        },
+        {
+          "en": "about 13B",
+          "bn": "প্রায় ১৩B"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "What to remember",
+        "body": [
+          "Compute is like a small model, but memory is like a large one.",
+          "Check total and active size before you compare costs."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "Total size and active size are different numbers: check both."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "যা মনে রাখবেন",
+        "body": [
+          "কম্পিউট ছোট মডেলের মতো, কিন্তু মেমরি বড় মডেলের মতো।",
+          "খরচ তুলনার আগে মোট আর অ্যাকটিভ আকার দেখুন।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "মোট আকার আর অ্যাকটিভ আকার আলাদা সংখ্যা: দুটোই দেখুন।"
+        }
+      },
+      "show": [
+        {
+          "id": "tot",
+          "state": "warn",
+          "sub": {
+            "en": "memory",
+            "bn": "মেমরি"
+          }
+        },
+        {
+          "id": "act",
+          "state": "hot",
+          "sub": {
+            "en": "compute",
+            "bn": "কম্পিউট"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "tot",
+          "to": "act",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "about 47B",
+          "bn": "প্রায় ৪৭B"
+        },
+        {
+          "en": "about 13B",
+          "bn": "প্রায় ১৩B"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,703 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "in",
+      "kind": "file",
+      "label": {
+        "en": "Input tokens",
+        "bn": "ইনপুট টোকেন"
+      },
+      "x": 140,
+      "y": 80
+    },
+    {
+      "id": "emb",
+      "kind": "model",
+      "label": {
+        "en": "Embedding",
+        "bn": "এমবেডিং"
+      },
+      "x": 390,
+      "y": 80
+    },
+    {
+      "id": "attn",
+      "kind": "model",
+      "label": {
+        "en": "Self-attention",
+        "bn": "সেলফ-অ্যাটেনশন"
+      },
+      "x": 630,
+      "y": 80
+    },
+    {
+      "id": "mlp",
+      "kind": "model",
+      "label": {
+        "en": "MLP",
+        "bn": "MLP"
+      },
+      "x": 560,
+      "y": 240
+    },
+    {
+      "id": "out",
+      "kind": "chart",
+      "label": {
+        "en": "Output",
+        "bn": "আউটপুট"
+      },
+      "x": 190,
+      "y": 240
+    },
+    {
+      "id": "nano",
+      "kind": "model",
+      "label": {
+        "en": "nano-GPT",
+        "bn": "nano-GPT"
+      },
+      "x": 150,
+      "y": 100
+    },
+    {
+      "id": "small",
+      "kind": "model",
+      "label": {
+        "en": "GPT-2 (small)",
+        "bn": "GPT-2 (small)"
+      },
+      "x": 480,
+      "y": 100
+    },
+    {
+      "id": "xl",
+      "kind": "model",
+      "label": {
+        "en": "GPT-2 (XL)",
+        "bn": "GPT-2 (XL)"
+      },
+      "x": 480,
+      "y": 240
+    },
+    {
+      "id": "gpt3",
+      "kind": "model",
+      "label": {
+        "en": "GPT-3",
+        "bn": "GPT-3"
+      },
+      "x": 150,
+      "y": 240
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Positions (T)",
+      "bn": "পজিশন (T)"
+    },
+    {
+      "en": "Width (C)",
+      "bn": "প্রস্থ (C)"
+    },
+    {
+      "en": "Blocks",
+      "bn": "ব্লক"
+    },
+    {
+      "en": "Parameters",
+      "bn": "প্যারামিটার"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels and numbers are the section's own.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেল আর সংখ্যাগুলো সেকশনের নিজের।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Tour",
+        "title": "A 3D tour inside a GPT-style model",
+        "body": [
+          "LLM Visualization is a 3D tour inside a GPT-style model, where every number is a small cube.",
+          "It helps you see how big each part is and follow one token from input to output."
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "Use a desktop browser. The page is a 3D scene and a phone screen is too small for it."
+        }
+      },
+      "bn": {
+        "short": "ভ্রমণ",
+        "title": "GPT-ধরনের মডেলের ভেতরে 3D ভ্রমণ",
+        "body": [
+          "LLM Visualization হলো GPT-ধরনের মডেলের ভেতরে একটি 3D ভ্রমণ, যেখানে প্রতিটি সংখ্যা একটি ছোট কিউব।",
+          "এতে প্রতিটি অংশ কত বড় তা দেখা যায় এবং একটি টোকেনকে ইনপুট থেকে আউটপুট পর্যন্ত অনুসরণ করা যায়।"
+        ],
+        "note": {
+          "kind": "tip",
+          "html": "ডেস্কটপ ব্রাউজার ব্যবহার করুন। পাতাটি একটি 3D দৃশ্য, ফোনের স্ক্রিন এর জন্য খুব ছোট।"
+        }
+      },
+      "show": [
+        {
+          "id": "in",
+          "state": "hot"
+        },
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "attn",
+          "state": "hot"
+        },
+        {
+          "id": "mlp",
+          "state": "hot"
+        },
+        {
+          "id": "out",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "in",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Models",
+        "title": "Four models, one design",
+        "body": [
+          "The page includes four models: nano-GPT, GPT-2 (small), GPT-2 (XL) and GPT-3. They share one design.",
+          "Only the numbers get bigger, from nano-GPT to GPT-3."
+        ]
+      },
+      "bn": {
+        "short": "মডেল",
+        "title": "চারটি মডেল, একই নকশা",
+        "body": [
+          "পাতায় চারটি মডেল আছে: nano-GPT, GPT-2 (small), GPT-2 (XL) আর GPT-3। এগুলোর নকশা একই।",
+          "nano-GPT থেকে GPT-3 পর্যন্ত শুধু সংখ্যা বড় হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "nano",
+          "state": "hot",
+          "sub": {
+            "en": "about 86K",
+            "bn": "প্রায় ৮৬ হাজার"
+          }
+        },
+        {
+          "id": "small",
+          "state": "hot",
+          "sub": {
+            "en": "about 124M",
+            "bn": "প্রায় ১২৪ মিলিয়ন"
+          }
+        },
+        {
+          "id": "xl",
+          "state": "hot",
+          "sub": {
+            "en": "about 1.56B",
+            "bn": "প্রায় ১.৫৬B"
+          }
+        },
+        {
+          "id": "gpt3",
+          "state": "hot",
+          "sub": {
+            "en": "about 175B",
+            "bn": "প্রায় ১৭৫ বিলিয়ন"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "nano",
+          "to": "small",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "small",
+          "to": "xl",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "xl",
+          "to": "gpt3",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        {
+          "en": "about 86K to about 175B",
+          "bn": "প্রায় ৮৬ হাজার থেকে প্রায় ১৭৫ বিলিয়ন"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Table",
+        "title": "The data is a table",
+        "body": [
+          "A position (T) is one slot in the input. The data is a table with one row for each position.",
+          "The width (C) is how many numbers each position's row holds. GPT-2 (small) has 768."
+        ]
+      },
+      "bn": {
+        "short": "টেবিল",
+        "title": "ডেটা একটি টেবিল",
+        "body": [
+          "পজিশন (T) হলো ইনপুটের একটি ঘর। ডেটা একটি টেবিল, যেখানে প্রতি পজিশনে একটি সারি।",
+          "প্রস্থ (C) হলো প্রতিটি পজিশনের সারিতে কয়টি সংখ্যা থাকে। GPT-2 (small)-এ ৭৬৮টি।"
+        ]
+      },
+      "show": [
+        {
+          "id": "in",
+          "state": "hot",
+          "sub": {
+            "en": "Position (T)",
+            "bn": "পজিশন (T)"
+          }
+        },
+        {
+          "id": "emb",
+          "state": "hot",
+          "sub": {
+            "en": "768 numbers",
+            "bn": "৭৬৮টি সংখ্যা"
+          }
+        },
+        {
+          "id": "attn",
+          "state": "dim"
+        },
+        {
+          "id": "mlp",
+          "state": "dim"
+        },
+        {
+          "id": "out",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "in",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        "1,024",
+        "768",
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Block",
+        "title": "One block repeats",
+        "body": [
+          "A block is one repeat of attention plus MLP. GPT-2 (small) stacks 12 identical blocks.",
+          "Once you understand one block, you understand all of them, because the same block repeats."
+        ]
+      },
+      "bn": {
+        "short": "ব্লক",
+        "title": "একটি ব্লক বারবার আসে",
+        "body": [
+          "ব্লক হলো অ্যাটেনশন আর MLP-এর একটি পুনরাবৃত্তি। GPT-2 (small)-এ ১২টি একই রকম ব্লক সাজানো।",
+          "একটি ব্লক বুঝলে সবগুলো বোঝা যায়, কারণ একই ব্লক বারবার আসে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "attn",
+          "state": "hot",
+          "sub": {
+            "en": "one block",
+            "bn": "একটি ব্লক"
+          }
+        },
+        {
+          "id": "mlp",
+          "state": "hot",
+          "sub": {
+            "en": "12 identical blocks",
+            "bn": "১২টি একই রকম ব্লক"
+          }
+        },
+        {
+          "id": "emb",
+          "state": "dim"
+        },
+        {
+          "id": "out",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        "1,024",
+        "768",
+        "12",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Attention",
+        "title": "Q, K, V and the causal mask",
+        "body": [
+          "Q, K and V are three matrices used in self-attention. They let each token compare itself with earlier tokens.",
+          "The causal mask is a rule that hides later positions, so a token cannot read the future."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "The causal mask hides later positions, so a token cannot read the future."
+        }
+      },
+      "bn": {
+        "short": "অ্যাটেনশন",
+        "title": "Q, K, V আর কজাল মাস্ক",
+        "body": [
+          "Q, K ও V সেলফ-অ্যাটেনশনে ব্যবহৃত তিনটি ম্যাট্রিক্স। এগুলো দিয়ে প্রতিটি টোকেন আগের টোকেনগুলোর সাথে নিজেকে মেলায়।",
+          "কজাল মাস্ক হলো পরের পজিশনগুলো লুকিয়ে রাখার নিয়ম, যাতে টোকেন ভবিষ্যৎ পড়তে না পারে।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "কজাল মাস্ক পরের পজিশনগুলো লুকিয়ে রাখে, তাই টোকেন ভবিষ্যৎ পড়তে পারে না।"
+        }
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "dim"
+        },
+        {
+          "id": "attn",
+          "state": "hot",
+          "sub": {
+            "en": "Q, K and V",
+            "bn": "Q, K ও V"
+          }
+        },
+        {
+          "id": "mlp",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Output",
+        "title": "Logits, then probabilities",
+        "body": [
+          "The logits are the raw scores at the end of the model.",
+          "Softmax turns them into probabilities."
+        ]
+      },
+      "bn": {
+        "short": "আউটপুট",
+        "title": "লজিট, তারপর সম্ভাবনা",
+        "body": [
+          "লজিট হলো মডেলের শেষে পাওয়া কাঁচা স্কোর।",
+          "সফটম্যাক্স এগুলোকে সম্ভাবনায় বদলায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "mlp",
+          "state": "dim"
+        },
+        {
+          "id": "out",
+          "state": "hot",
+          "sub": {
+            "en": "logits → softmax",
+            "bn": "লজিট → সফটম্যাক্স"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Why 3D",
+        "title": "Why a 3D picture helps",
+        "body": [
+          "You see the size of things and the data flow. You also see the same block repeat.",
+          "Seeing sizes and data flow in 3D shows what a formula hides."
+        ],
+        "points": [
+          "The size of things",
+          "The data flow",
+          "The same block repeating"
+        ]
+      },
+      "bn": {
+        "short": "কেন 3D",
+        "title": "3D ছবি কেন কাজে লাগে",
+        "body": [
+          "আপনি জিনিসের আকার আর ডেটার চলাচল দেখেন। একই ব্লক বারবার আসাও দেখেন।",
+          "3D ছবিতে আকার আর ডেটার চলাচল দেখা যায়, যা সূত্রে লুকিয়ে থাকে।"
+        ],
+        "points": [
+          "জিনিসের আকার",
+          "ডেটার চলাচল",
+          "একই ব্লক বারবার আসা"
+        ]
+      },
+      "show": [
+        {
+          "id": "in",
+          "state": "hot"
+        },
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "attn",
+          "state": "hot"
+        },
+        {
+          "id": "mlp",
+          "state": "hot"
+        },
+        {
+          "id": "out",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "in",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: one forward pass, fixed models",
+        "body": [
+          "The page shows one forward pass of fixed models.",
+          "It does not train anything, and it skips newer parts."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "It does not show newer parts such as grouped-query attention or mixture of experts."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: একটি ফরওয়ার্ড পাস, স্থির মডেল",
+        "body": [
+          "পাতাটি স্থির মডেলের একটি ফরওয়ার্ড পাস দেখায়।",
+          "এটি ট্রেনিং দেখায় না, নতুন অংশগুলোও দেখায় না।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "এটি গ্রুপড-কুয়েরি অ্যাটেনশন বা মিক্সচার অব এক্সপার্টসের মতো নতুন অংশ দেখায় না।"
+        }
+      },
+      "show": [
+        {
+          "id": "in",
+          "state": "hot"
+        },
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "attn",
+          "state": "hot"
+        },
+        {
+          "id": "mlp",
+          "state": "hot"
+        },
+        {
+          "id": "out",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "in",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "emb",
+          "to": "attn",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "mlp",
+          "to": "out",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

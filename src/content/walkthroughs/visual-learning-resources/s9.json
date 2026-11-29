@@ -1,0 +1,574 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "i1",
+      "kind": "note",
+      "label": {
+        "en": "Idea: a place",
+        "bn": "ধারণা: একটি জায়গা"
+      },
+      "x": 150,
+      "y": 80
+    },
+    {
+      "id": "i2",
+      "kind": "note",
+      "label": {
+        "en": "Idea: a language",
+        "bn": "ধারণা: একটি ভাষা"
+      },
+      "x": 150,
+      "y": 244
+    },
+    {
+      "id": "nr",
+      "kind": "model",
+      "label": {
+        "en": "One neuron",
+        "bn": "একটি নিউরন"
+      },
+      "x": 500,
+      "y": 162
+    },
+    {
+      "id": "act",
+      "kind": "file",
+      "label": {
+        "en": "Activation",
+        "bn": "অ্যাক্টিভেশন"
+      },
+      "x": 110,
+      "y": 162
+    },
+    {
+      "id": "sae",
+      "kind": "tool",
+      "label": {
+        "en": "Sparse autoencoder",
+        "bn": "স্পার্স অটোএনকোডার"
+      },
+      "x": 340,
+      "y": 162
+    },
+    {
+      "id": "ft",
+      "kind": "model",
+      "label": {
+        "en": "Features",
+        "bn": "ফিচার"
+      },
+      "x": 600,
+      "y": 162
+    },
+    {
+      "id": "gs",
+      "kind": "model",
+      "label": {
+        "en": "Gemma Scope",
+        "bn": "Gemma Scope"
+      },
+      "x": 600,
+      "y": 262
+    },
+    {
+      "id": "np",
+      "kind": "browser",
+      "label": {
+        "en": "Neuronpedia",
+        "bn": "Neuronpedia"
+      },
+      "x": 150,
+      "y": 262
+    },
+    {
+      "id": "pg",
+      "kind": "note",
+      "label": {
+        "en": "Feature page",
+        "bn": "ফিচার পাতা"
+      },
+      "x": 150,
+      "y": 162
+    },
+    {
+      "id": "top",
+      "kind": "file",
+      "label": {
+        "en": "Top examples",
+        "bn": "সবচেয়ে সক্রিয় উদাহরণ"
+      },
+      "x": 500,
+      "y": 70
+    },
+    {
+      "id": "wk",
+      "kind": "file",
+      "label": {
+        "en": "Weak examples",
+        "bn": "দুর্বল উদাহরণ"
+      },
+      "x": 500,
+      "y": 254
+    },
+    {
+      "id": "stl",
+      "kind": "tool",
+      "label": {
+        "en": "Steering",
+        "bn": "স্টিয়ারিং"
+      },
+      "x": 340,
+      "y": 162
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Strength (α)",
+      "bn": "শক্তি (α)"
+    },
+    {
+      "en": "Text",
+      "bn": "লেখা"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Problem",
+        "title": "One neuron, several ideas",
+        "body": [
+          "A model packs many ideas into the same neurons, in overlapping ways. This is called superposition.",
+          "So one neuron fires for several unrelated things."
+        ]
+      },
+      "bn": {
+        "short": "সমস্যা",
+        "title": "একটি নিউরন, কয়েকটি ধারণা",
+        "body": [
+          "মডেল অনেক ধারণা একই নিউরনে জড়িয়ে রাখে। একে সুপারপজিশন বলে।",
+          "তাই একটি নিউরন কয়েকটি সম্পর্কহীন জিনিসে সক্রিয় হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "i1",
+          "state": "hot"
+        },
+        {
+          "id": "i2",
+          "state": "hot"
+        },
+        {
+          "id": "nr",
+          "state": "warn",
+          "sub": {
+            "en": "several unrelated things",
+            "bn": "কয়েকটি সম্পর্কহীন জিনিস"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "i1",
+          "to": "nr",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "i2",
+          "to": "nr",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "SAE",
+        "title": "A sparse autoencoder splits the activity",
+        "body": [
+          "A sparse autoencoder, SAE, turns an activation into a wide vector with only a few active entries, then rebuilds the activation.",
+          "In the example, an activation of 2,304 numbers becomes a wide vector of 16,384 features with a few active. Sizes are examples."
+        ]
+      },
+      "bn": {
+        "short": "SAE",
+        "title": "স্পার্স অটোএনকোডার সক্রিয়তা ভাগ করে",
+        "body": [
+          "স্পার্স অটোএনকোডার (SAE) অ্যাক্টিভেশনকে চওড়া ভেক্টরে বদলায়, যেখানে মাত্র কয়েকটি ঘর সক্রিয়। তারপর সে অ্যাক্টিভেশন আবার বানায়।",
+          "উদাহরণে ২,৩০৪টি সংখ্যার অ্যাক্টিভেশন একটি চওড়া ভেক্টরে (১৬,৩৮৪টি ফিচার) পরিণত হয়, যার অল্প কয়েকটি সক্রিয়। আকারগুলো উদাহরণ।"
+        ]
+      },
+      "show": [
+        {
+          "id": "act",
+          "state": "hot"
+        },
+        {
+          "id": "sae",
+          "state": "hot"
+        },
+        {
+          "id": "ft",
+          "state": "hot",
+          "sub": {
+            "en": "wide, a few active",
+            "bn": "চওড়া, অল্প সক্রিয়"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "act",
+          "to": "sae",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "sae",
+          "to": "ft",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Gemma",
+        "title": "Neuronpedia shows SAE output",
+        "body": [
+          "Neuronpedia shows the output of such SAEs.",
+          "One featured release is Gemma Scope, a set of open SAEs that Google DeepMind trained on Gemma 2."
+        ]
+      },
+      "bn": {
+        "short": "Gemma",
+        "title": "Neuronpedia SAE-র আউটপুট দেখায়",
+        "body": [
+          "Neuronpedia এমন SAE-র আউটপুট দেখায়।",
+          "একটি বিশেষ রিলিজ Gemma Scope, ওপেন SAE-র একটি সেট, যা Google DeepMind Gemma 2-এর উপর ট্রেন করেছে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "gs",
+          "state": "hot",
+          "sub": {
+            "en": "open SAEs",
+            "bn": "ওপেন SAE"
+          }
+        },
+        {
+          "id": "ft",
+          "state": "hot"
+        },
+        {
+          "id": "np",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "gs",
+          "to": "ft",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "ft",
+          "to": "np",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Page",
+        "title": "Read a feature page",
+        "body": [
+          "Read a feature page by checking its top examples and weak examples.",
+          "The explanation is a first guess, not a fact."
+        ]
+      },
+      "bn": {
+        "short": "পাতা",
+        "title": "ফিচার পাতা পড়ুন",
+        "body": [
+          "ফিচার পাতা পড়তে সবচেয়ে সক্রিয় আর দুর্বল উদাহরণ দেখুন।",
+          "ব্যাখ্যা প্রথম অনুমান, তথ্য নয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "pg",
+          "state": "hot",
+          "sub": {
+            "en": "first guess",
+            "bn": "প্রথম অনুমান"
+          }
+        },
+        {
+          "id": "top",
+          "state": "hot"
+        },
+        {
+          "id": "wk",
+          "state": "warn"
+        }
+      ],
+      "links": [
+        {
+          "from": "pg",
+          "to": "top",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pg",
+          "to": "wk",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Steering",
+        "title": "Steering tests a feature",
+        "body": [
+          "Steering adds a scaled copy of a feature's direction to the activation while the model writes.",
+          "It tests whether the feature matters."
+        ]
+      },
+      "bn": {
+        "short": "স্টিয়ারিং",
+        "title": "স্টিয়ারিং ফিচার পরীক্ষা করে",
+        "body": [
+          "স্টিয়ারিং মডেল লেখার সময় অ্যাক্টিভেশনে ফিচারের দিকের একটি মাপমতো কপি যোগ করে।",
+          "এতে বোঝা যায় ফিচারটি আসলে কাজে লাগে কিনা।"
+        ]
+      },
+      "show": [
+        {
+          "id": "ft",
+          "state": "hot"
+        },
+        {
+          "id": "stl",
+          "state": "hot"
+        },
+        {
+          "id": "act",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "ft",
+          "to": "stl",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "stl",
+          "to": "act",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Small α",
+        "title": "A small strength leans toward the idea",
+        "body": [
+          "With a small steering strength (α), the text leans a little toward the idea."
+        ]
+      },
+      "bn": {
+        "short": "ছোট α",
+        "title": "ছোট শক্তিতে লেখা ধারণার দিকে ঝোঁকে",
+        "body": [
+          "স্টিয়ারিংয়ের শক্তি (α) ছোট হলে লেখা ধারণার দিকে একটু ঝোঁকে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "stl",
+          "state": "hot",
+          "sub": {
+            "en": "small α",
+            "bn": "ছোট α"
+          }
+        },
+        {
+          "id": "act",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "stl",
+          "to": "act",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "small",
+          "bn": "ছোট"
+        },
+        {
+          "en": "leans toward the idea",
+          "bn": "ধারণার দিকে ঝোঁকে"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Too large",
+        "title": "A too large strength breaks the text",
+        "body": [
+          "A too large α makes the text break down."
+        ]
+      },
+      "bn": {
+        "short": "খুব বড়",
+        "title": "খুব বড় শক্তিতে লেখা ভেঙে পড়ে",
+        "body": [
+          "α খুব বড় হলে লেখা ভেঙে পড়ে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "stl",
+          "state": "warn",
+          "sub": {
+            "en": "too large α",
+            "bn": "খুব বড় α"
+          }
+        },
+        {
+          "id": "act",
+          "state": "warn"
+        }
+      ],
+      "links": [
+        {
+          "from": "stl",
+          "to": "act",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        {
+          "en": "too large",
+          "bn": "খুব বড়"
+        },
+        {
+          "en": "breaks down",
+          "bn": "ভেঙে পড়ে"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "What to remember",
+        "body": [
+          "Features are hypotheses.",
+          "Check a claim with examples and with steering before you rely on it."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "A feature label is a first guess: test it with examples and with steering."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "যা মনে রাখবেন",
+        "body": [
+          "ফিচার হলো অনুমান।",
+          "ভরসা করার আগে উদাহরণ আর স্টিয়ারিং দিয়ে যাচাই করুন।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "ফিচারের লেবেল প্রথম অনুমান: উদাহরণ আর স্টিয়ারিং দিয়ে পরীক্ষা করুন।"
+        }
+      },
+      "show": [
+        {
+          "id": "pg",
+          "state": "hot"
+        },
+        {
+          "id": "top",
+          "state": "hot"
+        },
+        {
+          "id": "wk",
+          "state": "hot"
+        },
+        {
+          "id": "stl",
+          "state": "hot",
+          "x": 500,
+          "y": 162
+        }
+      ],
+      "links": [
+        {
+          "from": "pg",
+          "to": "top",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pg",
+          "to": "wk",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "pg",
+          "to": "stl",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    }
+  ]
+}

@@ -515,8 +515,11 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
       <p aria-live="polite" className="sr-only">
         {ui.walkStepOf(index + 1, steps.length)}: {text.title}
       </p>
-      <div key={index} className="voice-fade mt-4">
-        <h4 className="font-display text-[20px] font-semibold leading-snug text-text">{text.title}</h4>
+      <div key={index} className="voice-fade wk-panel mt-4">
+        <p aria-hidden className={`${label} wk-kicker`}>
+          {ui.walkStepOf(index + 1, steps.length)}
+        </p>
+        <h4 className="mt-1 font-display text-[20px] font-semibold leading-snug text-text">{text.title}</h4>
         {text.body.map((html, i) => (
           <Inline key={i} as="p" html={html} className="mt-2 text-[16px] leading-[1.75] text-pretty text-text-dim" />
         ))}

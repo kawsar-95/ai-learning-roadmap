@@ -1,0 +1,565 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "inp",
+      "kind": "file",
+      "label": {
+        "en": "Long input",
+        "bn": "লম্বা ইনপুট"
+      },
+      "x": 95,
+      "y": 162
+    },
+    {
+      "id": "kv",
+      "kind": "cache",
+      "label": {
+        "en": "KV cache",
+        "bn": "KV ক্যাশ"
+      },
+      "x": 320,
+      "y": 70
+    },
+    {
+      "id": "cmp",
+      "kind": "server",
+      "label": {
+        "en": "Compute",
+        "bn": "কম্পিউট"
+      },
+      "x": 320,
+      "y": 254
+    },
+    {
+      "id": "mha",
+      "kind": "model",
+      "label": {
+        "en": "MHA",
+        "bn": "MHA"
+      },
+      "x": 620,
+      "y": 162
+    },
+    {
+      "id": "gqa",
+      "kind": "model",
+      "label": {
+        "en": "GQA",
+        "bn": "GQA"
+      },
+      "x": 620,
+      "y": 162
+    },
+    {
+      "id": "mla",
+      "kind": "model",
+      "label": {
+        "en": "MLA",
+        "bn": "MLA"
+      },
+      "x": 620,
+      "y": 162
+    },
+    {
+      "id": "swa",
+      "kind": "model",
+      "label": {
+        "en": "Sliding window",
+        "bn": "স্লাইডিং উইন্ডো"
+      },
+      "x": 620,
+      "y": 162
+    },
+    {
+      "id": "dsa",
+      "kind": "model",
+      "label": {
+        "en": "DSA",
+        "bn": "DSA"
+      },
+      "x": 620,
+      "y": 162
+    },
+    {
+      "id": "hyb",
+      "kind": "model",
+      "label": {
+        "en": "Hybrid",
+        "bn": "হাইব্রিড"
+      },
+      "x": 620,
+      "y": 162
+    }
+  ],
+  "metrics": [
+    {
+      "en": "KV cache",
+      "bn": "KV ক্যাশ"
+    },
+    {
+      "en": "Compute",
+      "bn": "কম্পিউট"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Costs",
+        "title": "Two costs grow with input length",
+        "body": [
+          "Standard attention has two costs that grow with input length: the KV cache and the compute.",
+          "The KV cache is the stored keys and values of every earlier token, so the model does not recompute them for each new token."
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "Each variant attacks one of these costs: KV cache memory, compute, or both."
+        }
+      },
+      "bn": {
+        "short": "খরচ",
+        "title": "ইনপুটের সাথে দুটি খরচ বাড়ে",
+        "body": [
+          "সাধারণ অ্যাটেনশনের দুটি খরচ ইনপুটের দৈর্ঘ্যের সাথে বাড়ে: KV ক্যাশ আর কম্পিউট।",
+          "KV ক্যাশ হলো আগের প্রতিটি টোকেনের জমা রাখা কি আর ভ্যালু, যাতে নতুন টোকেনের জন্য আবার হিসাব করতে না হয়।"
+        ],
+        "note": {
+          "kind": "insight",
+          "html": "প্রতিটি ভ্যারিয়েন্ট এই খরচগুলোর একটি কমায়: KV ক্যাশের মেমরি, কম্পিউট, বা দুটিই।"
+        }
+      },
+      "show": [
+        {
+          "id": "inp",
+          "state": "hot"
+        },
+        {
+          "id": "kv",
+          "state": "warn"
+        },
+        {
+          "id": "cmp",
+          "state": "warn"
+        }
+      ],
+      "links": [
+        {
+          "from": "inp",
+          "to": "kv",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "inp",
+          "to": "cmp",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "MHA",
+        "title": "MHA is the baseline",
+        "body": [
+          "MHA, multi-head attention, is the standard design and the baseline.",
+          "Every head keeps its own keys and values, so it saves nothing."
+        ]
+      },
+      "bn": {
+        "short": "MHA",
+        "title": "MHA হলো তুলনার ভিত্তি",
+        "body": [
+          "MHA (multi-head attention) মূল নকশা, তুলনার ভিত্তি।",
+          "প্রতিটি হেড নিজের কী আর ভ্যালু রাখে, তাই কিছু বাঁচে না।"
+        ]
+      },
+      "show": [
+        {
+          "id": "inp",
+          "state": "dim"
+        },
+        {
+          "id": "kv",
+          "state": "warn"
+        },
+        {
+          "id": "cmp",
+          "state": "warn"
+        },
+        {
+          "id": "mha",
+          "state": "hot",
+          "sub": {
+            "en": "saves nothing",
+            "bn": "কিছু বাঁচে না"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "mha",
+          "to": "kv",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "mha",
+          "to": "cmp",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        {
+          "en": "saves nothing",
+          "bn": "কিছু বাঁচে না"
+        },
+        {
+          "en": "saves nothing",
+          "bn": "কিছু বাঁচে না"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "GQA",
+        "title": "GQA shares keys and values",
+        "body": [
+          "In GQA, grouped-query attention, several query heads share one set of keys and values.",
+          "This saves KV cache memory."
+        ]
+      },
+      "bn": {
+        "short": "GQA",
+        "title": "GQA কী আর ভ্যালু ভাগ করে",
+        "body": [
+          "GQA-তে (grouped-query attention) কয়েকটি কুয়েরি হেড একসেট কী আর ভ্যালু ভাগ করে নেয়।",
+          "এতে KV ক্যাশের মেমরি বাঁচে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "kv",
+          "state": "hot",
+          "sub": {
+            "en": "saves",
+            "bn": "বাঁচে"
+          }
+        },
+        {
+          "id": "cmp",
+          "state": "dim"
+        },
+        {
+          "id": "gqa",
+          "state": "hot",
+          "sub": {
+            "en": "shared keys and values",
+            "bn": "ভাগ করা কী আর ভ্যালু"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "gqa",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "saves",
+          "bn": "বাঁচে"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "MLA",
+        "title": "MLA stores one compressed form",
+        "body": [
+          "In MLA, multi-head latent attention, the model stores one compressed form and rebuilds the keys and values when needed.",
+          "This also saves KV cache memory."
+        ]
+      },
+      "bn": {
+        "short": "MLA",
+        "title": "MLA একটি সংকুচিত রূপ রাখে",
+        "body": [
+          "MLA-তে (multi-head latent attention) মডেল একটি সংকুচিত রূপ জমা রাখে এবং দরকারে কী আর ভ্যালু আবার বানায়।",
+          "এতেও KV ক্যাশের মেমরি বাঁচে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "kv",
+          "state": "hot",
+          "sub": {
+            "en": "saves",
+            "bn": "বাঁচে"
+          }
+        },
+        {
+          "id": "cmp",
+          "state": "dim"
+        },
+        {
+          "id": "mla",
+          "state": "hot",
+          "sub": {
+            "en": "one compressed form",
+            "bn": "একটি সংকুচিত রূপ"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "mla",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "saves",
+          "bn": "বাঁচে"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Window",
+        "title": "Sliding window reads only nearby tokens",
+        "body": [
+          "In sliding window attention, each token reads only a window of recent tokens, not the whole text.",
+          "This saves compute and memory at long length."
+        ]
+      },
+      "bn": {
+        "short": "উইন্ডো",
+        "title": "স্লাইডিং উইন্ডো শুধু কাছের টোকেন পড়ে",
+        "body": [
+          "স্লাইডিং উইন্ডো অ্যাটেনশনে প্রতিটি টোকেন পুরো লেখা নয়, শুধু কাছের কয়েকটি টোকেনের একটি উইন্ডো পড়ে।",
+          "লম্বা ইনপুটে কম্পিউট ও মেমরি বাঁচে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "kv",
+          "state": "hot",
+          "sub": {
+            "en": "saves",
+            "bn": "বাঁচে"
+          }
+        },
+        {
+          "id": "cmp",
+          "state": "hot",
+          "sub": {
+            "en": "saves",
+            "bn": "বাঁচে"
+          }
+        },
+        {
+          "id": "swa",
+          "state": "hot",
+          "sub": {
+            "en": "recent tokens only",
+            "bn": "শুধু কাছের টোকেন"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "swa",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "swa",
+          "to": "cmp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "saves",
+          "bn": "বাঁচে"
+        },
+        {
+          "en": "saves",
+          "bn": "বাঁচে"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "DSA",
+        "title": "DSA keeps only useful tokens",
+        "body": [
+          "In DSA, DeepSeek sparse attention, a learned selector keeps only the useful earlier tokens.",
+          "This saves compute at long length."
+        ]
+      },
+      "bn": {
+        "short": "DSA",
+        "title": "DSA শুধু কাজের টোকেন রাখে",
+        "body": [
+          "DSA-তে (DeepSeek sparse attention) একটি শেখা সিলেক্টর শুধু কাজের আগের টোকেনগুলো রাখে।",
+          "লম্বা ইনপুটে কম্পিউট বাঁচে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "kv",
+          "state": "dim"
+        },
+        {
+          "id": "cmp",
+          "state": "hot",
+          "sub": {
+            "en": "saves",
+            "bn": "বাঁচে"
+          }
+        },
+        {
+          "id": "dsa",
+          "state": "hot",
+          "sub": {
+            "en": "learned selector",
+            "bn": "শেখা সিলেক্টর"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "dsa",
+          "to": "cmp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        {
+          "en": "saves",
+          "bn": "বাঁচে"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Hybrid",
+        "title": "Hybrid mixes cheap and full layers",
+        "body": [
+          "A hybrid has mostly cheap linear layers, with a few full-attention layers mixed in.",
+          "In the section's table it saves cost at very long length."
+        ]
+      },
+      "bn": {
+        "short": "হাইব্রিড",
+        "title": "হাইব্রিড সস্তা আর ফুল লেয়ার মেশায়",
+        "body": [
+          "হাইব্রিডে বেশিরভাগ লেয়ার সস্তা লিনিয়ার ধরনের, মাঝে কয়েকটি ফুল অ্যাটেনশন লেয়ার।",
+          "সেকশনের টেবিলে এটি অনেক লম্বা ইনপুটে খরচ বাঁচায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "inp",
+          "state": "hot",
+          "sub": {
+            "en": "very long length",
+            "bn": "অনেক লম্বা ইনপুট"
+          }
+        },
+        {
+          "id": "hyb",
+          "state": "hot",
+          "sub": {
+            "en": "mostly linear layers",
+            "bn": "বেশিরভাগ লিনিয়ার লেয়ার"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "inp",
+          "to": "hyb",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "What to remember",
+        "body": [
+          "Each variant attacks one of the two costs: KV cache memory, compute, or both."
+        ],
+        "points": [
+          "GQA and MLA shrink the KV cache; sliding window and DSA cut compute at long length.",
+          "MHA is the baseline; every other variant is compared against it."
+        ]
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "যা মনে রাখবেন",
+        "body": [
+          "প্রতিটি ভ্যারিয়েন্ট দুটি খরচের একটি কমায়: KV ক্যাশের মেমরি, কম্পিউট, বা দুটিই।"
+        ],
+        "points": [
+          "GQA আর MLA KV ক্যাশ ছোট করে; স্লাইডিং উইন্ডো আর DSA লম্বা ইনপুটে কম্পিউট কমায়।",
+          "MHA হলো মূল রূপ; বাকি সব ভ্যারিয়েন্ট এর সাথে তুলনা করা হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "kv",
+          "state": "hot"
+        },
+        {
+          "id": "cmp",
+          "state": "hot"
+        },
+        {
+          "id": "gqa",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "gqa",
+          "to": "kv",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    }
+  ]
+}

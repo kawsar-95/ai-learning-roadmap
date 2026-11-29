@@ -1,0 +1,633 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "data",
+      "kind": "file",
+      "label": {
+        "en": "Data: circle",
+        "bn": "ডেটা: circle"
+      },
+      "x": 110,
+      "y": 70
+    },
+    {
+      "id": "feat",
+      "kind": "tool",
+      "label": {
+        "en": "Features",
+        "bn": "ফিচার"
+      },
+      "x": 380,
+      "y": 70
+    },
+    {
+      "id": "hid",
+      "kind": "model",
+      "label": {
+        "en": "Hidden layers",
+        "bn": "হিডেন লেয়ার"
+      },
+      "x": 640,
+      "y": 70
+    },
+    {
+      "id": "act",
+      "kind": "tool",
+      "label": {
+        "en": "Activation",
+        "bn": "অ্যাক্টিভেশন"
+      },
+      "x": 100,
+      "y": 250
+    },
+    {
+      "id": "reg",
+      "kind": "shield",
+      "label": {
+        "en": "L2",
+        "bn": "L2"
+      },
+      "x": 260,
+      "y": 250
+    },
+    {
+      "id": "lr",
+      "kind": "clock",
+      "label": {
+        "en": "Learning rate",
+        "bn": "লার্নিং রেট"
+      },
+      "x": 440,
+      "y": 250
+    },
+    {
+      "id": "loss",
+      "kind": "chart",
+      "label": {
+        "en": "Loss",
+        "bn": "লস"
+      },
+      "x": 650,
+      "y": 250
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Loss",
+      "bn": "লস"
+    },
+    {
+      "en": "Learning rate",
+      "bn": "লার্নিং রেট"
+    },
+    {
+      "en": "Noise",
+      "bn": "নয়েজ"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels and numbers are the section's own.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেল আর সংখ্যাগুলো সেকশনের নিজের।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Playground",
+        "title": "A tiny network in your browser",
+        "body": [
+          "TensorFlow Playground is a tiny neural network that trains in your browser.",
+          "You pick a dataset, choose the inputs and the layers, press play, and watch the network learn a boundary between two classes."
+        ]
+      },
+      "bn": {
+        "short": "প্লেগ্রাউন্ড",
+        "title": "ব্রাউজারে একটি ছোট নেটওয়ার্ক",
+        "body": [
+          "TensorFlow Playground ব্রাউজারে ট্রেন হওয়া একটি ছোট নিউরাল নেটওয়ার্ক।",
+          "আপনি ডেটাসেট বাছেন, ইনপুট আর লেয়ার ঠিক করেন, প্লে চাপেন, আর দেখেন নেটওয়ার্ক দুটি ক্লাসের মাঝের সীমারেখা শিখছে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "data",
+          "state": "hot"
+        },
+        {
+          "id": "feat",
+          "state": "hot"
+        },
+        {
+          "id": "hid",
+          "state": "hot"
+        },
+        {
+          "id": "loss",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "data",
+          "to": "feat",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "feat",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Line",
+        "title": "A line is not enough",
+        "body": [
+          "Choose the circle dataset. Use only X1 and X2, with no hidden layers, and press play.",
+          "The loss stays high. One neuron can only draw a straight line."
+        ]
+      },
+      "bn": {
+        "short": "রেখা",
+        "title": "একটি রেখা যথেষ্ট নয়",
+        "body": [
+          "circle ডেটাসেটে শুধু X1, X2 নিন এবং কোনো হিডেন লেয়ার রাখবেন না।",
+          "লস বেশি থাকে। একটি নিউরন শুধু সোজা রেখা আঁকতে পারে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "data",
+          "state": "hot"
+        },
+        {
+          "id": "feat",
+          "state": "hot",
+          "sub": {
+            "en": "X1, X2",
+            "bn": "X1, X2"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "warn",
+          "sub": {
+            "en": "stays high",
+            "bn": "বেশি থাকে"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "data",
+          "to": "feat",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "feat",
+          "to": "loss",
+          "flow": "to",
+          "state": "warn"
+        }
+      ],
+      "values": [
+        {
+          "en": "high",
+          "bn": "বেশি"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Feature",
+        "title": "A good feature replaces depth",
+        "body": [
+          "On the same data, turn on X1² and X2².",
+          "The loss drops to near zero. In the new feature space the ring becomes a straight line."
+        ]
+      },
+      "bn": {
+        "short": "ফিচার",
+        "title": "ভালো ফিচার গভীরতার কাজ করে",
+        "body": [
+          "একই ডেটাতে X1² ও X2² চালু করুন।",
+          "লস প্রায় শূন্য হয়ে যায়। নতুন ফিচারে বৃত্ত সোজা রেখা হয়ে যায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "data",
+          "state": "hot"
+        },
+        {
+          "id": "feat",
+          "state": "hot",
+          "sub": {
+            "en": "X1², X2²",
+            "bn": "X1², X2²"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "hot",
+          "sub": {
+            "en": "near zero",
+            "bn": "প্রায় শূন্য"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "data",
+          "to": "feat",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "feat",
+          "to": "loss",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "near zero",
+          "bn": "প্রায় শূন্য"
+        },
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Hidden",
+        "title": "Hidden layers learn features",
+        "body": [
+          "Turn the squared features off again and add a hidden layer with 3 or 4 neurons.",
+          "The network now finds the circle by itself. Each neuron draws one line or curve."
+        ]
+      },
+      "bn": {
+        "short": "হিডেন",
+        "title": "হিডেন লেয়ার নিজে ফিচার শেখে",
+        "body": [
+          "স্কোয়ার্ড ফিচার বন্ধ করে ৩ বা ৪ নিউরনের একটি হিডেন লেয়ার দিন।",
+          "নেটওয়ার্ক নিজেই বৃত্ত খুঁজে পায়। প্রতিটি নিউরন একটি রেখা বা বক্ররেখা আঁকে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "feat",
+          "state": "hot",
+          "sub": {
+            "en": "X1, X2",
+            "bn": "X1, X2"
+          }
+        },
+        {
+          "id": "hid",
+          "state": "hot",
+          "sub": {
+            "en": "3 or 4 neurons",
+            "bn": "৩ বা ৪ নিউরন"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "feat",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Linear",
+        "title": "A linear activation stays linear",
+        "body": [
+          "Set the activation to Linear and add many layers. The boundary is still a straight line.",
+          "A stack of linear steps is one linear step."
+        ]
+      },
+      "bn": {
+        "short": "লিনিয়ার",
+        "title": "লিনিয়ার অ্যাক্টিভেশন লিনিয়ারই থাকে",
+        "body": [
+          "অ্যাক্টিভেশন Linear করে অনেক লেয়ার দিন। সীমারেখা এখনও সোজা।",
+          "অনেকগুলো লিনিয়ার ধাপ মিলে একটি লিনিয়ার ধাপই হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "act",
+          "state": "hot",
+          "sub": {
+            "en": "Linear",
+            "bn": "Linear"
+          }
+        },
+        {
+          "id": "hid",
+          "state": "warn",
+          "sub": {
+            "en": "many layers",
+            "bn": "অনেক লেয়ার"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "act",
+          "to": "hid",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Fail",
+        "title": "Training can fail",
+        "body": [
+          "A learning rate of 0.03 learns well, but 10 makes the loss jump around.",
+          "With noise at 40 and a large network, a big gap between training loss and test loss means the network learned the noise (overfitting). L2 calms it."
+        ]
+      },
+      "bn": {
+        "short": "ব্যর্থ",
+        "title": "ট্রেনিং ব্যর্থ হতে পারে",
+        "body": [
+          "লার্নিং রেট ০.০৩ হলে ভালো শেখে, কিন্তু ১০ হলে লস লাফায়।",
+          "নয়েজ ৪০ আর বড় নেটওয়ার্কে ট্রেনিং লস ও টেস্ট লসের বড় ফাঁক মানে নেটওয়ার্ক নয়েজ মুখস্থ করেছে (ওভারফিটিং)। L2 এটিকে শান্ত করে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "lr",
+          "state": "warn",
+          "sub": {
+            "en": "10 jumps around",
+            "bn": "১০ হলে লাফায়"
+          }
+        },
+        {
+          "id": "reg",
+          "state": "hot",
+          "sub": {
+            "en": "calms noise",
+            "bn": "নয়েজ শান্ত করে"
+          }
+        },
+        {
+          "id": "hid",
+          "state": "warn",
+          "sub": {
+            "en": "large",
+            "bn": "বড়"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "warn",
+          "sub": {
+            "en": "jumps",
+            "bn": "লাফায়"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "lr",
+          "to": "loss",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "warn"
+        },
+        {
+          "from": "reg",
+          "to": "lr",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "jumps",
+          "bn": "লাফায়"
+        },
+        "10",
+        "40"
+      ]
+    },
+    {
+      "en": {
+        "short": "LLM",
+        "title": "The same four steps train an LLM",
+        "body": [
+          "The playground uses the same four steps that train an LLM: forward pass, loss, backward pass, and update.",
+          "Every weight takes a small step downhill. The learning rate sets the step size."
+        ],
+        "points": [
+          "Forward pass",
+          "Loss",
+          "Backward pass",
+          "Update"
+        ]
+      },
+      "bn": {
+        "short": "LLM",
+        "title": "একই চারটি ধাপে LLM ট্রেন হয়",
+        "body": [
+          "Playground-এ চারটি ধাপ চলে: ফরওয়ার্ড পাস, লস মাপা, ব্যাকওয়ার্ড পাস এবং ওয়েট আপডেট। LLM-ও এই চারটি ধাপেই ট্রেন হয়।",
+          "প্রতিটি ওয়েট একটু নিচের দিকে নামে। লার্নিং রেট ধাপের মাপ ঠিক করে।"
+        ],
+        "points": [
+          "ফরওয়ার্ড পাস",
+          "লস মাপা",
+          "ব্যাকওয়ার্ড পাস",
+          "ওয়েট আপডেট"
+        ]
+      },
+      "show": [
+        {
+          "id": "feat",
+          "state": "hot"
+        },
+        {
+          "id": "hid",
+          "state": "hot",
+          "sub": {
+            "en": "forward pass",
+            "bn": "ফরওয়ার্ড পাস"
+          }
+        },
+        {
+          "id": "loss",
+          "state": "hot",
+          "sub": {
+            "en": "loss",
+            "bn": "লস"
+          }
+        },
+        {
+          "id": "lr",
+          "state": "hot",
+          "sub": {
+            "en": "update",
+            "bn": "আপডেট"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "feat",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "lr",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: a gym for the training loop",
+        "body": [
+          "The playground is a gym for the training loop.",
+          "It cannot show attention, tokens, or scale."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "Treat it as a gym for the training loop, not as a model of an LLM."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: ট্রেনিং লুপের জিম",
+        "body": [
+          "Playground ট্রেনিং লুপের জিম।",
+          "এটি অ্যাটেনশন, টোকেন বা স্কেল দেখাতে পারে না।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "এটিকে ট্রেনিং লুপের জিম হিসেবে দেখুন, LLM-এর মডেল হিসেবে নয়।"
+        }
+      },
+      "show": [
+        {
+          "id": "feat",
+          "state": "hot"
+        },
+        {
+          "id": "hid",
+          "state": "hot"
+        },
+        {
+          "id": "loss",
+          "state": "hot"
+        },
+        {
+          "id": "lr",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "feat",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "hid",
+          "to": "loss",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "lr",
+          "to": "hid",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

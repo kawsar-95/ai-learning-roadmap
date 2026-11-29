@@ -949,3 +949,14 @@ a[data-online-only] { opacity: 0.55; }
 .iso-badge {
   color: var(--wk-ink);
 }
+
+/* The explanation under the diagram: a tinted card with a small step line over the title. */
+.wk-panel {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg-raised) 70%, var(--color-accent) 4%);
+  padding: 14px 16px 16px;
+}
+.wk-kicker {
+  color: var(--color-accent);
+}

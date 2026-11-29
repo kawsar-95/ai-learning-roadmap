@@ -1,0 +1,552 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "tbl",
+      "kind": "database",
+      "label": {
+        "en": "Table of rows",
+        "bn": "সারির টেবিল"
+      },
+      "x": 130,
+      "y": 70
+    },
+    {
+      "id": "emb",
+      "kind": "model",
+      "label": {
+        "en": "Embedding",
+        "bn": "এমবেডিং"
+      },
+      "x": 380,
+      "y": 70
+    },
+    {
+      "id": "um",
+      "kind": "tool",
+      "label": {
+        "en": "UMAP",
+        "bn": "UMAP"
+      },
+      "x": 630,
+      "y": 70
+    },
+    {
+      "id": "map",
+      "kind": "chart",
+      "label": {
+        "en": "Map",
+        "bn": "মানচিত্র"
+      },
+      "x": 630,
+      "y": 250
+    },
+    {
+      "id": "ch",
+      "kind": "chart",
+      "label": {
+        "en": "Linked chart",
+        "bn": "যুক্ত চার্ট"
+      },
+      "x": 360,
+      "y": 250
+    },
+    {
+      "id": "br",
+      "kind": "browser",
+      "label": {
+        "en": "Your browser",
+        "bn": "আপনার ব্রাউজার"
+      },
+      "x": 130,
+      "y": 250
+    },
+    {
+      "id": "u1",
+      "kind": "service",
+      "label": {
+        "en": "Debug RAG",
+        "bn": "RAG ডিবাগ"
+      },
+      "x": 130,
+      "y": 70
+    },
+    {
+      "id": "u2",
+      "kind": "file",
+      "label": {
+        "en": "Clean a dataset",
+        "bn": "ডেটাসেট পরিষ্কার"
+      },
+      "x": 130,
+      "y": 254
+    },
+    {
+      "id": "u3",
+      "kind": "chart",
+      "label": {
+        "en": "Check evaluation coverage",
+        "bn": "ইভ্যালুয়েশনের কাভারেজ যাচাই"
+      },
+      "x": 630,
+      "y": 70
+    },
+    {
+      "id": "u4",
+      "kind": "model",
+      "label": {
+        "en": "Compare embedding models",
+        "bn": "এমবেডিং মডেল তুলনা"
+      },
+      "x": 630,
+      "y": 254
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Rows",
+      "bn": "সারি"
+    },
+    {
+      "en": "Vectors",
+      "bn": "ভেক্টর"
+    },
+    {
+      "en": "Map numbers",
+      "bn": "মানচিত্রের সংখ্যা"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels are the section's own words.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেলগুলো সেকশনের নিজের কথা।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Map",
+        "title": "A table becomes a map",
+        "body": [
+          "Embedding Atlas turns a big table of text, images, or audio into a map.",
+          "Similar rows sit close together, so you can understand data that is too big to read."
+        ]
+      },
+      "bn": {
+        "short": "মানচিত্র",
+        "title": "টেবিল হয়ে যায় মানচিত্র",
+        "body": [
+          "Embedding Atlas টেক্সট, ছবি বা শব্দের একটি বড় টেবিলকে মানচিত্রে বদলায়।",
+          "একই ধরনের সারি পাশাপাশি বসে, তাই পড়ে শেষ করা যায় না এমন ডেটাও বোঝা যায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tbl",
+          "state": "hot"
+        },
+        {
+          "id": "map",
+          "state": "hot",
+          "sub": {
+            "en": "similar rows close",
+            "bn": "একই ধরনের সারি কাছাকাছি"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "tbl",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Embedding",
+        "title": "An embedding is a list of numbers",
+        "body": [
+          "An embedding is a list of numbers that stands for the meaning of a piece of data. Rows with similar meaning get similar numbers.",
+          "A vector is another name for that list. A table of 100,000 rows becomes 100,000 vectors."
+        ]
+      },
+      "bn": {
+        "short": "এমবেডিং",
+        "title": "এমবেডিং সংখ্যার একটি তালিকা",
+        "body": [
+          "এমবেডিং একটি তথ্যের অর্থ বোঝানো সংখ্যার তালিকা। একই অর্থের সারির সংখ্যাও কাছাকাছি হয়।",
+          "ভেক্টর সংখ্যার সেই তালিকারই আরেক নাম। ১,০০,০০০ সারির টেবিল থেকে ১,০০,০০০টি ভেক্টর হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "tbl",
+          "state": "hot",
+          "sub": {
+            "en": "100,000 rows",
+            "bn": "১,০০,০০০ সারি"
+          }
+        },
+        {
+          "id": "emb",
+          "state": "hot",
+          "sub": {
+            "en": "100,000 vectors",
+            "bn": "১,০০,০০০ ভেক্টর"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "tbl",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "100,000",
+          "bn": "১,০০,০০০"
+        },
+        {
+          "en": "100,000",
+          "bn": "১,০০,০০০"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "UMAP",
+        "title": "UMAP brings each vector down to two numbers",
+        "body": [
+          "The tool embeds each row, then UMAP reduces each vector to two numbers, so every row becomes a point.",
+          "UMAP moves points from many dimensions to two and keeps nearby points near each other."
+        ]
+      },
+      "bn": {
+        "short": "UMAP",
+        "title": "UMAP প্রতিটি ভেক্টরকে দুটি সংখ্যায় নামায়",
+        "body": [
+          "টুল প্রতিটি সারিকে এমবেড করে, তারপর UMAP প্রতিটি ভেক্টরকে দুটি সংখ্যায় নামায়, ফলে প্রতিটি সারি একটি বিন্দু হয়।",
+          "UMAP অনেক মাত্রা থেকে বিন্দুকে দুই মাত্রায় আনে, আর কাছাকাছি বিন্দুগুলোকে কাছাকাছিই রাখে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "um",
+          "state": "hot",
+          "sub": {
+            "en": "many dimensions to two",
+            "bn": "অনেক মাত্রা থেকে দুই"
+          }
+        },
+        {
+          "id": "map",
+          "state": "hot",
+          "sub": {
+            "en": "every row a point",
+            "bn": "প্রতিটি সারি একটি বিন্দু"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "emb",
+          "to": "um",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "um",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        {
+          "en": "two numbers",
+          "bn": "দুটি সংখ্যা"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Clusters",
+        "title": "Clustering finds dense groups",
+        "body": [
+          "Clustering means finding dense groups of similar rows.",
+          "The tool also names each group with a label."
+        ]
+      },
+      "bn": {
+        "short": "ক্লাস্টার",
+        "title": "ক্লাস্টারিং ঘন দল খুঁজে বের করে",
+        "body": [
+          "ক্লাস্টারিং মানে একই ধরনের সারির ঘন দল খুঁজে বের করা।",
+          "টুল প্রতিটি দলের একটি লেবেলও দেয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "map",
+          "state": "hot",
+          "sub": {
+            "en": "dense groups, labels",
+            "bn": "ঘন দল, লেবেল"
+          }
+        }
+      ],
+      "links": [],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Linked",
+        "title": "Linked charts filter each other",
+        "body": [
+          "Cross-filtering means linked charts, where a filter on one chart or on the map also filters the others."
+        ]
+      },
+      "bn": {
+        "short": "যুক্ত",
+        "title": "যুক্ত চার্ট একে অপরকে ফিল্টার করে",
+        "body": [
+          "ক্রস-ফিল্টারিং মানে যুক্ত চার্ট, যেখানে একটি চার্টে বা মানচিত্রে ফিল্টার দিলে অন্যগুলোও ফিল্টার হয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "map",
+          "state": "hot"
+        },
+        {
+          "id": "ch",
+          "state": "hot",
+          "sub": {
+            "en": "also filtered",
+            "bn": "এটিও ফিল্টার হয়"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "map",
+          "to": "ch",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Local",
+        "title": "Your browser builds the map",
+        "body": [
+          "For files loaded on the website, the docs say your browser builds the embedding and map.",
+          "Your data stays local."
+        ]
+      },
+      "bn": {
+        "short": "লোকাল",
+        "title": "আপনার ব্রাউজারই মানচিত্র বানায়",
+        "body": [
+          "ওয়েবসাইটে ফাইল লোড করলে, ডকস অনুযায়ী আপনার ব্রাউজারই এমবেডিং আর মানচিত্র বানায়।",
+          "ডেটা আপনার মেশিন ছেড়ে যায় না।"
+        ]
+      },
+      "show": [
+        {
+          "id": "br",
+          "state": "hot",
+          "sub": {
+            "en": "data stays local",
+            "bn": "ডেটা লোকাল থাকে"
+          }
+        },
+        {
+          "id": "emb",
+          "state": "hot"
+        },
+        {
+          "id": "map",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "br",
+          "to": "emb",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "br",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Uses",
+        "title": "What to use it for",
+        "body": [
+          "Use it to debug RAG, clean a dataset, check evaluation coverage, and compare embedding models.",
+          "RAG means finding relevant text first and giving it to the LLM, so it answers from that text."
+        ]
+      },
+      "bn": {
+        "short": "ব্যবহার",
+        "title": "কীসে ব্যবহার করবেন",
+        "body": [
+          "RAG ডিবাগ, ডেটাসেট পরিষ্কার, ইভ্যালুয়েশনের কাভারেজ যাচাই আর এমবেডিং মডেল তুলনায় এটা ব্যবহার করুন।",
+          "RAG মানে আগে দরকারি লেখা খুঁজে LLM-কে দেওয়া, যাতে সে সেই লেখা থেকে উত্তর দেয়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "u1",
+          "state": "hot"
+        },
+        {
+          "id": "u2",
+          "state": "hot"
+        },
+        {
+          "id": "u3",
+          "state": "hot"
+        },
+        {
+          "id": "u4",
+          "state": "hot"
+        },
+        {
+          "id": "map",
+          "state": "hot",
+          "x": 380,
+          "y": 162
+        }
+      ],
+      "links": [
+        {
+          "from": "u1",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "u2",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "u3",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "u4",
+          "to": "map",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Limits",
+        "title": "A 2D map loses information",
+        "body": [
+          "A 2D map loses information.",
+          "Automatic labels are guesses, so open some rows to check a region."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "Open some rows to check what a region contains."
+        }
+      },
+      "bn": {
+        "short": "সীমা",
+        "title": "২D মানচিত্রে কিছু তথ্য হারায়",
+        "body": [
+          "২D মানচিত্রে কিছু তথ্য হারায়।",
+          "স্বয়ংক্রিয় লেবেল অনুমান, তাই একটি অঞ্চল যাচাই করতে কিছু সারি খুলে পড়ুন।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "একটি অঞ্চলে কী আছে যাচাই করতে কিছু সারি খুলে পড়ুন।"
+        }
+      },
+      "show": [
+        {
+          "id": "map",
+          "state": "warn",
+          "sub": {
+            "en": "labels are guesses",
+            "bn": "লেবেল অনুমান"
+          }
+        },
+        {
+          "id": "tbl",
+          "state": "hot",
+          "sub": {
+            "en": "open some rows",
+            "bn": "কিছু সারি খুলুন"
+          },
+          "x": 130,
+          "y": 250
+        }
+      ],
+      "links": [
+        {
+          "from": "map",
+          "to": "tbl",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

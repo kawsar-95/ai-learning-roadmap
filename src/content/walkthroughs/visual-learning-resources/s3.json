@@ -1,0 +1,555 @@
+{
+  "width": 760,
+  "height": 320,
+  "nodes": [
+    {
+      "id": "net",
+      "kind": "model",
+      "label": {
+        "en": "Small network",
+        "bn": "ছোট নেটওয়ার্ক"
+      },
+      "x": 120,
+      "y": 70
+    },
+    {
+      "id": "cost",
+      "kind": "chart",
+      "label": {
+        "en": "Cost function",
+        "bn": "কস্ট ফাংশন"
+      },
+      "x": 380,
+      "y": 70
+    },
+    {
+      "id": "gd",
+      "kind": "tool",
+      "label": {
+        "en": "Gradient descent",
+        "bn": "গ্রেডিয়েন্ট ডিসেন্ট"
+      },
+      "x": 630,
+      "y": 70
+    },
+    {
+      "id": "bp",
+      "kind": "tool",
+      "label": {
+        "en": "Backpropagation",
+        "bn": "ব্যাকপ্রপাগেশন"
+      },
+      "x": 630,
+      "y": 250
+    },
+    {
+      "id": "attn",
+      "kind": "model",
+      "label": {
+        "en": "Attention",
+        "bn": "অ্যাটেনশন"
+      },
+      "x": 380,
+      "y": 250
+    },
+    {
+      "id": "mlp",
+      "kind": "model",
+      "label": {
+        "en": "MLP layers",
+        "bn": "MLP লেয়ার"
+      },
+      "x": 130,
+      "y": 250
+    }
+  ],
+  "metrics": [
+    {
+      "en": "Chapter",
+      "bn": "অধ্যায়"
+    },
+    {
+      "en": "Knobs",
+      "bn": "নব"
+    }
+  ],
+  "caption": {
+    "en": "Illustrative, not a benchmark: the labels and numbers are the section's own.",
+    "bn": "উদাহরণমাত্র, বেঞ্চমার্ক নয়: লেবেল আর সংখ্যাগুলো সেকশনের নিজের।"
+  },
+  "steps": [
+    {
+      "en": {
+        "short": "Series",
+        "title": "Seven animated chapters",
+        "body": [
+          "3Blue1Brown has a seven-chapter animated series on neural networks.",
+          "It builds from one small network to the attention and MLP layers of an LLM."
+        ]
+      },
+      "bn": {
+        "short": "সিরিজ",
+        "title": "সাত অধ্যায়ের অ্যানিমেশন",
+        "body": [
+          "3Blue1Brown-এর নিউরাল নেটওয়ার্ক নিয়ে সাত অধ্যায়ের অ্যানিমেটেড সিরিজ আছে।",
+          "এটি একটি ছোট নেটওয়ার্ক থেকে শুরু করে LLM-এর অ্যাটেনশন আর MLP লেয়ার পর্যন্ত যায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "net",
+          "state": "hot"
+        },
+        {
+          "id": "attn",
+          "state": "hot"
+        },
+        {
+          "id": "mlp",
+          "state": "hot"
+        },
+        {
+          "id": "cost",
+          "state": "dim"
+        },
+        {
+          "id": "gd",
+          "state": "dim"
+        },
+        {
+          "id": "bp",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "net",
+          "to": "cost",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "cost",
+          "to": "gd",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "gd",
+          "to": "bp",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "bp",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        {
+          "en": "seven",
+          "bn": "সাত"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Network",
+        "title": "Chapter 1: weights and biases are the knobs",
+        "body": [
+          "Weights and biases are the knobs of a network. Training turns them.",
+          "A network for handwritten digits has about 13,000 of them."
+        ]
+      },
+      "bn": {
+        "short": "নেটওয়ার্ক",
+        "title": "অধ্যায় ১: ওয়েট আর বায়াস হলো নব",
+        "body": [
+          "ওয়েট আর বায়াস নেটওয়ার্কের নব। ট্রেনিং এগুলো ঘোরায়।",
+          "হাতে-লেখা অঙ্ক চেনার নেটওয়ার্কে এমন প্রায় ১৩,০০০টি থাকে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "net",
+          "state": "hot",
+          "sub": {
+            "en": "about 13,000",
+            "bn": "প্রায় ১৩,০০০"
+          }
+        },
+        {
+          "id": "cost",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "net",
+          "to": "cost",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        "1",
+        {
+          "en": "about 13,000",
+          "bn": "প্রায় ১৩,০০০"
+        }
+      ]
+    },
+    {
+      "en": {
+        "short": "Cost",
+        "title": "Chapter 2: a cost scores the network",
+        "body": [
+          "A cost function is a score for how wrong the network is.",
+          "Training tries to make it smaller."
+        ]
+      },
+      "bn": {
+        "short": "কস্ট",
+        "title": "অধ্যায় ২: কস্ট নেটওয়ার্ককে স্কোর দেয়",
+        "body": [
+          "কস্ট ফাংশন হলো নেটওয়ার্ক কতটা ভুল করছে তার স্কোর।",
+          "ট্রেনিং এটিকে ছোট করতে চায়।"
+        ]
+      },
+      "show": [
+        {
+          "id": "net",
+          "state": "dim"
+        },
+        {
+          "id": "cost",
+          "state": "hot",
+          "sub": {
+            "en": "how wrong",
+            "bn": "কতটা ভুল"
+          }
+        },
+        {
+          "id": "gd",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "net",
+          "to": "cost",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "cost",
+          "to": "gd",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        "2",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Descent",
+        "title": "Gradient descent: measure, step, repeat",
+        "body": [
+          "Gradient descent is a loop. It measures the slope of the cost (loss) and moves a weight a little downhill.",
+          "It repeats this many times. A real network does this for billions of weights."
+        ],
+        "points": [
+          "Measure the slope",
+          "Step downhill a little",
+          "Repeat"
+        ]
+      },
+      "bn": {
+        "short": "ডিসেন্ট",
+        "title": "গ্রেডিয়েন্ট ডিসেন্ট: মাপুন, নামুন, আবার করুন",
+        "body": [
+          "গ্রেডিয়েন্ট ডিসেন্ট একটি লুপ। এটি কস্টের (লস) ঢাল মাপে এবং ওয়েটকে একটু নিচের দিকে সরায়।",
+          "এটি বারবার চলে। আসল নেটওয়ার্ক কয়েক বিলিয়ন ওয়েটের জন্য এটি করে।"
+        ],
+        "points": [
+          "ঢাল মাপুন",
+          "একটু নিচে নামুন",
+          "আবার করুন"
+        ]
+      },
+      "show": [
+        {
+          "id": "cost",
+          "state": "dim"
+        },
+        {
+          "id": "gd",
+          "state": "hot",
+          "sub": {
+            "en": "repeat",
+            "bn": "আবার করুন"
+          }
+        },
+        {
+          "id": "bp",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "cost",
+          "to": "gd",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "gd",
+          "to": "bp",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        "2",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Backprop",
+        "title": "Chapters 3 and 4: backpropagation",
+        "body": [
+          "Backpropagation is the method that finds how much to nudge every weight in one pass.",
+          "The chain rule, a rule from calculus, explains why it works. Chapter 4 is optional math."
+        ]
+      },
+      "bn": {
+        "short": "ব্যাকপ্রপ",
+        "title": "অধ্যায় ৩ ও ৪: ব্যাকপ্রপাগেশন",
+        "body": [
+          "ব্যাকপ্রপাগেশন হলো যে পদ্ধতি এক পাসেই বের করে প্রতিটি ওয়েটকে কতটা ঠেলতে হবে।",
+          "চেইন রুল, ক্যালকুলাসের একটি নিয়ম, বোঝায় এটি কেন কাজ করে। ৪ নম্বর অধ্যায় ঐচ্ছিক গণিত।"
+        ]
+      },
+      "show": [
+        {
+          "id": "gd",
+          "state": "dim"
+        },
+        {
+          "id": "bp",
+          "state": "hot",
+          "sub": {
+            "en": "chain rule",
+            "bn": "চেইন রুল"
+          }
+        },
+        {
+          "id": "attn",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "gd",
+          "to": "bp",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "bp",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        }
+      ],
+      "values": [
+        {
+          "en": "3 and 4",
+          "bn": "৩ ও ৪"
+        },
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Attention",
+        "title": "Chapter 6: attention",
+        "body": [
+          "In attention, each token looks at other tokens.",
+          "It uses queries, keys, values, a causal mask, and many heads."
+        ]
+      },
+      "bn": {
+        "short": "অ্যাটেনশন",
+        "title": "অধ্যায় ৬: অ্যাটেনশন",
+        "body": [
+          "অ্যাটেনশনে প্রতিটি টোকেন অন্য টোকেনের দিকে তাকায়।",
+          "এতে কুয়েরি, কী, ভ্যালু, কজাল মাস্ক আর একাধিক হেড থাকে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "bp",
+          "state": "dim"
+        },
+        {
+          "id": "attn",
+          "state": "hot",
+          "sub": {
+            "en": "queries, keys, values",
+            "bn": "কুয়েরি, কী, ভ্যালু"
+          }
+        },
+        {
+          "id": "mlp",
+          "state": "dim"
+        }
+      ],
+      "links": [
+        {
+          "from": "bp",
+          "to": "attn",
+          "flow": "to",
+          "state": "dim"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        "6",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "MLP",
+        "title": "Chapter 7: the MLP layers",
+        "body": [
+          "The MLP layers hold much of the model's knowledge.",
+          "Many ideas share the same neurons."
+        ]
+      },
+      "bn": {
+        "short": "MLP",
+        "title": "অধ্যায় ৭: MLP লেয়ার",
+        "body": [
+          "MLP লেয়ারে মডেলের অনেক জ্ঞান থাকে।",
+          "একই নিউরন অনেক ধারণার কাজে লাগে।"
+        ]
+      },
+      "show": [
+        {
+          "id": "attn",
+          "state": "dim"
+        },
+        {
+          "id": "mlp",
+          "state": "hot",
+          "sub": {
+            "en": "much of the knowledge",
+            "bn": "অনেক জ্ঞান"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        "7",
+        null
+      ]
+    },
+    {
+      "en": {
+        "short": "Remember",
+        "title": "Remember: ideas, not production code",
+        "body": [
+          "Chapters 1 to 4 build one small network and teach how it learns. Chapters 5 to 7 cover the transformer.",
+          "The videos teach ideas, not production code, and they skip newer designs."
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "The videos use simple networks and do not cover newer designs."
+        }
+      },
+      "bn": {
+        "short": "মনে রাখুন",
+        "title": "মনে রাখুন: ধারণা, প্রোডাকশন কোড নয়",
+        "body": [
+          "১ থেকে ৪ অধ্যায়ে একটি ছোট নেটওয়ার্ক ও তার শেখা, ৫ থেকে ৭-এ ট্রান্সফর্মার।",
+          "ভিডিও ধারণা শেখায়, প্রোডাকশন কোড নয়, আর নতুন নকশাও দেখায় না।"
+        ],
+        "note": {
+          "kind": "warn",
+          "html": "ভিডিওগুলো সহজ নেটওয়ার্ক ব্যবহার করে এবং নতুন নকশা দেখায় না।"
+        }
+      },
+      "show": [
+        {
+          "id": "net",
+          "state": "hot",
+          "sub": {
+            "en": "1 to 4",
+            "bn": "১ থেকে ৪"
+          }
+        },
+        {
+          "id": "gd",
+          "state": "hot"
+        },
+        {
+          "id": "attn",
+          "state": "hot",
+          "sub": {
+            "en": "5 to 7",
+            "bn": "৫ থেকে ৭"
+          }
+        },
+        {
+          "id": "mlp",
+          "state": "hot"
+        }
+      ],
+      "links": [
+        {
+          "from": "net",
+          "to": "gd",
+          "flow": "to",
+          "state": "hot"
+        },
+        {
+          "from": "attn",
+          "to": "mlp",
+          "flow": "to",
+          "state": "hot"
+        }
+      ],
+      "values": [
+        null,
+        null
+      ]
+    }
+  ]
+}
