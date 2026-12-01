@@ -1,0 +1,597 @@
+# 80/20 Ultralearning Roadmap — AI Engineering Roadmap app
+This document is the full content audit and Tier 1–4 classification behind the
+in-app **Learning Dashboard** (`/dashboard/learning/`, `/bn/dashboard/learning/`).
+It applies the Pareto principle (80/20) and Scott Young's Ultralearning
+techniques (metalearning, directness, drill, retrieval, feedback, spaced
+retention, intuition, experimentation) to this repo's actual content, scoped
+to what a QA/SDET professional needs to become AI-ready: LLMs and agentic
+workflows, Claude Code / AI coding agents, multi-agent QA systems, MCP /
+tools / skills / hooks / subagents / agent memory, Playwright-style testing
+practice, RAG/LLM/agent testing, AI evaluation and red-teaming, CI/CD, and
+systems/Linux/Docker/cloud fundamentals.
+
+No existing content was deleted or rewritten. This is a reading map on top
+of what already exists in `src/content/` and `src/content/lessons/`.
+## 1. Content inventory (method)
+The audit walked every learning unit actually present in the repo:
+
+- **18 Parts** (`src/content/*.json`, validated by `src/lib/content-schema.ts`):
+  deep bilingual reference pages, each with sections, walkthroughs, and (except
+  for `interview.json`) a graded 5-question quiz. 17 of them ship 5-question quizzes.
+- **20 lesson phases** (`src/content/lessons/00-*` … `19-*`): 542 individual
+  Markdown lesson files pulled from the open-source *AI Engineering from
+  Scratch* curriculum, each with a Learning Objectives block, a Type, a Time
+  estimate, and stated Prerequisites.
+
+That is 38 top-level content units. Tiering at the level of 542 individual
+lesson files would not be actionable, so this audit tiers at the **topic**
+level (Part or lesson-phase) and keeps the lesson-file counts as the
+underlying evidence of depth. The full per-phase lesson counts:
+
+| Phase (folder) | Lessons |
+|---|---|
+| 00-setup-and-tooling | 13 |
+| 01-math-foundations | 22 |
+| 02-ml-fundamentals | 21 |
+| 03-deep-learning-core | 13 |
+| 04-computer-vision | 28 |
+| 05-nlp-foundations-to-advanced | 29 |
+| 06-speech-and-audio | 17 |
+| 07-transformers-deep-dive | 16 |
+| 08-generative-ai | 15 |
+| 09-reinforcement-learning | 12 |
+| 10-llms-from-scratch | 24 |
+| 11-llm-engineering | 17 |
+| 12-multimodal-ai | 25 |
+| 13-tools-and-protocols | 45 |
+| 14-agent-engineering | 54 |
+| 15-autonomous-systems | 22 |
+| 16-multi-agent-and-swarms | 25 |
+| 17-infrastructure-and-production | 29 |
+| 18-ethics-safety-alignment | 30 |
+| 19-capstone-projects | 85 |
+
+**Total lesson files: 542.**
+
+| Part (slug) | Sections | Quiz Qs |
+|---|---|---|
+| agents-and-agentic-systems | 10 | 5 |
+| ai-application-architecture | 1 | 5 |
+| ai-engineering-book | 17 | 5 |
+| context-engineering | 7 | 5 |
+| cost-and-performance-optimization | 1 | 5 |
+| deploying-and-operating-ai-systems | 15 | 5 |
+| evaluation-engineering | 1 | 5 |
+| fine-tuning-roadmap | 6 | 5 |
+| inference | 3 | 5 |
+| llm-fundamentals | 10 | 5 |
+| llmops-and-observability | 1 | 5 |
+| multimodal-engineering | 1 | 5 |
+| prompt-engineering | 8 | 5 |
+| rag-knowledge-systems | 18 | 5 |
+| safety-security-and-guardrails | 1 | 5 |
+| system-design | 40 | 5 |
+| tool-use-and-integrations | 2 | 5 |
+| visual-learning-resources | 11 | 5 |
+
+## 2. Tier classification
+
+Classified by real practical impact for AI-ready QA/SDET work, dependency
+(what gates understanding of later topics), frequency of use, and learning
+value per hour — not by forcing an arbitrary count into each bucket.
+
+| Tier | Label | Share | Count | Approach |
+|---|---|---|---|---|
+| 1 | Critical | ~20% | 7 | Learn deeply, first |
+| 2 | Important | ~30% | 12 | Learn solidly, soon after |
+| 3 | Supporting | ~30% | 12 | Learn when needed, on demand |
+| 4 | Specialization | ~20% | 7 | Defer until a task requires it |
+
+**38 topics total.** Tier 1 = 7 (18%), Tier 2 = 12 (32%), Tier 3 = 12 (32%), Tier 4 = 7 (18%) — matches the 80/20 split within rounding for a 38-item set.
+
+### Tier 1 — Critical (~20%)
+
+#### Agent Engineering (ReAct loop, memory, frameworks)  
+- **id:** `14-agent-engineering` · **kind:** phase · **location:** src/content/lessons/14-agent-engineering/ (54 lessons)
+- **Teaches:** The ReAct observe-think-act loop, agent memory (MemGPT, Mem0, sleep-time compute), planning (ReWOO, HTN, Tree-of-Thoughts), tool use/function calling, and production agent frameworks (LangGraph, AutoGen, CrewAI, OpenAI Agents SDK, Claude Agent SDK).
+- **Why it matters:** This is the mechanical core of every AI coding agent and QA automation agent a QA/SDET will test, build test harnesses for, or extend. Without this, 'testing an agent' is guesswork.
+- **Understand:** The ReAct loop: Thought -> Action -> Observation -> stop condition; Why agents hallucinate tool calls and how grounding/observation prevents it; Memory models: short-term context vs long-term/episodic memory (MemGPT, Mem0); Why production harnesses (LangGraph, Agents SDK) are ReAct + orchestration, not a new paradigm
+- **Able to do:** Implement a minimal stdlib agent loop (tool registry + stop condition) in under 200 lines; Trace a failing agent run and classify the failure as planning, tool-call, or memory related; Read and reason about a LangGraph/AutoGen state graph
+- **Prerequisites:** 13-tools-and-protocols, 11-llm-engineering
+- **Practical exercise:** Build a 3-tool agent (calculator, file-read, search) with a hard stop condition; break it by injecting a bad tool observation and fix the loop.
+- **Mastery criteria:** Can explain the agent loop from memory, implement it without a framework, and diagnose which loop stage a given agent failure belongs to.
+- **Estimated effort:** 14h
+- **Consolidation note:** Overlaps with 15-autonomous-systems and 16-multi-agent-and-swarms on orchestration; keep as the canonical 'loop + memory' reference, defer frameworks/orchestration detail to those.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Tools and Protocols (MCP, function calling, skills)  
+- **id:** `13-tools-and-protocols` · **kind:** phase · **location:** src/content/lessons/13-tools-and-protocols/ (45 lessons)
+- **Teaches:** Function calling / tool schemas, the Model Context Protocol (MCP) for exposing tools, servers and resources to an agent, and skill/plugin-style extension patterns.
+- **Why it matters:** MCP, tools, skills and hooks are explicitly named in the mission as core AI-readiness topics, and are the integration surface every QA engineer will have to mock, stub, and test against.
+- **Understand:** The difference between a function-calling schema and an MCP tool/server; Why MCP standardises tool discovery instead of hand-rolled JSON schemas per agent; How a skill/subagent differs from a raw tool call
+- **Able to do:** Write a valid tool/function schema an LLM can call reliably; Stand up a minimal MCP server exposing one tool and call it from a client; Decide, for a given task, whether it needs a tool, a skill, or a subagent
+- **Prerequisites:** 11-llm-engineering
+- **Practical exercise:** Build one MCP server with two tools (read file, run shell command) and drive it from a test client; write an assertion suite that catches a malformed tool call.
+- **Mastery criteria:** Can stand up an MCP server from scratch, explain tool-call failure modes, and design a schema that an LLM calls correctly on the first try >90% of the time in a demo.
+- **Estimated effort:** 12h
+- **Consolidation note:** Overlaps with tool-use-and-integrations (Part); treat the Phase as the hands-on build and the Part as the reference/why.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Agents and Agentic Systems (Part 6)  
+- **id:** `agents-and-agentic-systems` · **kind:** part · **location:** src/content/agents-and-agentic-systems.json (10 sections, 5-question quiz)
+- **Teaches:** The conceptual map of agentic systems: planning, memory, tool use, multi-agent coordination, and failure modes, with bilingual walkthroughs and a graded quiz.
+- **Why it matters:** This is the site's existing reference for agent concepts and already has a scored quiz — it is the fastest on-ramp to agentic-systems vocabulary before going deep in Phase 14/16.
+- **Understand:** The vocabulary: planner, executor, critic, orchestrator, subagent; Where agentic failure happens most often in production
+- **Able to do:** Pass the existing 5-question quiz at 100%; Map a real agent failure report to the right concept from this Part
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Read all 10 sections, then take the built-in topic quiz; write one paragraph mapping each of its 5 questions to a Phase 14 lesson.
+- **Mastery criteria:** Scores at least 4/5 on the Part's quiz and can name which Phase 14/16 lesson each question maps to.
+- **Estimated effort:** 6h
+- **Consolidation note:** Overlaps heavily with 14-agent-engineering and 16-multi-agent-and-swarms; use this Part as the compact index, the Phases as the depth.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Tool Use and Integrations (Part 7)  
+- **id:** `tool-use-and-integrations` · **kind:** part · **location:** src/content/tool-use-and-integrations.json (2 sections, 5-question quiz)
+- **Teaches:** Function calling, tool schemas and integration patterns for connecting an LLM to external systems.
+- **Why it matters:** Directly maps to MCP/tools/hooks readiness named in the mission; short enough to master in one sitting and gates understanding of every later tool-use lesson.
+- **Understand:** Why tool schemas need strict typing and clear descriptions; The request/response contract between model and tool runtime
+- **Able to do:** Review a tool schema and spot an ambiguity that would cause a bad call; Pass the topic quiz
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Rewrite a vague tool description so a model stops confusing two similar tools; prove it with 5 test prompts.
+- **Mastery criteria:** Scores at least 4/5 on the quiz and has shipped one corrected tool schema with before/after test prompts.
+- **Estimated effort:** 4h
+- **Consolidation note:** Thin content (2 sections) — a strong candidate to merge/cross-link with 13-tools-and-protocols rather than read in isolation.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### LLM Engineering (prompting, evals, serving basics)  
+- **id:** `11-llm-engineering` · **kind:** phase · **location:** src/content/lessons/11-llm-engineering/ (17 lessons)
+- **Teaches:** Practical LLM application engineering: prompt structuring, output parsing, basic evaluation loops, and the engineering discipline around calling LLM APIs reliably.
+- **Why it matters:** This is the prerequisite for every agent, RAG, and eval topic above it; a QA engineer who cannot reason about prompts/evals cannot test anything built on top of an LLM.
+- **Understand:** Why eval-driven development beats vibes-based prompt tweaking; The difference between a prompt bug and a model-capability limit
+- **Able to do:** Write a reproducible test harness around a single LLM call (fixed seed/temperature, golden outputs); Diagnose whether a bad output is a prompt problem or a data problem
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Build a 10-case golden-output regression test for one prompt; make it fail on a prompt regression and pass after the fix.
+- **Mastery criteria:** Has a working golden-output regression suite for at least one real prompt and can explain every failure in it.
+- **Estimated effort:** 10h
+- **Consolidation note:** Feeds directly into evaluation-engineering (Part) and 30-eval-driven-agent-development.md inside 14-agent-engineering; do not re-derive eval theory twice.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Evaluation Engineering (Part 10)  
+- **id:** `evaluation-engineering` · **kind:** part · **location:** src/content/evaluation-engineering.json (1 section, 5-question quiz)
+- **Teaches:** How to design evaluation harnesses for LLM/agent outputs: metrics, rubrics, human-in-the-loop grading, and regression suites.
+- **Why it matters:** AI evaluation is named directly in the mission as core QA/SDET AI-readiness; this is the Part most directly aimed at a tester's day job.
+- **Understand:** The difference between an eval metric and a unit-test assertion; Why LLM-as-judge evals need their own validation (judge calibration)
+- **Able to do:** Design a rubric for grading agent output quality; Spot a flawed eval metric that rewards the wrong behaviour
+- **Prerequisites:** 11-llm-engineering
+- **Practical exercise:** Design and run a 3-metric eval (correctness, groundedness, latency) against 10 sample outputs; flag the two worst by hand and confirm the metric agrees.
+- **Mastery criteria:** Has one working eval harness with at least 2 metrics, validated against human judgment on 10+ samples, and can list 3 failure modes of LLM-as-judge grading.
+- **Estimated effort:** 5h
+- **Consolidation note:** Single-section Part — thin; cross-link with 30-eval-driven-agent-development.md (Phase 14) and red-teaming content in 18-ethics-safety-alignment for the full picture.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### LLM Fundamentals (Part 1)  
+- **id:** `llm-fundamentals` · **kind:** part · **location:** src/content/llm-fundamentals.json (10 sections, 5-question quiz)
+- **Teaches:** Tokens, context windows, attention basics, sampling parameters (temperature/top-p), and the mental model of what an LLM actually does.
+- **Why it matters:** Everything else — agents, RAG, prompt engineering, evals — assumes this vocabulary. Skipping it makes every later topic harder to learn, not easier.
+- **Understand:** Tokens vs words, and why context-window limits are a token budget, not a word count; What temperature/top-p actually change about output; Why an LLM has no persistent memory between calls unless engineered in
+- **Able to do:** Estimate the token cost of a prompt without a tokenizer tool; Predict how changing temperature will change an output's variance
+- **Prerequisites:** None
+- **Practical exercise:** Take the built-in quiz at 100%, then explain to someone else in plain words what a token is and why context windows run out.
+- **Mastery criteria:** Scores 5/5 on the topic quiz and can explain tokens, context windows, and sampling parameters without notes.
+- **Estimated effort:** 5h
+- **Consolidation note:** Foundational — no overlap to consolidate, but is a hard prerequisite gate for Tier 1/2 items above.
+- **Self-check quiz in app:** yes (3 questions)
+
+### Tier 2 — Important (~30%)
+
+#### Prompt Engineering (Part 2)  
+- **id:** `prompt-engineering` · **kind:** part · **location:** src/content/prompt-engineering.json (8 sections, 5-question quiz)
+- **Teaches:** Structured prompting techniques: few-shot, chain-of-thought, role prompts, structured output (JSON mode), and prompt-injection-aware writing.
+- **Why it matters:** A QA engineer writes prompts constantly to drive test generation and to red-team agents; weak prompting skill caps everything built on top.
+- **Understand:** Why few-shot examples anchor format more reliably than instructions alone; How structured-output prompting reduces parsing failures downstream
+- **Able to do:** Convert a free-text prompt into a structured-output prompt with a strict schema; Write a prompt resistant to a simple injection attempt
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Take one existing free-form prompt from a project and rewrite it as a JSON-schema-constrained prompt; verify 10/10 outputs parse cleanly.
+- **Mastery criteria:** Has shipped one structured-output prompt with a 10/10 parse-success sample and can name 2 prompt-injection patterns.
+- **Estimated effort:** 6h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### RAG and Knowledge Systems (Part 5)  
+- **id:** `rag-knowledge-systems` · **kind:** part · **location:** src/content/rag-knowledge-systems.json (18 sections, 5-question quiz)
+- **Teaches:** Retrieval-augmented generation: chunking, embeddings, vector search, re-ranking, and grounding outputs in retrieved context.
+- **Why it matters:** RAG testing is explicitly in-scope for the mission (RAG/LLM/agent testing); most production LLM apps a QA engineer will touch are RAG apps.
+- **Understand:** Why chunk size/overlap changes retrieval quality; The difference between a retrieval failure and a generation (hallucination) failure
+- **Able to do:** Design a test set that separates retrieval failures from generation failures; Tune chunk size against a small labeled retrieval set
+- **Prerequisites:** llm-fundamentals, 11-llm-engineering
+- **Practical exercise:** Build a 10-question RAG test set with known correct source chunks; measure retrieval-hit-rate separately from answer-correctness.
+- **Mastery criteria:** Has a RAG test set that reports retrieval-hit-rate and answer-correctness as two separate numbers, not one blended score.
+- **Estimated effort:** 9h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Multi-Agent and Swarms  
+- **id:** `16-multi-agent-and-swarms` · **kind:** phase · **location:** src/content/lessons/16-multi-agent-and-swarms/ (25 lessons)
+- **Teaches:** Multi-agent coordination patterns: debate, hierarchical delegation, shared state, and swarm-style parallel agents.
+- **Why it matters:** Mission explicitly calls out 'multi-agent QA systems'; this phase is the direct source for designing tests that catch coordination bugs between agents.
+- **Understand:** Why multi-agent debate catches some errors single agents miss, and introduces new ones (groupthink, cost blowup); Shared-state race conditions between concurrent agents
+- **Able to do:** Design a test that reproduces a coordination deadlock between two agents; Pick an orchestration pattern (debate vs hierarchy vs swarm) appropriate for a given task
+- **Prerequisites:** 14-agent-engineering
+- **Practical exercise:** Simulate 2 agents sharing one piece of state with no locking; write a test that reliably reproduces the race, then fix it.
+- **Mastery criteria:** Can reproduce and explain one multi-agent coordination failure on demand, with a passing regression test after the fix.
+- **Estimated effort:** 10h
+- **Consolidation note:** Overlaps with 15-autonomous-systems on orchestration; this phase owns multi-agent-specific failure modes.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Autonomous Systems  
+- **id:** `15-autonomous-systems` · **kind:** phase · **location:** src/content/lessons/15-autonomous-systems/ (22 lessons)
+- **Teaches:** Long-running autonomous agent operation: guardrails, human-in-the-loop checkpoints, runaway-cost/loop protection, and production runtime patterns.
+- **Why it matters:** QA/SDET teams are increasingly asked to certify that an autonomous agent cannot run away, overspend, or act destructively — this is the safety-net layer to test.
+- **Understand:** Why autonomous loops need explicit stop conditions and budget caps, not just a try/except; The difference between a guardrail and a human-in-the-loop checkpoint
+- **Able to do:** Write a test that forces an agent past its budget cap and confirms it stops; Identify missing human-approval gates in an autonomous workflow
+- **Prerequisites:** 14-agent-engineering
+- **Practical exercise:** Add a hard iteration/budget cap to a toy agent loop and write a test proving it halts even when the model keeps requesting more actions.
+- **Mastery criteria:** Has one working budget/iteration cap with a test that proves the agent halts under adversarial (infinite-loop) model behaviour.
+- **Estimated effort:** 9h
+- **Consolidation note:** Overlaps with 14-agent-engineering's stop-condition content; this phase owns production-grade guardrail depth.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Context Engineering (Part 3)  
+- **id:** `context-engineering` · **kind:** part · **location:** src/content/context-engineering.json (7 sections, 5-question quiz)
+- **Teaches:** Managing what goes into the context window: summarization, memory compaction, retrieval ordering, and context-rot mitigation.
+- **Why it matters:** Context engineering failures (stale/duplicated/irrelevant context) are one of the most common real-world agent bugs a QA engineer will have to triage.
+- **Understand:** Why a bigger context window does not fix a bad context-selection strategy; Context rot: how irrelevant context degrades output quality even when the answer is 'in there'
+- **Able to do:** Diagnose a wrong-answer bug as a context-selection problem vs a model-capability problem; Design a context-compaction strategy for a long-running agent session
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Take a long agent transcript, trim it to the minimal context that still gets the right answer, and record the token savings.
+- **Mastery criteria:** Has demonstrated trimming a real context to <50% of its tokens with no answer-quality loss on a 5-case test set.
+- **Estimated effort:** 6h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Safety, Security and Guardrails (Part 12)  
+- **id:** `safety-security-and-guardrails` · **kind:** part · **location:** src/content/safety-security-and-guardrails.json (1 section, 5-question quiz)
+- **Teaches:** Prompt-injection defense, jailbreak patterns, content-safety filtering, and guardrail architectures.
+- **Why it matters:** AI red-teaming is explicitly named in the mission; this is the site's direct reference for adversarial testing of LLM/agent systems.
+- **Understand:** The difference between a direct and an indirect (tool-output-borne) prompt injection; Why a guardrail that only filters user input misses tool-output-borne attacks
+- **Able to do:** Write 3 adversarial prompts targeting a known jailbreak pattern and confirm the guardrail blocks them; Audit a guardrail for indirect-injection coverage
+- **Prerequisites:** prompt-engineering
+- **Practical exercise:** Build a 5-prompt red-team set (2 direct injection, 2 indirect/tool-borne, 1 jailbreak) against one agent and record pass/fail.
+- **Mastery criteria:** Has a reusable 5+ prompt red-team suite with a documented pass/fail result against at least one real agent.
+- **Estimated effort:** 6h
+- **Consolidation note:** Overlaps with 27-prompt-injection-defense.md inside 14-agent-engineering; keep this Part as the reference, that lesson as the deep technique.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### LLMOps and Observability (Part 9)  
+- **id:** `llmops-and-observability` · **kind:** part · **location:** src/content/llmops-and-observability.json (1 section, 5-question quiz)
+- **Teaches:** Logging, tracing (OpenTelemetry GenAI conventions), monitoring, and CI/CD practices specific to LLM/agent applications.
+- **Why it matters:** Mission names CI/CD integration explicitly; this is the direct bridge between 'it works on my machine' and a testable, observable production agent.
+- **Understand:** Why LLM apps need trace-level observability (prompt + output + tool calls), not just request/response logs; How OTel GenAI semantic conventions standardise agent tracing
+- **Able to do:** Instrument one LLM call with a trace that captures prompt, response, latency and cost; Wire an eval suite into a CI pipeline that fails the build on a regression
+- **Prerequisites:** evaluation-engineering
+- **Practical exercise:** Add OTel-style tracing to one LLM call and wire a 5-case eval into a CI job that fails on regression; show the red/green CI run.
+- **Mastery criteria:** Has one CI job that runs an eval suite and fails the build on a real injected regression, with trace data visible for the failure.
+- **Estimated effort:** 7h
+- **Consolidation note:** Overlaps with 23-otel-genai-conventions.md and 24-agent-observability-platforms.md in 14-agent-engineering; this Part is the overview, those lessons the depth.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Infrastructure and Production  
+- **id:** `17-infrastructure-and-production` · **kind:** phase · **location:** src/content/lessons/17-infrastructure-and-production/ (29 lessons)
+- **Teaches:** Systems/Linux fundamentals, Docker containerization, cloud deployment, and production operations for AI systems.
+- **Why it matters:** Mission explicitly lists systems/Linux/Docker/cloud fundamentals; a QA/SDET cannot set up reproducible test environments for AI systems without this.
+- **Understand:** Why containerizing an agent/eval harness makes test runs reproducible across machines and CI; Core Linux skills: processes, file permissions, networking basics needed to debug a failing container
+- **Able to do:** Write a Dockerfile that reproducibly runs an eval suite; Debug a container networking issue blocking a test from reaching a service
+- **Prerequisites:** 00-setup-and-tooling
+- **Practical exercise:** Containerize one existing test/eval script so it runs identically on a teammate's machine; verify with `docker run` from a clean checkout.
+- **Mastery criteria:** Has one Dockerized test/eval suite that a teammate can run with a single command from a clean clone, no local setup needed.
+- **Estimated effort:** 12h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Setup and Tooling  
+- **id:** `00-setup-and-tooling` · **kind:** phase · **location:** src/content/lessons/00-setup-and-tooling/ (13 lessons)
+- **Teaches:** Dev environment setup: shell, package/environment managers, editors, and the baseline tooling every later phase assumes.
+- **Why it matters:** Every later hands-on exercise (agent loops, MCP servers, Docker, CI) assumes this is already solid; skipping it causes friction everywhere else, not failure in one place.
+- **Understand:** Why reproducible environments (lockfiles, pinned versions) prevent 'works on my machine' bugs; The baseline CLI tools used across the rest of the curriculum
+- **Able to do:** Set up a clean, reproducible dev environment from scratch for a Python/Node AI project; Diagnose a dependency-version mismatch bug
+- **Prerequisites:** None
+- **Practical exercise:** From a bare machine (or clean container), reproduce this repo's dev setup end to end and run its test suite once, unaided.
+- **Mastery criteria:** Can set up this project's full dev environment from a clean machine/container and get `npm run test` green, unaided.
+- **Estimated effort:** 4h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### LLMs From Scratch  
+- **id:** `10-llms-from-scratch` · **kind:** phase · **location:** src/content/lessons/10-llms-from-scratch/ (24 lessons)
+- **Teaches:** Building a small transformer-based LLM end to end: tokenizer, attention, training loop, and inference — for mechanistic understanding, not production use.
+- **Why it matters:** Understanding what happens inside the model makes every later 'why did the model do that' debugging question answerable from first principles instead of guesswork.
+- **Understand:** How tokenization, embeddings, and attention combine to produce next-token predictions; Why training/inference behaviour differs (temperature, KV-cache, batching)
+- **Able to do:** Trace a forward pass through a minimal transformer by hand or in a debugger; Explain a model's weird output by pointing to a specific mechanism (not 'AI is unpredictable')
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Run a minimal from-scratch transformer notebook end to end and change one hyperparameter; predict the effect before running it, then verify.
+- **Mastery criteria:** Can trace one forward pass of a small transformer and correctly predict the effect of one hyperparameter change before running it.
+- **Estimated effort:** 14h
+- **Consolidation note:** Deep/time-costly; valuable for intuition but not required to be production-ready — learn after Tier 1 is solid.
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Ethics, Safety and Alignment  
+- **id:** `18-ethics-safety-alignment` · **kind:** phase · **location:** src/content/lessons/18-ethics-safety-alignment/ (30 lessons)
+- **Teaches:** Alignment failure modes, red-teaming methodology, bias/fairness evaluation, and responsible-AI process.
+- **Why it matters:** Pairs with safety-security-and-guardrails for the mission's AI red-teaming requirement, and is the process layer (methodology) behind the hands-on guardrail work.
+- **Understand:** The difference between a safety bug (harmful output) and an alignment bug (goal misgeneralization); How structured red-teaming differs from ad hoc adversarial prompting
+- **Able to do:** Run a structured red-team session against one agent using a documented methodology; Classify a found issue as safety, alignment, or fairness
+- **Prerequisites:** safety-security-and-guardrails
+- **Practical exercise:** Run one structured red-team pass (documented methodology, not ad hoc) against an agent and file 3 classified findings.
+- **Mastery criteria:** Has filed 3 classified red-team findings from one structured session, each with a reproduction and a severity rating.
+- **Estimated effort:** 10h
+- **Self-check quiz in app:** yes (3 questions)
+
+#### Deploying and Operating AI Systems (Part 17)  
+- **id:** `deploying-and-operating-ai-systems` · **kind:** part · **location:** src/content/deploying-and-operating-ai-systems.json (15 sections, 5-question quiz)
+- **Teaches:** Deployment architectures, scaling, rollback strategies, and operational runbooks for AI systems in production.
+- **Why it matters:** Bridges LLMOps/CI-CD content with cloud fundamentals; the Part a QA engineer reads to understand what 'production' actually means for an AI system.
+- **Understand:** Why AI system rollbacks are harder than plain software rollbacks (model + prompt + data versioning); What a minimal production runbook for an agent needs to cover
+- **Able to do:** Write a rollback plan for a bad model/prompt deploy; Identify a missing piece in an incomplete operational runbook
+- **Prerequisites:** 17-infrastructure-and-production
+- **Practical exercise:** Write a one-page rollback runbook for a hypothetical bad prompt deploy, covering detection, rollback, and verification steps.
+- **Mastery criteria:** Has a written rollback runbook reviewed against the Part's checklist with no missing required section.
+- **Estimated effort:** 7h
+- **Self-check quiz in app:** yes (3 questions)
+
+### Tier 3 — Supporting (~30%)
+
+#### System Design (Part 18)  
+- **id:** `system-design` · **kind:** part · **location:** src/content/system-design.json (40 sections, 5-question quiz)
+- **Teaches:** Classic distributed-systems design interview material: load balancing, databases, caching, queues, applied to AI-system scenarios.
+- **Why it matters:** Useful general engineering depth and interview prep, but not agent/testing-specific — learn on demand when a design question actually comes up.
+- **Understand:** Core trade-offs: consistency vs availability, caching strategies, queue-based decoupling
+- **Able to do:** Sketch a system design for a given AI-product scenario in an interview setting
+- **Prerequisites:** 17-infrastructure-and-production
+- **Practical exercise:** Pick one real system-design prompt and produce a one-page design doc with trade-offs called out explicitly.
+- **Mastery criteria:** Can produce a defensible one-page design doc for a cold system-design prompt within 30 minutes.
+- **Estimated effort:** 16h
+- **Consolidation note:** Very large (40 sections) — read selectively by scenario rather than cover to cover.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### AI Application Architecture (Part 13)  
+- **id:** `ai-application-architecture` · **kind:** part · **location:** src/content/ai-application-architecture.json (1 section, 5-question quiz)
+- **Teaches:** Reference architectures for AI applications: how LLM calls, RAG, agents, and data layers typically compose.
+- **Why it matters:** Useful map once the component topics (RAG, agents, tools) are already understood; redundant as a starting point.
+- **Understand:** How the pieces (model, retrieval, tools, memory) typically wire together in a real app
+- **Able to do:** Annotate an architecture diagram of an unfamiliar AI app with the concepts learned elsewhere
+- **Prerequisites:** rag-knowledge-systems, agents-and-agentic-systems
+- **Practical exercise:** Take one real AI product you use and sketch its likely architecture using this Part's vocabulary.
+- **Mastery criteria:** Can label all major components of an unfamiliar AI app's architecture correctly against this Part's reference model.
+- **Estimated effort:** 4h
+- **Consolidation note:** Single-section Part — best read as a capstone summary after RAG + agents, not standalone.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Inference (Part 8)  
+- **id:** `inference` · **kind:** part · **location:** src/content/inference.json (3 sections, 5-question quiz)
+- **Teaches:** Serving/inference concepts: batching, KV-cache, quantization, and latency/throughput trade-offs.
+- **Why it matters:** Mostly relevant when diagnosing performance/cost issues; not required to write or test agent logic day to day.
+- **Understand:** Why batching and KV-cache affect latency and throughput differently; What quantization trades off (speed/memory vs accuracy)
+- **Able to do:** Explain a latency regression in terms of batching or cache behaviour
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Given a latency report, identify whether batching, cache misses, or model size is the likely cause.
+- **Mastery criteria:** Can correctly attribute a sample latency regression to one of batching, caching, or model-size on the first guess.
+- **Estimated effort:** 5h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Cost and Performance Optimization (Part 11)  
+- **id:** `cost-and-performance-optimization` · **kind:** part · **location:** src/content/cost-and-performance-optimization.json (1 section, 5-question quiz)
+- **Teaches:** Token-cost reduction, caching strategies, and model-selection trade-offs for cost/latency.
+- **Why it matters:** A good-to-have optimisation skill, not a blocker for testing correctness — learn once a system is otherwise working.
+- **Understand:** Where token costs actually accumulate in a multi-turn agent session
+- **Able to do:** Propose one concrete cost reduction for a given agent transcript
+- **Prerequisites:** inference
+- **Practical exercise:** Take one real agent transcript and propose a cost reduction (caching, shorter context, cheaper model tier) with an estimated savings.
+- **Mastery criteria:** Has proposed one cost optimisation with a before/after token-cost estimate on a real transcript.
+- **Estimated effort:** 4h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Fine-Tuning Roadmap (Part 4)  
+- **id:** `fine-tuning-roadmap` · **kind:** part · **location:** src/content/fine-tuning-roadmap.json (6 sections, 5-question quiz)
+- **Teaches:** When and how to fine-tune: LoRA/QLoRA, dataset prep, and evaluation of fine-tuned models.
+- **Why it matters:** Most QA/SDET work tests and evaluates systems built on off-the-shelf or lightly-tuned models; full fine-tuning is a specialist skill learned on demand.
+- **Understand:** When fine-tuning is the right lever vs better prompting/RAG
+- **Able to do:** Decide, for a given underperformance case, whether fine-tuning is justified
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Given 3 underperformance scenarios, decide for each whether prompting, RAG, or fine-tuning is the right fix, and justify it.
+- **Mastery criteria:** Correctly justifies the right fix (prompting/RAG/fine-tuning) for 3 out of 3 sample scenarios.
+- **Estimated effort:** 8h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### ML Fundamentals  
+- **id:** `02-ml-fundamentals` · **kind:** phase · **location:** src/content/lessons/02-ml-fundamentals/ (21 lessons)
+- **Teaches:** Classical machine learning: regression, classification, trees, evaluation metrics, and the ML workflow.
+- **Why it matters:** General data-science literacy helps interpret eval metrics and model behaviour, but is not agent/testing-specific — supporting depth.
+- **Understand:** Precision/recall/F1 and when each matters; Train/validation/test split discipline and why it matters for evals too
+- **Able to do:** Interpret a confusion matrix for a classifier used inside an AI pipeline
+- **Prerequisites:** 01-math-foundations
+- **Practical exercise:** Given a confusion matrix from a real classifier, compute precision/recall/F1 and explain which metric matters most for the use case.
+- **Mastery criteria:** Correctly computes and justifies the right metric for a given confusion matrix without reference material.
+- **Estimated effort:** 14h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Deep Learning Core  
+- **id:** `03-deep-learning-core` · **kind:** phase · **location:** src/content/lessons/03-deep-learning-core/ (13 lessons)
+- **Teaches:** Neural network fundamentals: backprop, optimizers, regularization, and training dynamics.
+- **Why it matters:** Builds intuition for why training goes wrong, useful but one layer removed from day-to-day agent/testing work.
+- **Understand:** Why training loss can diverge (learning rate, vanishing/exploding gradients)
+- **Able to do:** Diagnose a training-divergence plot and suggest one fix
+- **Prerequisites:** 01-math-foundations, 02-ml-fundamentals
+- **Practical exercise:** Given a loss curve that diverges, identify the likely cause and the first fix to try.
+- **Mastery criteria:** Correctly diagnoses 2 out of 2 sample divergent loss curves.
+- **Estimated effort:** 9h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Transformers Deep Dive  
+- **id:** `07-transformers-deep-dive` · **kind:** phase · **location:** src/content/lessons/07-transformers-deep-dive/ (16 lessons)
+- **Teaches:** Attention mechanisms, positional encoding, and transformer architecture variants in depth.
+- **Why it matters:** Deepens the mechanistic understanding from LLM Fundamentals/From-Scratch; valuable but not required to test or build on top of LLMs.
+- **Understand:** Self-attention vs cross-attention, and why positional encoding is needed at all
+- **Able to do:** Explain one transformer architecture variant's trade-off vs the vanilla design
+- **Prerequisites:** 10-llms-from-scratch
+- **Practical exercise:** Pick one transformer variant (e.g. sliding-window attention) and explain its trade-off vs vanilla attention in your own words.
+- **Mastery criteria:** Can explain one architecture variant's trade-off clearly to a non-expert without notes.
+- **Estimated effort:** 10h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Generative AI  
+- **id:** `08-generative-ai` · **kind:** phase · **location:** src/content/lessons/08-generative-ai/ (15 lessons)
+- **Teaches:** Generative modeling beyond text: diffusion models, GANs, and generative architectures broadly.
+- **Why it matters:** Relevant background if testing generative/image pipelines, otherwise supporting knowledge for a text/agent-focused QA role.
+- **Understand:** How diffusion models differ from autoregressive generation
+- **Able to do:** Explain, at a high level, why a diffusion model needs multiple denoising steps
+- **Prerequisites:** 03-deep-learning-core
+- **Practical exercise:** Summarise, in 5 sentences, how a diffusion model turns noise into an image.
+- **Mastery criteria:** Can give a correct 5-sentence explanation of diffusion generation without notes.
+- **Estimated effort:** 8h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### NLP Foundations to Advanced  
+- **id:** `05-nlp-foundations-to-advanced` · **kind:** phase · **location:** src/content/lessons/05-nlp-foundations-to-advanced/ (29 lessons)
+- **Teaches:** Classical and modern NLP: tokenization approaches, embeddings, sequence labeling, and pre-transformer NLP techniques.
+- **Why it matters:** Historical/foundational depth useful for understanding why modern LLM NLP choices were made; not required for day-to-day testing work.
+- **Understand:** Why subword tokenization (BPE) replaced word-level tokenization
+- **Able to do:** Explain one limitation of a pre-transformer NLP technique that transformers solved
+- **Prerequisites:** 02-ml-fundamentals
+- **Practical exercise:** Pick one pre-transformer NLP technique and explain the specific limitation that led to its replacement.
+- **Mastery criteria:** Can explain one such transition clearly and correctly without notes.
+- **Estimated effort:** 12h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Capstone Projects  
+- **id:** `19-capstone-projects` · **kind:** phase · **location:** src/content/lessons/19-capstone-projects/ (85 lessons)
+- **Teaches:** End-to-end applied projects combining prior phases, including the Agent Workbench series and QA-oriented workflow lessons (frame-the-task, plan-from-evidence, verification-gates, reviewer-agent).
+- **Why it matters:** Best used as applied practice once Tier 1/2 topics are solid, not as a first stop; the largest single phase by lesson count.
+- **Understand:** How the individual skills (agent loop, tools, evals, guardrails) combine into one shippable project
+- **Able to do:** Complete one capstone project end to end using at least 3 prior-phase skills
+- **Prerequisites:** 14-agent-engineering, evaluation-engineering
+- **Practical exercise:** Pick one capstone project from this phase and ship it, documenting which Tier 1/2 topics it exercised.
+- **Mastery criteria:** Has shipped one capstone project with a written mapping from the project back to the Tier 1/2 topics it used.
+- **Estimated effort:** 20h
+- **Consolidation note:** Very large (85 lessons) — treat as a project bank to pull from, not a read-through phase.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### AI Engineering Book Notes (Part 16)  
+- **id:** `ai-engineering-book` · **kind:** part · **location:** src/content/ai-engineering-book.json (17 sections, 5-question quiz)
+- **Teaches:** Structured notes following Chip Huyen's 'AI Engineering' book: the broader practice of building AI products.
+- **Why it matters:** Good reference reading for the practice as a whole; supporting material once the hands-on Tier 1/2 skills are in place.
+- **Understand:** The book's framing of the AI engineering lifecycle end to end
+- **Able to do:** Place a given task (e.g. 'write an eval') correctly within the book's lifecycle framing
+- **Prerequisites:** llm-fundamentals
+- **Practical exercise:** Read 3 sections and map them to 3 Tier 1/2 topics already learned, noting one new idea each introduced.
+- **Mastery criteria:** Can map at least 3 sections to existing Tier 1/2 knowledge and name one new idea each contributed.
+- **Estimated effort:** 10h
+- **Consolidation note:** Overlaps broadly with many Parts by design (it is a book summary); use as cross-reference, not a primary source.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+### Tier 4 — Specialization (~20%)
+
+#### Math Foundations  
+- **id:** `01-math-foundations` · **kind:** phase · **location:** src/content/lessons/01-math-foundations/ (22 lessons)
+- **Teaches:** Linear algebra, calculus, probability and statistics foundations for ML.
+- **Why it matters:** Necessary for building/training models from scratch, but a QA/SDET testing agentic systems rarely needs to derive gradients by hand — defer unless doing model-internals work.
+- **Understand:** Vectors/matrices as the data structure behind embeddings and attention, at a conceptual level
+- **Able to do:** Read a matrix-multiplication-shaped bug report (e.g. a dimension mismatch) and understand what it means
+- **Prerequisites:** None
+- **Practical exercise:** Only if blocked elsewhere: work through the specific sub-lesson that unblocks the concept you need, not the whole phase.
+- **Mastery criteria:** Can explain the one concept that was blocking you, on demand, when it actually comes up.
+- **Estimated effort:** 18h
+- **Consolidation note:** Large and foundational for ML specialists; for an agent/testing-focused QA path this is reference material, consulted on demand.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Computer Vision  
+- **id:** `04-computer-vision` · **kind:** phase · **location:** src/content/lessons/04-computer-vision/ (28 lessons)
+- **Teaches:** CNNs, image classification/detection architectures, and vision model training.
+- **Why it matters:** Only directly relevant if testing a vision-specific product; out of scope for most agentic/LLM QA work.
+- **Understand:** High-level CNN architecture concepts, enough to read a vision-model bug report
+- **Able to do:** N/A for most QA/SDET roles unless assigned vision-product testing
+- **Prerequisites:** 03-deep-learning-core
+- **Practical exercise:** Defer; if assigned vision-product testing, pick the specific relevant sub-lesson then.
+- **Mastery criteria:** N/A until a vision-testing assignment makes it relevant.
+- **Estimated effort:** 16h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Speech and Audio  
+- **id:** `06-speech-and-audio` · **kind:** phase · **location:** src/content/lessons/06-speech-and-audio/ (17 lessons)
+- **Teaches:** ASR, TTS, and audio model architectures.
+- **Why it matters:** Relevant only for voice-agent testing; most agentic QA work is text/tool-call focused.
+- **Understand:** High-level ASR/TTS pipeline stages, enough to read a voice-agent bug report
+- **Able to do:** N/A for most QA/SDET roles unless assigned voice-agent testing
+- **Prerequisites:** 03-deep-learning-core
+- **Practical exercise:** Defer; revisit when assigned a voice-agent testing task (pairs with 22-voice-agents-pipecat-livekit.md).
+- **Mastery criteria:** N/A until a voice-agent testing assignment makes it relevant.
+- **Estimated effort:** 10h
+- **Consolidation note:** Pairs with 22-voice-agents-pipecat-livekit.md in 14-agent-engineering if/when voice agents are in scope.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Reinforcement Learning  
+- **id:** `09-reinforcement-learning` · **kind:** phase · **location:** src/content/lessons/09-reinforcement-learning/ (12 lessons)
+- **Teaches:** RL fundamentals: reward shaping, policy gradients, RLHF basics.
+- **Why it matters:** Useful for understanding how models are post-trained (RLHF), but not required to test or build agents day to day.
+- **Understand:** What RLHF conceptually changes about a base model's behaviour
+- **Able to do:** Explain, at a high level, why RLHF makes a model more 'helpful' but can also make it sycophantic
+- **Prerequisites:** 02-ml-fundamentals
+- **Practical exercise:** Defer beyond one lesson on RLHF basics unless doing alignment-focused work.
+- **Mastery criteria:** Can explain the RLHF sycophancy trade-off correctly, nothing deeper required.
+- **Estimated effort:** 8h
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Multimodal AI  
+- **id:** `12-multimodal-ai` · **kind:** phase · **location:** src/content/lessons/12-multimodal-ai/ (25 lessons)
+- **Teaches:** Vision-language models, audio-visual fusion, and multimodal architectures.
+- **Why it matters:** Specialist depth; relevant only when testing a genuinely multimodal product.
+- **Understand:** High-level concept of joint embedding spaces across modalities
+- **Able to do:** N/A for most QA/SDET roles unless assigned multimodal-product testing
+- **Prerequisites:** 04-computer-vision, 07-transformers-deep-dive
+- **Practical exercise:** Defer; revisit alongside multimodal-engineering (Part) when a multimodal product is actually assigned.
+- **Mastery criteria:** N/A until a multimodal-testing assignment makes it relevant.
+- **Estimated effort:** 14h
+- **Consolidation note:** Overlaps with multimodal-engineering (Part); learn together, on demand.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Multimodal Engineering (Part 14)  
+- **id:** `multimodal-engineering` · **kind:** part · **location:** src/content/multimodal-engineering.json (1 section, 5-question quiz)
+- **Teaches:** Engineering patterns for multimodal applications: image/audio input handling, multimodal prompting.
+- **Why it matters:** Thin reference Part; defer alongside 12-multimodal-ai until a multimodal product needs testing.
+- **Understand:** Basic multimodal prompting patterns (image + text input)
+- **Able to do:** N/A for most QA/SDET roles unless assigned multimodal-product testing
+- **Prerequisites:** multimodal-ai
+- **Practical exercise:** Defer; revisit with 12-multimodal-ai when assigned.
+- **Mastery criteria:** N/A until a multimodal-testing assignment makes it relevant.
+- **Estimated effort:** 4h
+- **Consolidation note:** Overlaps with 12-multimodal-ai; single-section thin Part, merge-candidate for reading order.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+#### Visual Learning Resources (Part 15)  
+- **id:** `visual-learning-resources` · **kind:** part · **location:** src/content/visual-learning-resources.json (11 sections, 5-question quiz)
+- **Teaches:** Curated visual/interactive explainers (attention visualizers, playgrounds) linked from across the curriculum.
+- **Why it matters:** A supplementary resource index, not new technical content on its own — useful for building intuition on demand, not a dedicated study target.
+- **Understand:** Where to find a good visual explainer when a concept from another Part needs a second, visual pass
+- **Able to do:** Pick the right visual resource for a concept someone else is struggling with
+- **Prerequisites:** None
+- **Practical exercise:** Use one visual resource from this Part to re-explain a concept you found confusing elsewhere in the curriculum.
+- **Mastery criteria:** N/A as standalone mastery — value is measured by whether it unblocked understanding elsewhere.
+- **Estimated effort:** 3h
+- **Consolidation note:** By nature an index of resources used across other Parts; not a standalone study target.
+- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+
+## 3. Duplicate / overlap map
+
+Nothing was deleted; topics that cover the same ground point at each other so a
+learner reads the compact version once and the deep version only when needed:
+
+- `agents-and-agentic-systems` (Part) ↔ `14-agent-engineering` / `16-multi-agent-and-swarms` (Phases) — Part is the index, Phases are the depth.
+- `tool-use-and-integrations` (Part) ↔ `13-tools-and-protocols` (Phase) — same relationship; the Part is thin (2 sections) and a merge-on-read candidate.
+- `evaluation-engineering` (Part) ↔ `30-eval-driven-agent-development.md` (inside `14-agent-engineering`) and `18-ethics-safety-alignment` for red-teaming depth.
+- `safety-security-and-guardrails` (Part) ↔ `27-prompt-injection-defense.md` (inside `14-agent-engineering`).
+- `llmops-and-observability` (Part) ↔ `23-otel-genai-conventions.md` and `24-agent-observability-platforms.md` (inside `14-agent-engineering`).
+- `15-autonomous-systems` ↔ `14-agent-engineering` on stop-condition/guardrail content — Phase 14 owns the loop mechanics, Phase 15 owns production-grade guardrail depth.
+- `12-multimodal-ai` (Phase) ↔ `multimodal-engineering` (Part) — learn together, on demand (both Tier 4).
+- `ai-engineering-book` (Part) is a book-summary Part that cross-references most other Parts by design; treat it as a cross-reference, not a primary source.
+
+## 4. How this maps to the app
+
+- **Data:** `src/data/ultralearning.ts` — the 38 `UltraTopic` records above, plus a 3-question self-check quiz for every Tier 1/2 topic (57 questions total), typed and imported directly by the dashboard (no JSON duplication of this doc).
+- **UI:** `/dashboard/learning/` (and `/bn/dashboard/learning/`) — the Learning Dashboard: tier overview, per-topic cards (mastery badge, prerequisites with unmet ones flagged, effort, consolidation notes, exercise, mastery bar, inline quiz), a "due for review" queue, a "weak areas" view, and tier-completion / mastery-distribution / time-invested analytics.
+- **Mastery model:** `src/lib/mastery.ts` — a topic is `"mastered"` only after a quiz attempt scores ≥80%; merely visiting/reading a section only ever reaches `"visited"`. Visits are read from the site's *existing* progress stores (`src/lib/progress.ts` section keys for Parts, `src/lib/roadmap-schema.ts` lesson keys for Phases) — no parallel visit-tracking system was introduced.
+- **Quiz engine:** extends the existing `src/lib/quiz.ts` (`scoreQuiz`, `recordBest`, the `quiz-scores` localStorage store) with new quiz content keyed by Ultralearning topic id, instead of building a second store.
+- **Spaced repetition:** `src/lib/spaced-repetition.ts` — same-day / next-day / 3-day / 7-day / 30-day review intervals, one `localStorage` entry per topic (`spaced-repetition` key), wired through `src/components/progress/useProgress.ts` (`recordUltraQuizAttempt`, `useReviewSchedule`).

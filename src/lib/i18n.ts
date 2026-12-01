@@ -33,6 +33,9 @@ export function contentsHref(lang: Lang): string {
 export function dashboardHref(lang: Lang): string {
   return lang === "bn" ? "/bn/dashboard/" : "/dashboard/";
 }
+export function learningDashboardHref(lang: Lang): string {
+  return lang === "bn" ? "/bn/dashboard/learning/" : "/dashboard/learning/";
+}
 export function interviewHref(lang: Lang): string {
   return lang === "bn" ? "/bn/interview/" : "/interview/";
 }
@@ -248,6 +251,46 @@ const en = {
   bookmarksEmpty: "No bookmarks yet. Use the Bookmark button at the end of a section.",
   removeBookmark: "Remove",
   doneMark: "Done",
+
+  // Learning Dashboard (80/20 Ultralearning system).
+  learningDashboard: "Learning Dashboard",
+  learningDashboardTitle: "Learning Dashboard",
+  learningDashboardIntro:
+    "An 80/20 view of this curriculum for AI-ready QA/SDET work: four priority tiers, a mastery score per topic, spaced-repetition reviews, and short self-check quizzes. Quiz content is in English for now.",
+  learningDashboardOpen: "Open the Learning Dashboard →",
+  learningDashboardCard: "See the Tier 1–4 priority plan, your mastery score, and what is due for review.",
+  tierOverviewTitle: "Priority tiers",
+  tierCriticalNote: "Essential — learn deeply",
+  tierOptionalNote: "Optional for now — learn when needed",
+  topicsLabel: "topics",
+  hoursLabel: "h estimated",
+  masteredLabel: "mastered",
+  statusNotStarted: "Not started",
+  statusVisited: "Visited",
+  statusMastered: "Mastered",
+  prerequisitesLabel: "Prerequisites",
+  prerequisitesNone: "None",
+  prerequisitesMissing: "Not yet mastered:",
+  exerciseLabel: "Practical exercise",
+  masteryCriteriaLabel: "Mastery bar",
+  effortLabel: "Estimated effort",
+  consolidationLabel: "Overlaps with",
+  takeQuizLabel: "Take the self-check quiz",
+  retakeQuizLabel: "Retake the self-check quiz",
+  quizSubmit: "Check my answers",
+  quizResult: (correct: number, total: number) => `${correct} / ${total} correct`,
+  quizPassed: "Passed — this topic is now mastered.",
+  quizFailed: "Below the mastery bar (80%). Review and try again.",
+  weakAreasTitle: "Weak areas needing attention",
+  weakAreasEmpty: "No weak areas right now — nice work.",
+  weakAreaLowScore: (pct: number) => `Low quiz score (${pct}%)`,
+  weakAreaOverdue: (days: number) => `Review overdue by ${days} day(s)`,
+  dueForReviewTitle: "Due for review",
+  dueForReviewEmpty: "Nothing is due for review right now.",
+  analyticsTitle: "Progress analytics",
+  analyticsTierCompletion: "Tier completion",
+  analyticsMasteryDistribution: "Mastery distribution",
+  analyticsTimeInvested: "Estimated time invested so far",
 
   // Progress on a topic page.
   markDone: "Mark as done",
@@ -526,6 +569,46 @@ const bn: Dict = {
   bookmarksEmpty: "এখনো কোনো বুকমার্ক নেই। কোনো সেকশনের শেষে বুকমার্ক বাটন চাপুন।",
   removeBookmark: "সরান",
   doneMark: "শেষ",
+
+  // Learning Dashboard (80/20 Ultralearning system). Quiz content stays English for now.
+  learningDashboard: "লার্নিং ড্যাশবোর্ড",
+  learningDashboardTitle: "লার্নিং ড্যাশবোর্ড",
+  learningDashboardIntro:
+    "AI-তে দক্ষ QA/SDET হওয়ার জন্য এই কারিকুলামের ৮০/২০ ভিউ: চারটি প্রায়োরিটি টায়ার, প্রতিটি বিষয়ের মাস্টারি স্কোর, স্পেসড-রিপিটিশন রিভিউ আর ছোট সেলফ-চেক কুইজ। কুইজের লেখা আপাতত শুধু English-এ।",
+  learningDashboardOpen: "লার্নিং ড্যাশবোর্ড খুলুন →",
+  learningDashboardCard: "টায়ার ১–৪ প্রায়োরিটি প্ল্যান, আপনার মাস্টারি স্কোর, আর কী রিভিউর জন্য বাকি আছে দেখুন।",
+  tierOverviewTitle: "প্রায়োরিটি টায়ার",
+  tierCriticalNote: "জরুরি — গভীরভাবে শিখুন",
+  tierOptionalNote: "আপাতত ঐচ্ছিক — দরকার হলে শিখুন",
+  topicsLabel: "টপিক",
+  hoursLabel: "ঘণ্টা (আনুমানিক)",
+  masteredLabel: "মাস্টার হয়েছে",
+  statusNotStarted: "শুরু হয়নি",
+  statusVisited: "পড়া হয়েছে",
+  statusMastered: "মাস্টার হয়েছে",
+  prerequisitesLabel: "প্রি-রিকুইজিট",
+  prerequisitesNone: "নেই",
+  prerequisitesMissing: "এখনো মাস্টার হয়নি:",
+  exerciseLabel: "প্র্যাকটিস টাস্ক",
+  masteryCriteriaLabel: "মাস্টারি বার",
+  effortLabel: "আনুমানিক সময়",
+  consolidationLabel: "ওভারল্যাপ করে",
+  takeQuizLabel: "সেলফ-চেক কুইজ দিন",
+  retakeQuizLabel: "সেলফ-চেক কুইজ আবার দিন",
+  quizSubmit: "উত্তর চেক করুন",
+  quizResult: (correct: number, total: number) => `${fmtNum("bn", correct)} / ${fmtNum("bn", total)} সঠিক`,
+  quizPassed: "পাস হয়েছে — এই টপিক এখন মাস্টার হয়েছে।",
+  quizFailed: "মাস্টারি বারের (৮০%) নিচে। রিভিউ করে আবার চেষ্টা করুন।",
+  weakAreasTitle: "যেসব জায়গায় মনোযোগ দরকার",
+  weakAreasEmpty: "এখন কোনো দুর্বল জায়গা নেই — চমৎকার।",
+  weakAreaLowScore: (pct: number) => `কম কুইজ স্কোর (${fmtNum("bn", pct)}%)`,
+  weakAreaOverdue: (days: number) => `রিভিউ ${fmtNum("bn", days)} দিন বাকি পড়ে আছে`,
+  dueForReviewTitle: "রিভিউর জন্য বাকি",
+  dueForReviewEmpty: "এখন রিভিউর জন্য কিছু বাকি নেই।",
+  analyticsTitle: "প্রগ্রেস অ্যানালিটিক্স",
+  analyticsTierCompletion: "টায়ার সম্পূর্ণতা",
+  analyticsMasteryDistribution: "মাস্টারি বিতরণ",
+  analyticsTimeInvested: "এ পর্যন্ত আনুমানিক ব্যয়িত সময়",
 
   markDone: "শেষ হয়েছে, চিহ্ন দিন",
   markedDone: "শেষ · বাতিল করতে ক্লিক করুন",
