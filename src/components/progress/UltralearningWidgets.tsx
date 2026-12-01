@@ -263,6 +263,11 @@ function PathPanel({ topic, lang }: { topic: RuntimeUltraTopic; lang: Lang }) {
           </li>
         ))}
       </ol>
+      {path.role === "essential" && path.restLessonCount > 0 && (
+        <p className="m-0 mt-3 text-[13px] leading-relaxed text-text-dim" data-path-optional={topic.id}>
+          {ui.pathOptional(path.restLessonCount, formatDuration(path.restMinutes, lang, fmt))}
+        </p>
+      )}
       {path.skips.length > 0 && (
         <>
           <p className="m-0 mt-3 font-mono text-[12px] uppercase tracking-wide text-text-faint">{ui.pathSkipTitle}</p>

@@ -24,6 +24,9 @@ export type ResolvedPath = {
   skips: ResolvedSkip[];
   skipMinutes: number;
   skipLessonCount: number;
+  /** Lessons that are neither a pick nor in a put-off range: extra depth for a Tier 1 or Tier 2 phase. */
+  restLessonCount: number;
+  restMinutes: number;
   totalLessons: number;
   totalMinutes: number;
 };
@@ -81,6 +84,8 @@ export function resolvePhasePath(phase: PathPhase, tier: 1 | 2 | 3 | 4): Resolve
     }
   }
 
+  const rest = phase.lessons.filter((lesson) => !seen.has(lesson.n) && !claimed.has(lesson.n));
+
   return {
     role: pathRole(tier),
     picks: picks.sort((a, b) => a.n - b.n),
@@ -88,6 +93,8 @@ export function resolvePhasePath(phase: PathPhase, tier: 1 | 2 | 3 | 4): Resolve
     skips: skips.sort((a, b) => a.from - b.from),
     skipMinutes: skips.reduce((sum, group) => sum + group.minutes, 0),
     skipLessonCount: skips.reduce((sum, group) => sum + group.count, 0),
+    restLessonCount: rest.length,
+    restMinutes: rest.reduce((sum, lesson) => sum + lesson.minutes, 0),
     totalLessons: phase.lessons.length,
     totalMinutes: phase.lessons.reduce((sum, lesson) => sum + lesson.minutes, 0),
   };

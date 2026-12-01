@@ -353,6 +353,8 @@ const en = {
   pathStarterTitle4: "Put off until a task needs it. If one does, start here",
   pathSummary: (picks: number, total: number, pickTime: string, totalTime: string) =>
     `${picks} of ${total} lessons · about ${pickTime} of ${totalTime}`,
+  pathOptional: (count: number, time: string) =>
+    `Extra depth: ${count} more ${count === 1 ? "lesson" : "lessons"}, about ${time}. They are neither essential nor put off. Read them after the essential lessons if you want more of this topic.`,
   pathSkipTitle: "Skip for now",
   pathSkipItem: (from: number, to: number, count: number, time: string) =>
     from === to ? `Lesson ${from} (${time})` : `Lessons ${from}–${to} (${count} lessons, ${time})`,
@@ -742,6 +744,8 @@ const bn: Dict = {
   pathStarterTitle4: "কোনো কাজে দরকার না হওয়া পর্যন্ত রেখে দিন। দরকার হলে এখান থেকে শুরু করুন",
   pathSummary: (picks: number, total: number, pickTime: string, totalTime: string) =>
     `${fmtNum("bn", total)}টি লেসনের মধ্যে ${fmtNum("bn", picks)}টি · প্রায় ${pickTime} (পুরো ফেজ ${totalTime})`,
+  pathOptional: (count: number, time: string) =>
+    `বাড়তি গভীরতা: আরও ${fmtNum("bn", count)}টি লেসন, প্রায় ${time}। এগুলো জরুরিও নয়, বাদও দেওয়া হয়নি। এই টপিকে আরও জানতে চাইলে জরুরি লেসনগুলোর পর পড়ুন।`,
   pathSkipTitle: "আপাতত বাদ দিন",
   pathSkipItem: (from: number, to: number, count: number, time: string) =>
     from === to

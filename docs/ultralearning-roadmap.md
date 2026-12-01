@@ -709,9 +709,9 @@ The method comes from Scott Young's *Ultralearning*. Each technique has a concre
 
 ## 7. The essential path at lesson level
 
-The tiers rank whole topics. This section goes one level down. For each lesson phase it names the lessons to read first and the groups of lessons to put off. The data is in `src/data/ultralearning-core.ts`. The Learning Dashboard shows it on each phase card. The Roadmap page marks each lesson "Essential" or "Skip for now", and it has a "Show my 80/20 path only" switch.
+The tiers rank whole topics. This section goes one level down. For each lesson phase it names the lessons to read first and the groups of lessons to put off. In a Tier 1 or Tier 2 phase, a lesson is in one of three groups: essential, put off by name (with a reason), or extra depth (neither). The data is in `src/data/ultralearning-core.ts`. The Learning Dashboard shows it on each phase card. The Roadmap page marks each lesson "Essential" or "Skip for now", and it has a "Show my 80/20 path only" switch.
 
-Nothing is deleted. A lesson that is put off keeps its page and its link, and the reason says when to come back to it.
+Nothing is deleted. A lesson that is put off keeps its page and its link, and the reason says when to come back to it. The extra-depth lessons are for a learner who wants more of a topic after the essential lessons. `docs/ultralearning-inventory.md` lists every lesson with its role.
 
 ### How the picks were made
 
@@ -722,37 +722,38 @@ Nothing is deleted. A lesson that is put off keeps its page and its link, and th
 - A Tier 3 or Tier 4 phase gets a short starter list. It says where to begin if a task needs the topic.
 - A pick or a put-off range that names a lesson that does not exist stops `next build`.
 - The tables below come from `node scripts/generate-core-path-table.mjs`. Run it again after a change to the picks.
+- `docs/ultralearning-inventory.md` lists all 542 lessons and the 153 sections of the 18 Parts, with the tier and the role of each. It comes from `node scripts/ultralearning-inventory.mjs`. Use `--check` to see if the file is current.
 
 <!-- core-path:start -->
 
 #### Picks and put-off lessons of every phase
 
-Times are the lesson estimates. Tier 1 and Tier 2 picks are the essential path. Tier 3 and Tier 4 picks are the starter list.
+Times are the lesson estimates. Tier 1 and Tier 2 picks are the essential path. Tier 3 and Tier 4 picks are the starter list. In a Tier 1 or Tier 2 phase, every other lesson is either put off by name (with a reason) or extra depth. A Tier 3 or Tier 4 phase is put off as a whole.
 
-| Tier | Phase | Lessons | Phase time | Picks | Time of the picks | Share of the time | Put off | Time put off |
-|---|---|---|---|---|---|---|---|---|
-| 1 | `11-llm-engineering` | 17 | 18.8 h | 9 | 9.5 h | 51% | 8 | 9.3 h |
-| 1 | `13-tools-and-protocols` | 45 | 75.7 h | 10 | 11.1 h | 15% | 35 | 64.6 h |
-| 1 | `14-agent-engineering` | 54 | 56.4 h | 13 | 13.3 h | 24% | 24 | 26.4 h |
-| 2 | `00-setup-and-tooling` | 13 | 15.5 h | 4 | 5.0 h | 32% | 4 | 5.0 h |
-| 2 | `10-llms-from-scratch` | 24 | 28.4 h | 9 | 12.3 h | 43% | 13 | 14.2 h |
-| 2 | `15-autonomous-systems` | 22 | 20.0 h | 9 | 8.0 h | 40% | 13 | 12.0 h |
-| 2 | `16-multi-agent-and-swarms` | 25 | 29.3 h | 8 | 9.3 h | 32% | 11 | 13.0 h |
-| 2 | `17-infrastructure-and-production` | 29 | 30.5 h | 11 | 11.3 h | 37% | 11 | 12.3 h |
-| 2 | `18-ethics-safety-alignment` | 30 | 30.8 h | 9 | 9.0 h | 29% | 18 | 19.0 h |
-| 3 | `02-ml-fundamentals` | 21 | 26.3 h | 9 | 11.8 h | 45% | 0 | 0.0 h |
-| 3 | `03-deep-learning-core` | 13 | 14.5 h | 8 | 8.5 h | 59% | 0 | 0.0 h |
-| 3 | `05-nlp-foundations-to-advanced` | 29 | 30.5 h | 11 | 11.5 h | 38% | 0 | 0.0 h |
-| 3 | `07-transformers-deep-dive` | 16 | 16.3 h | 8 | 8.5 h | 52% | 0 | 0.0 h |
-| 3 | `08-generative-ai` | 15 | 15.5 h | 6 | 6.5 h | 42% | 0 | 0.0 h |
-| 3 | `19-capstone-projects` | 85 | 627.0 h | 13 | 19.5 h | 3% | 57 | 585.0 h |
-| 4 | `01-math-foundations` | 22 | 22.5 h | 8 | 7.5 h | 33% | 0 | 0.0 h |
-| 4 | `04-computer-vision` | 28 | 31.3 h | 8 | 8.0 h | 26% | 0 | 0.0 h |
-| 4 | `06-speech-and-audio` | 17 | 18.5 h | 6 | 7.0 h | 38% | 0 | 0.0 h |
-| 4 | `09-reinforcement-learning` | 12 | 13.0 h | 5 | 5.3 h | 40% | 0 | 0.0 h |
-| 4 | `12-multimodal-ai` | 25 | 67.0 h | 5 | 15.0 h | 22% | 0 | 0.0 h |
+| Tier | Phase | Lessons | Phase time | Picks | Time of the picks | Share of the time | Put off | Time put off | Extra depth | Time of the extra depth |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | `11-llm-engineering` | 17 | 18.8 h | 9 | 9.5 h | 51% | 8 | 9.3 h | 0 | 0.0 h |
+| 1 | `13-tools-and-protocols` | 45 | 75.7 h | 10 | 11.1 h | 15% | 35 | 64.6 h | 0 | 0.0 h |
+| 1 | `14-agent-engineering` | 54 | 56.4 h | 13 | 13.3 h | 24% | 24 | 26.4 h | 17 | 16.7 h |
+| 2 | `00-setup-and-tooling` | 13 | 15.5 h | 4 | 5.0 h | 32% | 4 | 5.0 h | 5 | 5.5 h |
+| 2 | `10-llms-from-scratch` | 24 | 28.4 h | 9 | 12.3 h | 43% | 13 | 14.2 h | 2 | 2.0 h |
+| 2 | `15-autonomous-systems` | 22 | 20.0 h | 9 | 8.0 h | 40% | 13 | 12.0 h | 0 | 0.0 h |
+| 2 | `16-multi-agent-and-swarms` | 25 | 29.3 h | 8 | 9.3 h | 32% | 11 | 13.0 h | 6 | 7.0 h |
+| 2 | `17-infrastructure-and-production` | 29 | 30.5 h | 11 | 11.3 h | 37% | 11 | 12.3 h | 7 | 7.0 h |
+| 2 | `18-ethics-safety-alignment` | 30 | 30.8 h | 9 | 9.0 h | 29% | 18 | 19.0 h | 3 | 2.8 h |
+| 3 | `02-ml-fundamentals` | 21 | 26.3 h | 9 | 11.8 h | 45% | 0 | 0.0 h | — | — |
+| 3 | `03-deep-learning-core` | 13 | 14.5 h | 8 | 8.5 h | 59% | 0 | 0.0 h | — | — |
+| 3 | `05-nlp-foundations-to-advanced` | 29 | 30.5 h | 11 | 11.5 h | 38% | 0 | 0.0 h | — | — |
+| 3 | `07-transformers-deep-dive` | 16 | 16.3 h | 8 | 8.5 h | 52% | 0 | 0.0 h | — | — |
+| 3 | `08-generative-ai` | 15 | 15.5 h | 6 | 6.5 h | 42% | 0 | 0.0 h | — | — |
+| 3 | `19-capstone-projects` | 85 | 627.0 h | 13 | 19.5 h | 3% | 57 | 585.0 h | — | — |
+| 4 | `01-math-foundations` | 22 | 22.5 h | 8 | 7.5 h | 33% | 0 | 0.0 h | — | — |
+| 4 | `04-computer-vision` | 28 | 31.3 h | 8 | 8.0 h | 26% | 0 | 0.0 h | — | — |
+| 4 | `06-speech-and-audio` | 17 | 18.5 h | 6 | 7.0 h | 38% | 0 | 0.0 h | — | — |
+| 4 | `09-reinforcement-learning` | 12 | 13.0 h | 5 | 5.3 h | 40% | 0 | 0.0 h | — | — |
+| 4 | `12-multimodal-ai` | 25 | 67.0 h | 5 | 15.0 h | 22% | 0 | 0.0 h | — | — |
 
-Tier 1 and Tier 2 phases: 259 lessons and 305.3 h in all. The picks are 82 lessons and 88.7 h (29% of the time). 137 lessons (175.7 h) are put off by name.
+Tier 1 and Tier 2 phases: 259 lessons and 305.3 h in all. The picks are 82 lessons and 88.7 h (29% of the time). 137 lessons (175.7 h) are put off by name. 40 lessons (40.9 h) are extra depth: neither essential nor put off by name.
 
 #### Lessons that are put off, largest first
 

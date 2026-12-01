@@ -29,12 +29,12 @@ const rows = ULTRA_TOPICS.filter((t) => t.kind === "phase")
   .sort((a, b) => a.topic.tier - b.topic.tier || a.phase.phase - b.phase.phase);
 
 const perPhase =
-  "| Tier | Phase | Lessons | Phase time | Picks | Time of the picks | Share of the time | Put off | Time put off |\n" +
-  "|---|---|---|---|---|---|---|---|---|\n" +
+  "| Tier | Phase | Lessons | Phase time | Picks | Time of the picks | Share of the time | Put off | Time put off | Extra depth | Time of the extra depth |\n" +
+  "|---|---|---|---|---|---|---|---|---|---|---|\n" +
   rows
     .map(
       ({ topic, path }) =>
-        `| ${topic.tier} | \`${topic.id}\` | ${path.totalLessons} | ${hours(path.totalMinutes)} h | ${path.picks.length} | ${hours(path.pickMinutes)} h | ${pct(path.pickMinutes, path.totalMinutes)} | ${path.skipLessonCount} | ${hours(path.skipMinutes)} h |`,
+        `| ${topic.tier} | \`${topic.id}\` | ${path.totalLessons} | ${hours(path.totalMinutes)} h | ${path.picks.length} | ${hours(path.pickMinutes)} h | ${pct(path.pickMinutes, path.totalMinutes)} | ${path.skipLessonCount} | ${hours(path.skipMinutes)} h | ${topic.tier <= 2 ? `${path.restLessonCount} | ${hours(path.restMinutes)} h` : "— | —"} |`,
     )
     .join("\n");
 
@@ -44,7 +44,8 @@ const totals =
   `\nTier 1 and Tier 2 phases: ${sum(essential, "totalLessons")} lessons and ${hours(sum(essential, "totalMinutes"))} h in all. ` +
   `The picks are ${essential.reduce((n, r) => n + r.path.picks.length, 0)} lessons and ${hours(sum(essential, "pickMinutes"))} h ` +
   `(${pct(sum(essential, "pickMinutes"), sum(essential, "totalMinutes"))} of the time). ` +
-  `${sum(essential, "skipLessonCount")} lessons (${hours(sum(essential, "skipMinutes"))} h) are put off by name.\n`;
+  `${sum(essential, "skipLessonCount")} lessons (${hours(sum(essential, "skipMinutes"))} h) are put off by name. ` +
+  `${sum(essential, "restLessonCount")} lessons (${hours(sum(essential, "restMinutes"))} h) are extra depth: neither essential nor put off by name.\n`;
 
 const skipRows = rows
   .flatMap(({ topic, path }) => path.skips.map((group) => ({ topic, group })))
@@ -60,7 +61,7 @@ const skipTable =
 
 const generated =
   "#### Picks and put-off lessons of every phase\n\n" +
-  "Times are the lesson estimates. Tier 1 and Tier 2 picks are the essential path. Tier 3 and Tier 4 picks are the starter list.\n\n" +
+  "Times are the lesson estimates. Tier 1 and Tier 2 picks are the essential path. Tier 3 and Tier 4 picks are the starter list. In a Tier 1 or Tier 2 phase, every other lesson is either put off by name (with a reason) or extra depth. A Tier 3 or Tier 4 phase is put off as a whole.\n\n" +
   perPhase +
   "\n" +
   totals +

@@ -128,3 +128,16 @@ test("Tier 1 and 2 phases get an essential path; Tier 3 and 4 phases get a start
   assert.equal(pathRole(1), "essential");
   assert.equal(pathRole(4), "starter");
 });
+
+test("every lesson of a phase is a pick, put off, or extra depth, and the minutes add up", () => {
+  for (const { topic, phase, path } of resolved) {
+    const skipped = path.skips.reduce((n, g) => n + g.count, 0);
+    assert.equal(path.picks.length + skipped + path.restLessonCount, phase.lessons.length, `${topic.id}: lesson counts`);
+    assert.equal(path.pickMinutes + path.skipMinutes + path.restMinutes, path.totalMinutes, `${topic.id}: minutes`);
+    const unlisted = phase.lessons.filter((l) => lessonRole(topic.id, l.n) === null);
+    assert.equal(unlisted.length, path.restLessonCount, `${topic.id}: lessonRole() null count`);
+  }
+  // The docs say 40 lessons (40.9 h) of the Tier 1 and 2 phases are extra depth.
+  const essential = resolved.filter((r) => r.topic.tier <= 2);
+  assert.equal(essential.reduce((n, r) => n + r.path.restLessonCount, 0), 40);
+});
