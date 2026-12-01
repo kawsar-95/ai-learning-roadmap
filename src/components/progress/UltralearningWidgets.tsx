@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { RuntimeUltraTopic } from "@/lib/ultralearning-runtime";
 import { TIER_META, ULTRA_TOPICS } from "@/data/ultralearning";
 import type { Tier } from "@/data/ultralearning";
@@ -8,7 +8,7 @@ import { masteryStatus, scoreRatio, isWeakScore, MASTERY_THRESHOLD } from "@/lib
 import type { MasteryStatus } from "@/lib/mastery";
 import { overdueDays, isDue } from "@/lib/spaced-repetition";
 import { UI, fmtNum } from "@/lib/i18n";
-import { topicPriority } from "@/lib/priority";
+import { topicPriority, recommendNext } from "@/lib/priority";
 import { LEARNING_GUIDES } from "@/data/ultralearning-guides";
 import type { LearningGuide } from "@/data/ultralearning-guides";
 import type { Lang } from "@/lib/i18n";
@@ -30,12 +30,25 @@ const STATUS_STYLE: Record<MasteryStatus, string> = {
 };
 
 /**
- * The time of this mount, used only to compute review due-dates. A lazy
- * initial state reads `Date.now()` once, outside the render body itself
- * (react-hooks/purity only flags `Date.now()` called directly in render).
+ * The current time, kept fresh without calling `Date.now()` during render
+ * (react-hooks/purity forbids that). It updates right away when the
+ * spaced-repetition schedule or a quiz score changes — e.g. right after
+ * mastering a topic, so the due-for-review list never needs a reload — and
+ * on a slow poll as a safety net for days passing while the tab stays open.
  */
 function useNow(): number {
-  const [now] = useState(() => Date.now());
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    window.addEventListener("spaced-repetition-change", tick);
+    window.addEventListener("quiz-scores-change", tick);
+    const id = setInterval(tick, 60_000);
+    return () => {
+      window.removeEventListener("spaced-repetition-change", tick);
+      window.removeEventListener("quiz-scores-change", tick);
+      clearInterval(id);
+    };
+  }, []);
   return now;
 }
 
@@ -202,17 +215,24 @@ function TopicCard({
   topic,
   status,
   masteredIds,
+  topicsById,
   lang,
 }: {
   topic: RuntimeUltraTopic;
   status: MasteryStatus;
   masteredIds: ReadonlySet<string>;
+  topicsById: ReadonlyMap<string, RuntimeUltraTopic>;
   lang: Lang;
 }) {
   const ui = UI[lang];
   const missingPrereqs = topic.prerequisites.filter((id) => !masteredIds.has(id));
+  const prereqLink = (id: string) => (
+    <a key={id} href={`#topic-${id}`} className="text-accent no-underline hover:underline">
+      {topicsById.get(id)?.title ?? id}
+    </a>
+  );
   return (
-    <div className="rounded-2xl border border-border bg-bg p-5">
+    <div id={`topic-${topic.id}`} className="scroll-mt-20 rounded-2xl border border-border bg-bg p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">{topic.location}</p>
@@ -228,10 +248,15 @@ function TopicCard({
         </div>
         <div>
           <dt className="font-semibold text-text-dim">{ui.prerequisitesLabel}</dt>
-          <dd className="m-0">
+          <dd className="m-0 flex flex-wrap gap-x-1.5">
             {topic.prerequisites.length === 0
               ? ui.prerequisitesNone
-              : topic.prerequisites.map((id) => id).join(", ")}
+              : topic.prerequisites.map((id, i) => (
+                  <span key={id}>
+                    {prereqLink(id)}
+                    {i < topic.prerequisites.length - 1 ? "," : ""}
+                  </span>
+                ))}
           </dd>
         </div>
         {topic.consolidation && (
@@ -242,8 +267,14 @@ function TopicCard({
         )}
       </dl>
       {missingPrereqs.length > 0 && (
-        <p className="mt-2 text-[12px] text-danger">
-          {ui.prerequisitesMissing} {missingPrereqs.join(", ")}
+        <p className="mt-2 flex flex-wrap gap-x-1.5 text-[12px] text-danger">
+          <span>{ui.prerequisitesMissing}</span>
+          {missingPrereqs.map((id, i) => (
+            <span key={id}>
+              {prereqLink(id)}
+              {i < missingPrereqs.length - 1 ? "," : ""}
+            </span>
+          ))}
         </p>
       )}
       <details className="mt-3">
@@ -319,6 +350,15 @@ function TopicCard({
   );
 }
 
+type SortKey = "priority" | "tier" | "effort" | "efficiency";
+
+const SORT_COMPARATORS: Record<SortKey, (a: RuntimeUltraTopic, b: RuntimeUltraTopic) => number> = {
+  priority: (a, b) => topicPriority(b, ULTRA_TOPICS).score - topicPriority(a, ULTRA_TOPICS).score,
+  tier: (a, b) => a.tier - b.tier || topicPriority(b, ULTRA_TOPICS).score - topicPriority(a, ULTRA_TOPICS).score,
+  effort: (a, b) => a.effortHours - b.effortHours,
+  efficiency: (a, b) => topicPriority(b, ULTRA_TOPICS).learningEfficiency - topicPriority(a, ULTRA_TOPICS).learningEfficiency,
+};
+
 /** The whole Learning Dashboard: tier overview, topic lists, review queue, weak areas, analytics. */
 export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraTopic[]; lang: Lang }) {
   const ui = UI[lang];
@@ -326,9 +366,10 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
   const roadmapProgress = useRoadmapProgress();
   const scores = useQuizScores();
   const schedule = useReviewSchedule();
-  // Date.now() must not be called directly during render (react-hooks/purity);
-  // useNow() defers the read to an effect and starts at 0 before mount.
   const now = useNow();
+  const [sort, setSort] = useState<SortKey>("priority");
+
+  const topicsById = useMemo(() => new Map(topics.map((t) => [t.id, t])), [topics]);
 
   const statuses = useMemo(() => {
     const map: Record<string, MasteryStatus> = {};
@@ -343,6 +384,10 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
     () => new Set(topics.filter((t) => statuses[t.id] === "mastered").map((t) => t.id)),
     [topics, statuses],
   );
+
+  const startHere = useMemo(() => recommendNext(topics, masteredIds, 3), [topics, masteredIds]);
+
+  const anyStarted = topics.some((t) => statuses[t.id] !== "not-started");
 
   const dueIds = useMemo(() => Object.keys(schedule).filter((id) => isDue(schedule[id], now)), [schedule, now]);
 
@@ -361,10 +406,54 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
     return rows;
   }, [topics, scores, schedule, now, ui]);
 
-  const byTier = (tier: Tier) => topics.filter((t) => t.tier === tier);
+  const byTier = (tier: Tier) => topics.filter((t) => t.tier === tier).sort(SORT_COMPARATORS[sort]);
 
   return (
     <div className="space-y-14">
+      <section aria-labelledby="start-here-heading">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="start-here-heading" className={H2 + " mb-0"}>
+            {ui.startHereTitle}
+          </h2>
+          <label className="flex items-center gap-2 text-[13px] text-text-dim">
+            {ui.sortLabel}
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SortKey)}
+              className="rounded-lg border border-border-strong bg-bg-raised px-2.5 py-1.5 text-[13px] text-text"
+            >
+              <option value="priority">{ui.sortPriority}</option>
+              <option value="tier">{ui.sortTier}</option>
+              <option value="effort">{ui.sortEffort}</option>
+              <option value="efficiency">{ui.sortEfficiency}</option>
+            </select>
+          </label>
+        </div>
+        <p className="mb-4 mt-0 text-[14px] text-text-dim">{ui.startHereIntro}</p>
+        {startHere.length === 0 ? (
+          <p className="m-0 text-[15px] text-text-dim">{ui.startHereEmpty}</p>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {startHere.map((topic) => {
+              const metPrereqs = topic.prerequisites.map((id) => topicsById.get(id)?.title ?? id);
+              const reason = metPrereqs.length === 0 ? ui.startHereReasonRoot : ui.startHereReasonUnlocked(metPrereqs.join(", "));
+              return (
+                <a
+                  key={topic.id}
+                  href={`#topic-${topic.id}`}
+                  className={CARD + " block no-underline transition-colors hover:border-accent"}
+                >
+                  <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">Tier {topic.tier}</p>
+                  <p className="m-0 mt-1 text-[15px] font-medium text-text">{topic.title}</p>
+                  <p className="m-0 mt-2 text-[12px] leading-relaxed text-text-dim">{reason}</p>
+                  <p className="m-0 mt-3 text-[12px] font-semibold text-accent">{ui.startHereGoTo}</p>
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
       <section aria-labelledby="tier-overview-heading">
         <h2 id="tier-overview-heading" className={H2}>
           {ui.tierOverviewTitle}
@@ -408,10 +497,15 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
               const topic = topics.find((t) => t.id === id);
               if (!topic) return null;
               const state = schedule[id];
+              const days = overdueDays(state, now);
               return (
                 <li key={id} className="flex items-center justify-between gap-4 py-3 text-[14px] text-text">
-                  <span>{topic.title}</span>
-                  <span className="font-mono text-[12px] text-text-faint">{overdueDays(state, now)}d</span>
+                  <a href={`#topic-${topic.id}`} className="text-text no-underline hover:text-accent">
+                    {topic.title}
+                  </a>
+                  <span className="font-mono text-[12px] text-text-faint">
+                    {days === 0 ? ui.dueTodayLabel : ui.dueOverdueLabel(days)}
+                  </span>
                 </li>
               );
             })}
@@ -424,7 +518,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
           {ui.weakAreasTitle}
         </h2>
         {weakAreas.length === 0 ? (
-          <p className="m-0 text-[15px] text-text-dim">{ui.weakAreasEmpty}</p>
+          <p className="m-0 text-[15px] text-text-dim">{anyStarted ? ui.weakAreasEmpty : ui.weakAreasNotStarted}</p>
         ) : (
           <ul className="m-0 list-none divide-y divide-border rounded-2xl border border-border bg-bg-raised px-6 py-2 shadow-card sm:px-7 sm:py-3">
             {weakAreas.map((row, i) => (
@@ -470,6 +564,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
             </strong>{" "}
             / {fmtNum(lang, topics.reduce((sum, t) => sum + t.effortHours, 0))} {ui.hoursLabel}
           </p>
+          <p className="mt-1 mb-0 text-[12px] text-text-faint">{ui.analyticsTimeInvestedNote}</p>
         </div>
       </section>
 
@@ -480,7 +575,14 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
           </h2>
           <div className="space-y-4">
             {byTier(tier).map((topic) => (
-              <TopicCard key={topic.id} topic={topic} status={statuses[topic.id]} masteredIds={masteredIds} lang={lang} />
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                status={statuses[topic.id]}
+                masteredIds={masteredIds}
+                topicsById={topicsById}
+                lang={lang}
+              />
             ))}
           </div>
         </section>
