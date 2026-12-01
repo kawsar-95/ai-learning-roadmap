@@ -33,7 +33,7 @@ const perPhase =
   "|---|---|---|---|---|---|---|---|---|\n" +
   rows
     .map(
-      ({ topic, phase, path }) =>
+      ({ topic, path }) =>
         `| ${topic.tier} | \`${topic.id}\` | ${path.totalLessons} | ${hours(path.totalMinutes)} h | ${path.picks.length} | ${hours(path.pickMinutes)} h | ${pct(path.pickMinutes, path.totalMinutes)} | ${path.skipLessonCount} | ${hours(path.skipMinutes)} h |`,
     )
     .join("\n");
