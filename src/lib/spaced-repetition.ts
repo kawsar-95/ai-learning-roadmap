@@ -44,6 +44,21 @@ export function advanceSchedule(state: ReviewState, now: number, passed: boolean
   return { ...state, stage: nextStage, nextReviewAt: addDays(now, REVIEW_INTERVALS_DAYS[nextStage]), lastReviewAt: now };
 }
 
+/**
+ * The one rule the quiz hook uses after every attempt, so cramming cannot move the schedule.
+ *  - no schedule yet, pass: start the schedule (first mastery)
+ *  - no schedule yet, fail: nothing to schedule (undefined)
+ *  - schedule, fail: reset to stage 0, due now (at any time, even early)
+ *  - schedule, pass, review is due: advance exactly one stage (even if very overdue)
+ *  - schedule, pass, review not yet due: unchanged (an early pass earns nothing)
+ */
+export function applyReviewAttempt(existing: ReviewState | undefined, passed: boolean, now: number): ReviewState | undefined {
+  if (!existing) return passed ? startSchedule(now) : undefined;
+  if (!passed) return advanceSchedule(existing, now, false);
+  if (!isDue(existing, now)) return existing;
+  return advanceSchedule(existing, now, true);
+}
+
 /** True once `state.nextReviewAt` has passed. */
 export function isDue(state: ReviewState, now: number): boolean {
   return now >= state.nextReviewAt;
