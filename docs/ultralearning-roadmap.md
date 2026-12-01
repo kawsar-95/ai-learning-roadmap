@@ -660,8 +660,8 @@ Scores are rounded. This table is generated from the real code (`topicPriority`)
 | 1 | `evaluation-engineering` | 80 | 5 | 4 | 5 | 2 | 3 | 5 | 16.0 |
 | 1 | `tool-use-and-integrations` | 73 | 5 | 5 | 4 | 1 | 2 | 4 | 18.1 |
 | 2 | `prompt-engineering` | 70 | 4 | 5 | 4 | 2 | 2 | 6 | 11.7 |
-| 2 | `context-engineering` | 60 | 4 | 4 | 4 | 1 | 3 | 6 | 10.0 |
 | 2 | `rag-knowledge-systems` | 60 | 4 | 3 | 4 | 2 | 4 | 9 | 6.7 |
+| 2 | `context-engineering` | 60 | 4 | 4 | 4 | 1 | 3 | 6 | 10.0 |
 | 2 | `safety-security-and-guardrails` | 60 | 4 | 3 | 4 | 2 | 4 | 6 | 10.0 |
 | 2 | `16-multi-agent-and-swarms` | 55 | 4 | 3 | 4 | 1 | 5 | 10 | 5.5 |
 | 2 | `llmops-and-observability` | 55 | 4 | 3 | 4 | 1 | 3 | 7 | 7.9 |
