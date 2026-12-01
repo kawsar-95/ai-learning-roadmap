@@ -107,7 +107,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Tools and Protocols (MCP, function calling, skills)  
 - **id:** `13-tools-and-protocols` · **kind:** phase · **location:** src/content/lessons/13-tools-and-protocols/ (45 lessons)
 - **Teaches:** Function calling / tool schemas, the Model Context Protocol (MCP) for exposing tools, servers and resources to an agent, and skill/plugin-style extension patterns.
-- **Why it matters:** MCP, tools, skills and hooks are explicitly named in the mission as core AI-readiness topics, and are the integration surface every QA engineer will have to mock, stub, and test against.
+- **Why it matters:** MCP, tools, skills and hooks are named as core AI-readiness topics, and are the integration surface every QA engineer will have to mock, stub, and test against.
 - **Understand:** The difference between a function-calling schema and an MCP tool/server; Why MCP standardises tool discovery instead of hand-rolled JSON schemas per agent; How a skill/subagent differs from a raw tool call
 - **Able to do:** Write a valid tool/function schema an LLM can call reliably; Stand up a minimal MCP server exposing one tool and call it from a client; Decide, for a given task, whether it needs a tool, a skill, or a subagent
 - **Prerequisites:** 11-llm-engineering
@@ -133,7 +133,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Tool Use and Integrations (Part 7)  
 - **id:** `tool-use-and-integrations` · **kind:** part · **location:** src/content/tool-use-and-integrations.json (2 sections, 5-question quiz)
 - **Teaches:** Function calling, tool schemas and integration patterns for connecting an LLM to external systems.
-- **Why it matters:** Directly maps to MCP/tools/hooks readiness named in the mission; short enough to master in one sitting and gates understanding of every later tool-use lesson.
+- **Why it matters:** Directly maps to MCP/tools/hooks readiness named in the learner goals; short enough to master in one sitting and gates understanding of every later tool-use lesson.
 - **Understand:** Why tool schemas need strict typing and clear descriptions; The request/response contract between model and tool runtime
 - **Able to do:** Review a tool schema and spot an ambiguity that would cause a bad call; Pass the topic quiz
 - **Prerequisites:** llm-fundamentals
@@ -159,7 +159,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Evaluation Engineering (Part 10)  
 - **id:** `evaluation-engineering` · **kind:** part · **location:** src/content/evaluation-engineering.json (1 section, 5-question quiz)
 - **Teaches:** How to design evaluation harnesses for LLM/agent outputs: metrics, rubrics, human-in-the-loop grading, and regression suites.
-- **Why it matters:** AI evaluation is named directly in the mission as core QA/SDET AI-readiness; this is the Part most directly aimed at a tester's day job.
+- **Why it matters:** AI evaluation is named directly in the learner goals as core QA/SDET AI-readiness; this is the Part most directly aimed at a tester's day job.
 - **Understand:** The difference between an eval metric and a unit-test assertion; Why LLM-as-judge evals need their own validation (judge calibration)
 - **Able to do:** Design a rubric for grading agent output quality; Spot a flawed eval metric that rewards the wrong behaviour
 - **Prerequisites:** 11-llm-engineering
@@ -199,7 +199,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### RAG and Knowledge Systems (Part 5)  
 - **id:** `rag-knowledge-systems` · **kind:** part · **location:** src/content/rag-knowledge-systems.json (18 sections, 5-question quiz)
 - **Teaches:** Retrieval-augmented generation: chunking, embeddings, vector search, re-ranking, and grounding outputs in retrieved context.
-- **Why it matters:** RAG testing is explicitly in-scope for the mission (RAG/LLM/agent testing); most production LLM apps a QA engineer will touch are RAG apps.
+- **Why it matters:** RAG testing is explicitly in scope for the learner goals (RAG/LLM/agent testing); most production LLM apps a QA engineer will touch are RAG apps.
 - **Understand:** Why chunk size/overlap changes retrieval quality; The difference between a retrieval failure and a generation (hallucination) failure
 - **Able to do:** Design a test set that separates retrieval failures from generation failures; Tune chunk size against a small labeled retrieval set
 - **Prerequisites:** llm-fundamentals, 11-llm-engineering
@@ -211,7 +211,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Multi-Agent and Swarms  
 - **id:** `16-multi-agent-and-swarms` · **kind:** phase · **location:** src/content/lessons/16-multi-agent-and-swarms/ (25 lessons)
 - **Teaches:** Multi-agent coordination patterns: debate, hierarchical delegation, shared state, and swarm-style parallel agents.
-- **Why it matters:** Mission explicitly calls out 'multi-agent QA systems'; this phase is the direct source for designing tests that catch coordination bugs between agents.
+- **Why it matters:** The learner goals call out 'multi-agent QA systems'; this phase is the direct source for designing tests that catch coordination bugs between agents.
 - **Understand:** Why multi-agent debate catches some errors single agents miss, and introduces new ones (groupthink, cost blowup); Shared-state race conditions between concurrent agents
 - **Able to do:** Design a test that reproduces a coordination deadlock between two agents; Pick an orchestration pattern (debate vs hierarchy vs swarm) appropriate for a given task
 - **Prerequisites:** 14-agent-engineering
@@ -249,7 +249,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Safety, Security and Guardrails (Part 12)  
 - **id:** `safety-security-and-guardrails` · **kind:** part · **location:** src/content/safety-security-and-guardrails.json (1 section, 5-question quiz)
 - **Teaches:** Prompt-injection defense, jailbreak patterns, content-safety filtering, and guardrail architectures.
-- **Why it matters:** AI red-teaming is explicitly named in the mission; this is the site's direct reference for adversarial testing of LLM/agent systems.
+- **Why it matters:** AI red-teaming is explicitly named in the learner goals; this is the site's direct reference for adversarial testing of LLM/agent systems.
 - **Understand:** The difference between a direct and an indirect (tool-output-borne) prompt injection; Why a guardrail that only filters user input misses tool-output-borne attacks
 - **Able to do:** Write 3 adversarial prompts targeting a known jailbreak pattern and confirm the guardrail blocks them; Audit a guardrail for indirect-injection coverage
 - **Prerequisites:** prompt-engineering
@@ -262,7 +262,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### LLMOps and Observability (Part 9)  
 - **id:** `llmops-and-observability` · **kind:** part · **location:** src/content/llmops-and-observability.json (1 section, 5-question quiz)
 - **Teaches:** Logging, tracing (OpenTelemetry GenAI conventions), monitoring, and CI/CD practices specific to LLM/agent applications.
-- **Why it matters:** Mission names CI/CD integration explicitly; this is the direct bridge between 'it works on my machine' and a testable, observable production agent.
+- **Why it matters:** The learner goals name CI/CD integration explicitly; this is the direct bridge between 'it works on my machine' and a testable, observable production agent.
 - **Understand:** Why LLM apps need trace-level observability (prompt + output + tool calls), not just request/response logs; How OTel GenAI semantic conventions standardise agent tracing
 - **Able to do:** Instrument one LLM call with a trace that captures prompt, response, latency and cost; Wire an eval suite into a CI pipeline that fails the build on a regression
 - **Prerequisites:** evaluation-engineering
@@ -275,7 +275,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Infrastructure and Production  
 - **id:** `17-infrastructure-and-production` · **kind:** phase · **location:** src/content/lessons/17-infrastructure-and-production/ (29 lessons)
 - **Teaches:** Systems/Linux fundamentals, Docker containerization, cloud deployment, and production operations for AI systems.
-- **Why it matters:** Mission explicitly lists systems/Linux/Docker/cloud fundamentals; a QA/SDET cannot set up reproducible test environments for AI systems without this.
+- **Why it matters:** The learner goals list systems/Linux/Docker/cloud fundamentals; a QA/SDET cannot set up reproducible test environments for AI systems without this.
 - **Understand:** Why containerizing an agent/eval harness makes test runs reproducible across machines and CI; Core Linux skills: processes, file permissions, networking basics needed to debug a failing container
 - **Able to do:** Write a Dockerfile that reproducibly runs an eval suite; Debug a container networking issue blocking a test from reaching a service
 - **Prerequisites:** 00-setup-and-tooling
@@ -312,7 +312,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 #### Ethics, Safety and Alignment  
 - **id:** `18-ethics-safety-alignment` · **kind:** phase · **location:** src/content/lessons/18-ethics-safety-alignment/ (30 lessons)
 - **Teaches:** Alignment failure modes, red-teaming methodology, bias/fairness evaluation, and responsible-AI process.
-- **Why it matters:** Pairs with safety-security-and-guardrails for the mission's AI red-teaming requirement, and is the process layer (methodology) behind the hands-on guardrail work.
+- **Why it matters:** Pairs with safety-security-and-guardrails for the AI red-teaming goal, and is the process layer (methodology) behind the hands-on guardrail work.
 - **Understand:** The difference between a safety bug (harmful output) and an alignment bug (goal misgeneralization); How structured red-teaming differs from ad hoc adversarial prompting
 - **Able to do:** Run a structured red-team session against one agent using a documented methodology; Classify a found issue as safety, alignment, or fairness
 - **Prerequisites:** safety-security-and-guardrails
@@ -346,7 +346,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** Can produce a defensible one-page design doc for a cold system-design prompt within 30 minutes.
 - **Estimated effort:** 16h
 - **Consolidation note:** Very large (40 sections) — read selectively by scenario rather than cover to cover.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### AI Application Architecture (Part 13)  
 - **id:** `ai-application-architecture` · **kind:** part · **location:** src/content/ai-application-architecture.json (1 section, 5-question quiz)
@@ -359,7 +359,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** Can label all major components of an unfamiliar AI app's architecture correctly against this Part's reference model.
 - **Estimated effort:** 4h
 - **Consolidation note:** Single-section Part — best read as a capstone summary after RAG + agents, not standalone.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Inference (Part 8)  
 - **id:** `inference` · **kind:** part · **location:** src/content/inference.json (3 sections, 5-question quiz)
@@ -371,7 +371,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Given a latency report, identify whether batching, cache misses, or model size is the likely cause.
 - **Mastery criteria:** Can correctly attribute a sample latency regression to one of batching, caching, or model-size on the first guess.
 - **Estimated effort:** 5h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Cost and Performance Optimization (Part 11)  
 - **id:** `cost-and-performance-optimization` · **kind:** part · **location:** src/content/cost-and-performance-optimization.json (1 section, 5-question quiz)
@@ -383,7 +383,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Take one real agent transcript and propose a cost reduction (caching, shorter context, cheaper model tier) with an estimated savings.
 - **Mastery criteria:** Has proposed one cost optimisation with a before/after token-cost estimate on a real transcript.
 - **Estimated effort:** 4h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Fine-Tuning Roadmap (Part 4)  
 - **id:** `fine-tuning-roadmap` · **kind:** part · **location:** src/content/fine-tuning-roadmap.json (6 sections, 5-question quiz)
@@ -395,7 +395,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Given 3 underperformance scenarios, decide for each whether prompting, RAG, or fine-tuning is the right fix, and justify it.
 - **Mastery criteria:** Correctly justifies the right fix (prompting/RAG/fine-tuning) for 3 out of 3 sample scenarios.
 - **Estimated effort:** 8h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### ML Fundamentals  
 - **id:** `02-ml-fundamentals` · **kind:** phase · **location:** src/content/lessons/02-ml-fundamentals/ (21 lessons)
@@ -407,7 +407,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Given a confusion matrix from a real classifier, compute precision/recall/F1 and explain which metric matters most for the use case.
 - **Mastery criteria:** Correctly computes and justifies the right metric for a given confusion matrix without reference material.
 - **Estimated effort:** 14h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Deep Learning Core  
 - **id:** `03-deep-learning-core` · **kind:** phase · **location:** src/content/lessons/03-deep-learning-core/ (13 lessons)
@@ -419,7 +419,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Given a loss curve that diverges, identify the likely cause and the first fix to try.
 - **Mastery criteria:** Correctly diagnoses 2 out of 2 sample divergent loss curves.
 - **Estimated effort:** 9h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Transformers Deep Dive  
 - **id:** `07-transformers-deep-dive` · **kind:** phase · **location:** src/content/lessons/07-transformers-deep-dive/ (16 lessons)
@@ -431,7 +431,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Pick one transformer variant (e.g. sliding-window attention) and explain its trade-off vs vanilla attention in your own words.
 - **Mastery criteria:** Can explain one architecture variant's trade-off clearly to a non-expert without notes.
 - **Estimated effort:** 10h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Generative AI  
 - **id:** `08-generative-ai` · **kind:** phase · **location:** src/content/lessons/08-generative-ai/ (15 lessons)
@@ -443,7 +443,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Summarise, in 5 sentences, how a diffusion model turns noise into an image.
 - **Mastery criteria:** Can give a correct 5-sentence explanation of diffusion generation without notes.
 - **Estimated effort:** 8h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### NLP Foundations to Advanced  
 - **id:** `05-nlp-foundations-to-advanced` · **kind:** phase · **location:** src/content/lessons/05-nlp-foundations-to-advanced/ (29 lessons)
@@ -455,7 +455,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Pick one pre-transformer NLP technique and explain the specific limitation that led to its replacement.
 - **Mastery criteria:** Can explain one such transition clearly and correctly without notes.
 - **Estimated effort:** 12h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Capstone Projects  
 - **id:** `19-capstone-projects` · **kind:** phase · **location:** src/content/lessons/19-capstone-projects/ (85 lessons)
@@ -468,7 +468,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** Has shipped one capstone project with a written mapping from the project back to the Tier 1/2 topics it used.
 - **Estimated effort:** 20h
 - **Consolidation note:** Very large (85 lessons) — treat as a project bank to pull from, not a read-through phase.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### AI Engineering Book Notes (Part 16)  
 - **id:** `ai-engineering-book` · **kind:** part · **location:** src/content/ai-engineering-book.json (17 sections, 5-question quiz)
@@ -481,7 +481,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** Can map at least 3 sections to existing Tier 1/2 knowledge and name one new idea each contributed.
 - **Estimated effort:** 10h
 - **Consolidation note:** Overlaps broadly with many Parts by design (it is a book summary); use as cross-reference, not a primary source.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 ### Tier 4 — Specialization (~20%)
 
@@ -496,7 +496,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** Can explain the one concept that was blocking you, on demand, when it actually comes up.
 - **Estimated effort:** 18h
 - **Consolidation note:** Large and foundational for ML specialists; for an agent/testing-focused QA path this is reference material, consulted on demand.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Computer Vision  
 - **id:** `04-computer-vision` · **kind:** phase · **location:** src/content/lessons/04-computer-vision/ (28 lessons)
@@ -508,7 +508,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Defer; if assigned vision-product testing, pick the specific relevant sub-lesson then.
 - **Mastery criteria:** N/A until a vision-testing assignment makes it relevant.
 - **Estimated effort:** 16h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Speech and Audio  
 - **id:** `06-speech-and-audio` · **kind:** phase · **location:** src/content/lessons/06-speech-and-audio/ (17 lessons)
@@ -521,7 +521,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** N/A until a voice-agent testing assignment makes it relevant.
 - **Estimated effort:** 10h
 - **Consolidation note:** Pairs with 22-voice-agents-pipecat-livekit.md in 14-agent-engineering if/when voice agents are in scope.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Reinforcement Learning  
 - **id:** `09-reinforcement-learning` · **kind:** phase · **location:** src/content/lessons/09-reinforcement-learning/ (12 lessons)
@@ -533,7 +533,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Practical exercise:** Defer beyond one lesson on RLHF basics unless doing alignment-focused work.
 - **Mastery criteria:** Can explain the RLHF sycophancy trade-off correctly, nothing deeper required.
 - **Estimated effort:** 8h
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Multimodal AI  
 - **id:** `12-multimodal-ai` · **kind:** phase · **location:** src/content/lessons/12-multimodal-ai/ (25 lessons)
@@ -546,7 +546,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** N/A until a multimodal-testing assignment makes it relevant.
 - **Estimated effort:** 14h
 - **Consolidation note:** Overlaps with multimodal-engineering (Part); learn together, on demand.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Multimodal Engineering (Part 14)  
 - **id:** `multimodal-engineering` · **kind:** part · **location:** src/content/multimodal-engineering.json (1 section, 5-question quiz)
@@ -559,7 +559,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** N/A until a multimodal-testing assignment makes it relevant.
 - **Estimated effort:** 4h
 - **Consolidation note:** Overlaps with 12-multimodal-ai; single-section thin Part, merge-candidate for reading order.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 #### Visual Learning Resources (Part 15)  
 - **id:** `visual-learning-resources` · **kind:** part · **location:** src/content/visual-learning-resources.json (11 sections, 5-question quiz)
@@ -572,7 +572,7 @@ value per hour — not by forcing an arbitrary count into each bucket.
 - **Mastery criteria:** N/A as standalone mastery — value is measured by whether it unblocked understanding elsewhere.
 - **Estimated effort:** 3h
 - **Consolidation note:** By nature an index of resources used across other Parts; not a standalone study target.
-- **Self-check quiz in app:** no (Tier 3/4, not required by the mission)
+- **Self-check quiz in app:** no (Tier 3/4, not required by the learner goals)
 
 ## 3. Duplicate / overlap map
 
@@ -595,3 +595,114 @@ learner reads the compact version once and the deep version only when needed:
 - **Mastery model:** `src/lib/mastery.ts` — a topic is `"mastered"` only after a quiz attempt scores ≥80%; merely visiting/reading a section only ever reaches `"visited"`. Visits are read from the site's *existing* progress stores (`src/lib/progress.ts` section keys for Parts, `src/lib/roadmap-schema.ts` lesson keys for Phases) — no parallel visit-tracking system was introduced.
 - **Quiz engine:** extends the existing `src/lib/quiz.ts` (`scoreQuiz`, `recordBest`, the `quiz-scores` localStorage store) with new quiz content keyed by Ultralearning topic id, instead of building a second store.
 - **Spaced repetition:** `src/lib/spaced-repetition.ts` — same-day / next-day / 3-day / 7-day / 30-day review intervals, one `localStorage` entry per topic (`spaced-repetition` key), wired through `src/components/progress/useProgress.ts` (`recordUltraQuizAttempt`, `useReviewSchedule`).
+
+## 5. How the priority score works
+
+Every topic has a priority score from 0 to 100. The score is open. You can see each part of it on the dashboard and in the table below.
+
+### Formula
+
+```
+score = 100 × ( Σ weight × rating − 1 ) / 4
+```
+
+Each of four factors has a rating from 1 to 5. A topic with all 1s scores 0. A topic with all 5s scores 100.
+
+| Factor | Weight | What it measures | Who sets it |
+|---|---|---|---|
+| Relevance | 30% | How close the topic is to the learner's work: agentic QA, Claude Code, MCP, Playwright, RAG/LLM/agent testing, evals, red teaming, CI/CD, Linux/Docker | Written judgment, with a reason |
+| Frequency | 20% | How often the learner will use the topic | Written judgment, with a reason |
+| Impact | 30% | How much the topic improves the learner's results | Written judgment, with a reason |
+| Dependency | 20% | How many other topics need this one | Computed from the prerequisite graph |
+
+The weights add up to 100%. They sit in `PRIORITY_WEIGHTS` in `src/lib/priority.ts`. Relevance and impact carry the most weight. They say how much a topic helps the target role. Frequency and dependency are supporting factors.
+
+### Dependency rule
+
+The dependency rating is not a guess. The code counts every topic that needs this one, directly or through other prerequisites. It then maps the count to a rating:
+
+| Topics that need it (direct or indirect) | Rating |
+|---|---|
+| 0 | 1 |
+| 1–2 | 2 |
+| 3–5 | 3 |
+| 6–10 | 4 |
+| 11 or more | 5 |
+
+For example, `llm-fundamentals` has 24 dependents, so it gets 5. A topic that no other topic needs gets 1.
+
+### Why difficulty is excluded
+
+A hard topic is not a more important topic. Math and from-scratch model building are hard. They do not help a QA/SDET test agents more. If difficulty raised the score, hard and rare topics would rise in the list. If difficulty lowered the score, the hardest core topics would fall.
+
+So difficulty is rated from 1 to 5 and shown, but it is not in the formula. It tells you how much effort a topic costs. Use it to plan time, not to rank importance.
+
+The dashboard also shows `learningEfficiency`. This is the score divided by the study hours. Use it to order topics inside one tier.
+
+### Checks on the tiers
+
+- Each topic has a written reason for each of its four judged ratings (relevance, frequency, impact, difficulty).
+- The mean score must fall from Tier 1 to Tier 2 to Tier 3 to Tier 4. A test checks this.
+- A topic is an outlier if its score is below the mean of the next tier (Tiers 1 and 2) or above the mean of the previous tier (Tiers 3 and 4). A test allows at most 25% outliers. Each outlier needs a written `tierNote`. This repo has no outliers by that rule. Three topics have a `tierNote` anyway, because their score is closer to the neighbouring tier: `18-ethics-safety-alignment`, `02-ml-fundamentals` and `01-math-foundations`.
+- `recommendNext` offers only topics whose prerequisites are mastered. It orders them by score, best first.
+
+### Score of every topic
+
+Scores are rounded. This table is generated from the real code (`topicPriority`), not typed by hand. Each topic is listed by tier, then by score.
+
+| Tier | Topic id | Score | Relevance | Frequency | Impact | Dependency | Difficulty | Hours | Points per hour |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `llm-fundamentals` | 93 | 5 | 5 | 4 | 5 | 2 | 5 | 18.5 |
+| 1 | `13-tools-and-protocols` | 90 | 5 | 5 | 5 | 3 | 3 | 12 | 7.5 |
+| 1 | `11-llm-engineering` | 88 | 5 | 5 | 4 | 4 | 3 | 10 | 8.8 |
+| 1 | `14-agent-engineering` | 85 | 5 | 4 | 5 | 3 | 4 | 14 | 6.1 |
+| 1 | `agents-and-agentic-systems` | 80 | 5 | 4 | 5 | 2 | 3 | 6 | 13.3 |
+| 1 | `evaluation-engineering` | 80 | 5 | 4 | 5 | 2 | 3 | 5 | 16.0 |
+| 1 | `tool-use-and-integrations` | 73 | 5 | 5 | 4 | 1 | 2 | 4 | 18.1 |
+| 2 | `prompt-engineering` | 70 | 4 | 5 | 4 | 2 | 2 | 6 | 11.7 |
+| 2 | `context-engineering` | 60 | 4 | 4 | 4 | 1 | 3 | 6 | 10.0 |
+| 2 | `rag-knowledge-systems` | 60 | 4 | 3 | 4 | 2 | 4 | 9 | 6.7 |
+| 2 | `safety-security-and-guardrails` | 60 | 4 | 3 | 4 | 2 | 4 | 6 | 10.0 |
+| 2 | `16-multi-agent-and-swarms` | 55 | 4 | 3 | 4 | 1 | 5 | 10 | 5.5 |
+| 2 | `llmops-and-observability` | 55 | 4 | 3 | 4 | 1 | 3 | 7 | 7.9 |
+| 2 | `00-setup-and-tooling` | 55 | 3 | 4 | 3 | 3 | 1 | 4 | 13.7 |
+| 2 | `17-infrastructure-and-production` | 53 | 3 | 3 | 4 | 2 | 3 | 12 | 4.4 |
+| 2 | `15-autonomous-systems` | 48 | 3 | 3 | 4 | 1 | 4 | 9 | 5.3 |
+| 2 | `deploying-and-operating-ai-systems` | 48 | 4 | 3 | 3 | 1 | 3 | 7 | 6.8 |
+| 2 | `10-llms-from-scratch` | 45 | 3 | 2 | 3 | 3 | 5 | 14 | 3.2 |
+| 2 | `18-ethics-safety-alignment` | 35 | 3 | 2 | 3 | 1 | 2 | 10 | 3.5 |
+| 3 | `02-ml-fundamentals` | 43 | 2 | 2 | 3 | 4 | 4 | 14 | 3.0 |
+| 3 | `inference` | 40 | 3 | 2 | 3 | 2 | 3 | 5 | 8.0 |
+| 3 | `system-design` | 35 | 3 | 2 | 3 | 1 | 4 | 16 | 2.2 |
+| 3 | `ai-application-architecture` | 35 | 3 | 2 | 3 | 1 | 2 | 4 | 8.8 |
+| 3 | `cost-and-performance-optimization` | 35 | 3 | 2 | 3 | 1 | 3 | 4 | 8.8 |
+| 3 | `19-capstone-projects` | 35 | 3 | 2 | 3 | 1 | 5 | 20 | 1.8 |
+| 3 | `07-transformers-deep-dive` | 28 | 2 | 1 | 3 | 2 | 5 | 10 | 2.8 |
+| 3 | `03-deep-learning-core` | 25 | 2 | 1 | 2 | 3 | 5 | 9 | 2.8 |
+| 3 | `fine-tuning-roadmap` | 22 | 2 | 1 | 3 | 1 | 4 | 8 | 2.8 |
+| 3 | `08-generative-ai` | 20 | 2 | 2 | 2 | 1 | 4 | 8 | 2.5 |
+| 3 | `05-nlp-foundations-to-advanced` | 15 | 2 | 1 | 2 | 1 | 4 | 12 | 1.2 |
+| 3 | `ai-engineering-book` | 15 | 2 | 1 | 2 | 1 | 2 | 10 | 1.5 |
+| 4 | `01-math-foundations` | 23 | 1 | 1 | 2 | 4 | 5 | 18 | 1.3 |
+| 4 | `04-computer-vision` | 13 | 1 | 1 | 2 | 2 | 4 | 16 | 0.8 |
+| 4 | `12-multimodal-ai` | 13 | 1 | 1 | 2 | 2 | 4 | 14 | 0.9 |
+| 4 | `09-reinforcement-learning` | 8 | 1 | 1 | 2 | 1 | 5 | 8 | 0.9 |
+| 4 | `multimodal-engineering` | 8 | 1 | 1 | 2 | 1 | 2 | 4 | 1.9 |
+| 4 | `06-speech-and-audio` | 0 | 1 | 1 | 1 | 1 | 4 | 10 | 0.0 |
+| 4 | `visual-learning-resources` | 0 | 1 | 1 | 1 | 1 | 1 | 3 | 0.0 |
+
+## 6. The nine Ultralearning techniques and how this site applies them
+
+The method comes from Scott Young's *Ultralearning*. Each technique has a concrete part in this site.
+
+| Technique | What it means | How this site applies it |
+|---|---|---|
+| Metalearning | Plan before you learn. Map the field and find what matters. | The content audit in section 1, the four tiers, the prerequisite graph and the priority score. They show what to learn first and why. |
+| Focus | Cut distraction and work in deep sessions. | Tier 1 comes first. Each topic has an effort estimate in hours, so you can plan one clear session. `recommendNext` offers only a few topics at once, and only those whose prerequisites you have mastered. |
+| Directness | Learn by doing the real task. | Every topic has a practical exercise tied to QA work: test an agent, stub an MCP server, write an eval. The mastery criteria say what "done" looks like. |
+| Drill | Train the weak part of a skill in isolation. | Each topic has basic, intermediate and advanced drills and a small project. The weak areas view points to topics that need more drills. |
+| Retrieval | Test yourself instead of re-reading. | Each Tier 1 and Tier 2 topic has a self-check quiz. A topic counts as mastered only after a score of 80% or more. Reading alone never gives mastery. |
+| Feedback | Get fast, honest, specific feedback. | The quiz shows the right answer and a reason after each question. The score and the weak areas list show where you lost points. |
+| Retention | Do not forget what you learned. | Spaced repetition: reviews return after the same day, 1 day, 3 days, 7 days and 30 days. The dashboard lists what is due. |
+| Intuition | Build a deep feel for why things work. | Topics such as `10-llms-from-scratch` and `07-transformers-deep-dive` explain how a model works inside. The "understand" lists focus on why, not only on how. |
+| Experimentation | Try new methods and compare them. | Exercises ask you to change one thing, such as a prompt, a chunk size or a guardrail, and measure the result. The priority ratings can change as your goals change. |

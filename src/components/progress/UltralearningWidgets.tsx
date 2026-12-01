@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from "react";
 import type { RuntimeUltraTopic } from "@/lib/ultralearning-runtime";
-import { TIER_META } from "@/data/ultralearning";
+import { TIER_META, ULTRA_TOPICS } from "@/data/ultralearning";
 import type { Tier } from "@/data/ultralearning";
 import { masteryStatus, scoreRatio, isWeakScore, MASTERY_THRESHOLD } from "@/lib/mastery";
 import type { MasteryStatus } from "@/lib/mastery";
 import { overdueDays, isDue } from "@/lib/spaced-repetition";
 import { UI, fmtNum } from "@/lib/i18n";
+import { topicPriority } from "@/lib/priority";
+import { LEARNING_GUIDES } from "@/data/ultralearning-guides";
+import type { LearningGuide } from "@/data/ultralearning-guides";
 import type { Lang } from "@/lib/i18n";
 import {
   recordUltraQuizAttempt,
@@ -118,6 +121,83 @@ function QuizPanel({ topic, lang }: { topic: RuntimeUltraTopic; lang: Lang }) {
   );
 }
 
+/** The nine-step guide of a Tier 1 topic. Recall answers stay hidden until the learner opens them. */
+function GuidePanel({ topicId, guide, lang }: { topicId: string; guide: LearningGuide; lang: Lang }) {
+  const ui = UI[lang];
+  const H = "m-0 mt-3 font-mono text-[12px] uppercase tracking-wide text-text-faint";
+  const P = "m-0 mt-1 text-[13px] leading-relaxed text-text-dim";
+  const levels = [
+    ["basic", ui.drillBasic],
+    ["intermediate", ui.drillIntermediate],
+    ["advanced", ui.drillAdvanced],
+  ] as const;
+  return (
+    <details className="mt-2" data-guide={topicId}>
+      <summary className="cursor-pointer text-[13px] font-medium text-text">{ui.guideLabel}</summary>
+      <p className={H}>{ui.guideStep1}</p>
+      <p className={P}>{guide.whatIsIt}</p>
+      <p className={H}>{ui.guideStep2}</p>
+      <p className={P}>{guide.whyQaCares}</p>
+      <p className={H}>{ui.guideAnalogy}</p>
+      <p className={P}>{guide.analogy}</p>
+      <p className={H}>{ui.guideStep3}</p>
+      <ul className="m-0 mt-1 list-disc pl-4 text-[13px] leading-relaxed text-text-dim">
+        {guide.twentyPercent.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <p className={H}>{ui.guideStep4}</p>
+      <p className={P}>{guide.technical.explanation}</p>
+      <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim">{guide.technical.diagram}</pre>
+      <p className="m-0 mt-2 font-mono text-[12px] text-text-faint">{guide.technical.code.language}</p>
+      <pre className="mt-1 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim"><code>{guide.technical.code.code}</code></pre>
+      {guide.technical.code.note && <p className={P}>{guide.technical.code.note}</p>}
+      <p className={H}>{ui.guideStep5}</p>
+      <p className={P}>{guide.directApplication}</p>
+      <p className={H}>{ui.guideStep6}</p>
+      <ol className="m-0 mt-1 list-decimal pl-4 text-[13px] leading-relaxed text-text-dim">
+        {levels.map(([key, label]) => (
+          <li key={key}>
+            <strong>{label}:</strong> {guide.drills[key].task}{" "}
+            <span className="text-text-faint">{ui.doneWhenLabel}: {guide.drills[key].successCheck}</span>
+          </li>
+        ))}
+      </ol>
+      <p className={H}>{ui.guideStep7}</p>
+      <ol className="m-0 mt-1 list-decimal pl-4 text-[13px] leading-relaxed text-text-dim">
+        {guide.recall.map((r) => (
+          <li key={r.q}>
+            {r.q}
+            <details className="mt-0.5">
+              <summary className="cursor-pointer text-[12px] text-accent">{ui.guideShowAnswer}</summary>
+              <span className="text-text-faint">{r.a}</span>
+            </details>
+          </li>
+        ))}
+      </ol>
+      <p className={H}>{ui.guideStep8}</p>
+      <p className={P}>{guide.masteryTest.problem}</p>
+      <ul className="m-0 mt-1 list-disc pl-4 text-[13px] leading-relaxed text-text-dim">
+        {guide.masteryTest.passCriteria.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ul>
+      <p className={H}>{ui.guideStep9}</p>
+      <p className={P}>{guide.realWorld}</p>
+      <p className={H}>{ui.guideSources}</p>
+      <ul className="m-0 mt-1 list-disc pl-4 text-[13px] leading-relaxed text-text-dim">
+        {guide.sources.map((src) => (
+          <li key={src.url}>
+            <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">{src.title}</a>
+            <span className="text-text-faint"> — {src.claim}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 mt-2 text-[12px] text-text-faint">{ui.guideVerifiedOn} {guide.verifiedOn}. {ui.guideEnglishOnly}</p>
+    </details>
+  );
+}
+
 function TopicCard({
   topic,
   status,
@@ -175,6 +255,65 @@ function TopicCard({
           <strong>{ui.masteryCriteriaLabel}:</strong> {topic.masteryCriteria}
         </p>
       </details>
+      {(() => {
+        const p = topicPriority(topic, ULTRA_TOPICS);
+        const pr = topic.priority;
+        const guide = LEARNING_GUIDES[topic.id];
+        return (
+          <>
+            <div className="mt-3 text-[12px] leading-relaxed text-text-faint" data-priority={Math.round(p.score)}>
+              <p className="m-0">
+                <strong className="text-text-dim">{ui.priorityLabel}:</strong> {fmtNum(lang, Math.round(p.score))} {ui.priorityOutOf} ·{" "}
+                {fmtNum(lang, Math.round(p.learningEfficiency * 10) / 10)} {ui.perHourLabel}
+              </p>
+              <details className="mt-1" data-priority-details={topic.id}>
+                <summary className="cursor-pointer text-[13px] font-medium text-text">{ui.priorityDetailsLabel}</summary>
+                <table className="mt-2 w-full border-collapse text-left">
+                  <thead>
+                    <tr className="text-text-dim">
+                      <th className="py-1 pr-2 font-semibold">{ui.priorityFactorCol}</th>
+                      <th className="py-1 pr-2 font-semibold">{ui.priorityRatingCol}</th>
+                      <th className="py-1 pr-2 font-semibold">{ui.priorityWeightCol}</th>
+                      <th className="py-1 font-semibold">{ui.priorityPointsCol}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.breakdown.map((b) => (
+                      <tr key={b.factor} className="align-top">
+                        <td className="py-1 pr-2">{ui.priorityFactorNames[b.factor]}</td>
+                        <td className="py-1 pr-2">{fmtNum(lang, b.rating)}</td>
+                        <td className="py-1 pr-2">{fmtNum(lang, Math.round(b.weight * 100))}%</td>
+                        <td className="py-1">{fmtNum(lang, Math.round(b.points * 10) / 10)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <ul className="m-0 mt-2 list-disc pl-4">
+                  {(["relevance", "frequency", "impact"] as const).map((k) => (
+                    <li key={k}>
+                      <strong className="text-text-dim">{ui.priorityFactorNames[k]}:</strong> {pr.rationale[k]}
+                    </li>
+                  ))}
+                  <li>
+                    <strong className="text-text-dim">{ui.priorityFactorNames.dependency}:</strong> {ui.priorityDependencyHint}
+                  </li>
+                  <li>
+                    <strong className="text-text-dim">{ui.difficultyLabel}:</strong> {fmtNum(lang, pr.difficulty)}/{fmtNum(lang, 5)}.{" "}
+                    {pr.rationale.difficulty}
+                  </li>
+                  {topic.tierNote && (
+                    <li>
+                      <strong className="text-text-dim">{ui.tierNoteLabel}:</strong> {topic.tierNote}
+                    </li>
+                  )}
+                </ul>
+              </details>
+              <p className="m-0 mt-1">{ui.priorityNote}</p>
+            </div>
+            {guide && <GuidePanel topicId={topic.id} guide={guide} lang={lang} />}
+          </>
+        );
+      })()}
       <QuizPanel topic={topic} lang={lang} />
     </div>
   );
