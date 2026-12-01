@@ -590,11 +590,11 @@ learner reads the compact version once and the deep version only when needed:
 
 ## 4. How this maps to the app
 
-- **Data:** `src/data/ultralearning.ts` — the 38 `UltraTopic` records above, plus a 3-question self-check quiz for every Tier 1/2 topic (57 questions total), typed and imported directly by the dashboard (no JSON duplication of this doc).
-- **UI:** `/dashboard/learning/` (and `/bn/dashboard/learning/`) — the Learning Dashboard: tier overview, per-topic cards (mastery badge, prerequisites with unmet ones flagged, effort, consolidation notes, exercise, mastery bar, inline quiz), a "due for review" queue, a "weak areas" view, and tier-completion / mastery-distribution / time-invested analytics.
+- **Data:** `src/data/ultralearning.ts` holds the 38 `UltraTopic` records above. Each Tier 1 and Tier 2 topic has a self-check quiz: 19 quizzes and 89 questions in all (5 questions for each Tier 1 topic, 4 or 5 for each Tier 2 topic). Each question has four options, a reason, and the repo file that it checks. `src/data/ultralearning-guides.ts` holds the nine-step guide of each Tier 1 topic. `src/data/ultralearning-core.ts` holds the essential lessons of each phase (section 7).
+- **UI:** `/dashboard/learning/` (and `/bn/dashboard/learning/`) is the Learning Dashboard. It has a "Start here" list, a tier overview, a card for each topic, a "due for review" queue, a "weak areas" view and progress analytics. A card shows the mastery badge, the prerequisites (unmet ones are flagged), the effort, the overlap note, the exercise and mastery bar, the priority score with its reasons, the essential lessons and what to put off, the nine-step guide (Tier 1 only) and the quiz. The Roadmap page (`/roadmap/`) shows the tier of each phase, an "Essential" or "Skip for now" mark on each lesson, and the "Show my 80/20 path only" switch.
 - **Mastery model:** `src/lib/mastery.ts` — a topic is `"mastered"` only after a quiz attempt scores ≥80%; merely visiting/reading a section only ever reaches `"visited"`. Visits are read from the site's *existing* progress stores (`src/lib/progress.ts` section keys for Parts, `src/lib/roadmap-schema.ts` lesson keys for Phases) — no parallel visit-tracking system was introduced.
 - **Quiz engine:** extends the existing `src/lib/quiz.ts` (`scoreQuiz`, `recordBest`, the `quiz-scores` localStorage store) with new quiz content keyed by Ultralearning topic id, instead of building a second store.
-- **Spaced repetition:** `src/lib/spaced-repetition.ts` — same-day / next-day / 3-day / 7-day / 30-day review intervals, one `localStorage` entry per topic (`spaced-repetition` key), wired through `src/components/progress/useProgress.ts` (`recordUltraQuizAttempt`, `useReviewSchedule`).
+- **Spaced repetition:** `src/lib/spaced-repetition.ts` sets the review stages: same day, 1 day, 3 days, 7 days and 30 days. There is one `localStorage` entry for each topic (`spaced-repetition` key), wired through `src/components/progress/useProgress.ts` (`recordUltraQuizAttempt`, `useReviewSchedule`). A pass moves a topic to the next stage only when its review is due. A pass before that earns nothing, so cramming cannot move the schedule. A failed review sends the topic back to the same-day stage.
 
 ## 5. How the priority score works
 
@@ -700,9 +700,124 @@ The method comes from Scott Young's *Ultralearning*. Each technique has a concre
 | Metalearning | Plan before you learn. Map the field and find what matters. | The content audit in section 1, the four tiers, the prerequisite graph and the priority score. They show what to learn first and why. |
 | Focus | Cut distraction and work in deep sessions. | Tier 1 comes first. Each topic has an effort estimate in hours, so you can plan one clear session. `recommendNext` offers only a few topics at once, and only those whose prerequisites you have mastered. |
 | Directness | Learn by doing the real task. | Every topic has a practical exercise tied to QA work: test an agent, stub an MCP server, write an eval. The mastery criteria say what "done" looks like. |
-| Drill | Train the weak part of a skill in isolation. | Each topic has basic, intermediate and advanced drills and a small project. The weak areas view points to topics that need more drills. |
-| Retrieval | Test yourself instead of re-reading. | Each Tier 1 and Tier 2 topic has a self-check quiz. A topic counts as mastered only after a score of 80% or more. Reading alone never gives mastery. |
-| Feedback | Get fast, honest, specific feedback. | The quiz shows the right answer and a reason after each question. The score and the weak areas list show where you lost points. |
-| Retention | Do not forget what you learned. | Spaced repetition: reviews return after the same day, 1 day, 3 days, 7 days and 30 days. The dashboard lists what is due. |
+| Drill | Train the weak part of a skill in isolation. | Each Tier 1 guide has three drills (basic, intermediate, advanced), and each drill says when it is done. The weak areas view points to topics with a low quiz score. |
+| Retrieval | Test yourself instead of re-reading. | Each Tier 1 and Tier 2 topic has a self-check quiz. A topic counts as mastered only after a score of 80% or more. Guessing by answer position or by option length cannot reach that bar, and a test checks it. Each Tier 1 guide also has five recall questions with hidden answers. Reading alone never gives mastery. |
+| Feedback | Get fast, honest, specific feedback. | The quiz shows the right answer, the reason and the repo file it comes from after each question. The score and the weak areas list show where you lost points. Each Tier 1 guide ends with a mastery test and its pass criteria. |
+| Retention | Do not forget what you learned. | Spaced repetition: reviews return after the same day, 1 day, 3 days, 7 days and 30 days. The dashboard lists what is due. A review counts only when it is due. |
 | Intuition | Build a deep feel for why things work. | Topics such as `10-llms-from-scratch` and `07-transformers-deep-dive` explain how a model works inside. The "understand" lists focus on why, not only on how. |
 | Experimentation | Try new methods and compare them. | Exercises ask you to change one thing, such as a prompt, a chunk size or a guardrail, and measure the result. The priority ratings can change as your goals change. |
+
+## 7. The essential path at lesson level
+
+The tiers rank whole topics. This section goes one level down. For each lesson phase it names the lessons to read first and the groups of lessons to put off. The data is in `src/data/ultralearning-core.ts`. The Learning Dashboard shows it on each phase card. The Roadmap page marks each lesson "Essential" or "Skip for now", and it has a "Show my 80/20 path only" switch.
+
+Nothing is deleted. A lesson that is put off keeps its page and its link, and the reason says when to come back to it.
+
+### How the picks were made
+
+- Every lesson that a quiz question cites is a pick. The quiz never asks about a lesson that the path leaves out. A test checks this.
+- The rest of a Tier 1 or Tier 2 phase is chosen for the work of an AI-ready QA/SDET: build and test agents and tool servers, evaluate and attack them, and run them in CI and production.
+- The picks add up to about the `effortHours` of the topic. A test checks that the sum is between 50% and 150% of it.
+- No Tier 1 or Tier 2 phase of 25 lessons or more has picks for more than 40% of its lessons.
+- A Tier 3 or Tier 4 phase gets a short starter list. It says where to begin if a task needs the topic.
+- A pick or a put-off range that names a lesson that does not exist stops `next build`.
+- The tables below come from `node scripts/generate-core-path-table.mjs`. Run it again after a change to the picks.
+
+<!-- core-path:start -->
+
+#### Picks and put-off lessons of every phase
+
+Times are the lesson estimates. Tier 1 and Tier 2 picks are the essential path. Tier 3 and Tier 4 picks are the starter list.
+
+| Tier | Phase | Lessons | Phase time | Picks | Time of the picks | Share of the time | Put off | Time put off |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `11-llm-engineering` | 17 | 18.8 h | 9 | 9.5 h | 51% | 8 | 9.3 h |
+| 1 | `13-tools-and-protocols` | 45 | 75.7 h | 10 | 11.1 h | 15% | 35 | 64.6 h |
+| 1 | `14-agent-engineering` | 54 | 56.4 h | 13 | 13.3 h | 24% | 24 | 26.4 h |
+| 2 | `00-setup-and-tooling` | 13 | 15.5 h | 4 | 5.0 h | 32% | 4 | 5.0 h |
+| 2 | `10-llms-from-scratch` | 24 | 28.4 h | 9 | 12.3 h | 43% | 13 | 14.2 h |
+| 2 | `15-autonomous-systems` | 22 | 20.0 h | 9 | 8.0 h | 40% | 13 | 12.0 h |
+| 2 | `16-multi-agent-and-swarms` | 25 | 29.3 h | 8 | 9.3 h | 32% | 11 | 13.0 h |
+| 2 | `17-infrastructure-and-production` | 29 | 30.5 h | 11 | 11.3 h | 37% | 11 | 12.3 h |
+| 2 | `18-ethics-safety-alignment` | 30 | 30.8 h | 9 | 9.0 h | 29% | 18 | 19.0 h |
+| 3 | `02-ml-fundamentals` | 21 | 26.3 h | 9 | 11.8 h | 45% | 0 | 0.0 h |
+| 3 | `03-deep-learning-core` | 13 | 14.5 h | 8 | 8.5 h | 59% | 0 | 0.0 h |
+| 3 | `05-nlp-foundations-to-advanced` | 29 | 30.5 h | 11 | 11.5 h | 38% | 0 | 0.0 h |
+| 3 | `07-transformers-deep-dive` | 16 | 16.3 h | 8 | 8.5 h | 52% | 0 | 0.0 h |
+| 3 | `08-generative-ai` | 15 | 15.5 h | 6 | 6.5 h | 42% | 0 | 0.0 h |
+| 3 | `19-capstone-projects` | 85 | 627.0 h | 13 | 19.5 h | 3% | 57 | 585.0 h |
+| 4 | `01-math-foundations` | 22 | 22.5 h | 8 | 7.5 h | 33% | 0 | 0.0 h |
+| 4 | `04-computer-vision` | 28 | 31.3 h | 8 | 8.0 h | 26% | 0 | 0.0 h |
+| 4 | `06-speech-and-audio` | 17 | 18.5 h | 6 | 7.0 h | 38% | 0 | 0.0 h |
+| 4 | `09-reinforcement-learning` | 12 | 13.0 h | 5 | 5.3 h | 40% | 0 | 0.0 h |
+| 4 | `12-multimodal-ai` | 25 | 67.0 h | 5 | 15.0 h | 22% | 0 | 0.0 h |
+
+Tier 1 and Tier 2 phases: 259 lessons and 305.3 h in all. The picks are 82 lessons and 88.7 h (29% of the time). 137 lessons (175.7 h) are put off by name.
+
+#### Lessons that are put off, largest first
+
+| Phase | Lessons | Count | Time | Why it is put off |
+|---|---|---|---|---|
+| `19-capstone-projects` | 1–17 | 17 | 525.0 h | Full capstones of 25 to 40 hours each. Pick one that matches your own Agentic QA project, and do it after Tier 1. |
+| `19-capstone-projects` | 30–63 | 34 | 51.0 h | From-scratch model training, research agents and multimodal builds. Out of scope for QA/SDET work. |
+| `13-tools-and-protocols` | 32–45 | 14 | 32.4 h | Binary reverse engineering. This is out of scope for QA/SDET work. Come back only for a security or binary-analysis role. |
+| `13-tools-and-protocols` | 23–31 | 9 | 17.2 h | A capstone, plus the advanced skills and MCP operations lessons. Come back when you ship skills or servers to a team. |
+| `10-llms-from-scratch` | 14–34 | 11 | 11.7 h | Architecture and systems research (speculative decoding, sparse attention, DualPipe, DeepSeek-V3, Jamba, gradient checkpointing). Come back for model-internals work. |
+| `16-multi-agent-and-swarms` | 14–21 | 8 | 10.3 h | Research-level coordination (consensus, voting, negotiation, simulation, swarm optimization, MARL, agent economies). Come back for research work. |
+| `14-agent-engineering` | 47–54 | 8 | 9.2 h | Product discovery and delivery metrics. This is out of scope for building and testing agents. Come back for a product role. |
+| `19-capstone-projects` | 76–81 | 6 | 9.0 h | Distributed training from scratch. For model builders. |
+| `18-ethics-safety-alignment` | 5–11 | 7 | 7.5 h | Alignment research (constitutional AI, deceptive alignment, sleeper agents, scheming, AI control, scalable oversight). Come back for safety research. |
+| `15-autonomous-systems` | 2–8 | 7 | 7.0 h | Self-improving agents and AI-scientist research. Come back for research work. |
+| `17-infrastructure-and-production` | 3–7 | 5 | 5.8 h | GPU autoscaling and serving internals (vLLM, EAGLE-3, SGLang, TensorRT-LLM). For ML platform engineers. |
+| `13-tools-and-protocols` | 11–14 | 4 | 5.0 h | Advanced MCP features (sampling, roots, async tasks, apps). Come back when a server you build needs one. |
+| `14-agent-engineering` | 8–11 | 4 | 5.0 h | Memory and planning variants (sleep-time compute, Mem0, skill libraries, HTN). Come back after lesson 7, if you build agent memory. |
+| `15-autonomous-systems` | 17–22 | 6 | 5.0 h | Policy-level safety frameworks (RSP, preparedness, METR, CAIS). Phase 18 covers the practical side. |
+| `18-ethics-safety-alignment` | 21–24 | 4 | 4.5 h | Fairness criteria, privacy, watermarking and regulation. Come back when a project needs compliance work. |
+| `13-tools-and-protocols` | 16–18 | 3 | 4.3 h | OAuth, gateways and production auth. Come back when you deploy a shared or remote server. |
+| `17-infrastructure-and-production` | 9–12 | 4 | 4.3 h | Quantization, cold starts, multi-region KV and edge inference. For ML platform engineers. |
+| `14-agent-engineering` | 14–16 | 3 | 3.5 h | Other agent frameworks. Learn one (the Claude Agent SDK, lesson 17). Come back when a project uses another. |
+| `13-tools-and-protocols` | 19–21 | 3 | 3.3 h | A2A is repeated in Phase 16, OpenTelemetry in Phase 14, and routing is a niche. Read each once, where it is used. |
+| `18-ethics-safety-alignment` | 17–19 | 3 | 3.0 h | Frontier-model risk evaluation and model welfare. Policy work, not application testing. |
+| `16-multi-agent-and-swarms` | 2–4 | 3 | 2.8 h | Heritage and theory (FIPA-ACL, protocols, the primitive model). Come back for the background. |
+| `18-ethics-safety-alignment` | 26–28 | 3 | 2.8 h | Documentation, provenance and the research ecosystem. Come back for governance work. |
+| `13-tools-and-protocols` | 3–4 | 2 | 2.5 h | Parallel calls and structured output. Structured output is also taught in Phase 11. Come back when a task needs streaming calls. |
+| `00-setup-and-tooling` | 8–9 | 2 | 2.5 h | Editor setup and data management. Use your own editor. Come back for data work. |
+| `14-agent-engineering` | 4–5 | 2 | 2.3 h | Research variants of reasoning (tree search, self-refine). Come back if you build a planner. |
+| `17-infrastructure-and-production` | 17–18 | 2 | 2.3 h | Disaggregated serving and the vLLM production stack. For ML platform engineers. |
+| `11-llm-engineering` | 13 | 1 | 2.0 h | A 2-hour build of a full app. Do it when you start a project of your own. |
+| `11-llm-engineering` | 16–17 | 2 | 2.0 h | Agent frameworks are taught in Phase 14. Read them there. |
+| `14-agent-engineering` | 19–20 | 2 | 2.0 h | Research benchmarks (SWE-bench, GAIA, WebArena, OSWorld). Come back when you compare agents. |
+| `14-agent-engineering` | 23–24 | 2 | 1.8 h | OpenTelemetry for GenAI is repeated in Phase 13, and the LLMOps and Observability Part covers platforms. Read it once there. |
+| `11-llm-engineering` | 4 | 1 | 1.3 h | Embeddings are covered inside the RAG lessons and the RAG Part. Read them when you build retrieval. |
+| `11-llm-engineering` | 8 | 1 | 1.3 h | Fine-tuning is Tier 3. Start from the Fine-Tuning Roadmap Part when a task needs it. |
+| `11-llm-engineering` | 14 | 1 | 1.3 h | MCP is taught in depth in Phase 13. Read it there, once. |
+| `00-setup-and-tooling` | 3 | 1 | 1.3 h | GPU and cloud setup. You do not need a GPU to test agents. |
+| `00-setup-and-tooling` | 5 | 1 | 1.3 h | Jupyter notebooks. A data-science tool, not a test-automation tool. |
+| `10-llms-from-scratch` | 3 | 1 | 1.3 h | Data pipelines for pre-training. For model builders. |
+| `10-llms-from-scratch` | 5 | 1 | 1.3 h | Scaling and distributed training. For model builders. |
+| `18-ethics-safety-alignment` | 30 | 1 | 1.3 h | Dual-use risk. Policy work, not application testing. |
+| `14-agent-engineering` | 22 | 1 | 1.0 h | Voice agents are a niche. Come back for a voice project. |
+| `14-agent-engineering` | 25 | 1 | 1.0 h | Multi-agent debate is taught in Phase 16. |
+| `11-llm-engineering` | 2 | 1 | 0.8 h | Few-shot and chain-of-thought are covered by the Prompt Engineering Part. Read it there. |
+| `11-llm-engineering` | 11 | 1 | 0.8 h | Cost caching overlaps lesson 15 on prompt caching. Read it when you tune cost. |
+| `14-agent-engineering` | 18 | 1 | 0.8 h | Two more runtimes (Agno, Mastra). Come back when a project uses one. |
+
+<!-- core-path:end -->
+
+## 8. How a Tier 1 topic is taught
+
+Each Tier 1 topic has a guide in nine steps. The guide is in `src/data/ultralearning-guides.ts`. It opens from the topic card on the Learning Dashboard.
+
+| Step | What it gives you |
+|---|---|
+| 1. What is it? | The topic in plain English. |
+| 2. Why a QA engineer cares | How it connects to testing and to agents. |
+| 3. The 20% that matters | The few ideas to learn first. |
+| 4. Technical understanding | An explanation, a diagram and code that runs. |
+| 5. Direct application | A small build that uses the topic. |
+| 6. Drills | Three drills (basic, intermediate, advanced). Each says when it is done. |
+| 7. Active recall | Five questions. The answers stay hidden until you open them. |
+| 8. Mastery test | A problem to solve alone, with pass criteria. |
+| 9. Real-world use | How the topic fits your Agentic QA workflow. |
+
+Every guide lists its official sources and the date when the claims were last checked against them. Tier 2 topics use the shorter form: why it matters, what to understand, what to do, an exercise, a mastery bar and a quiz.

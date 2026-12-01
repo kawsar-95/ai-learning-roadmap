@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import type { RuntimeUltraTopic } from "@/lib/ultralearning-runtime";
 import { TIER_META, ULTRA_TOPICS } from "@/data/ultralearning";
 import type { Tier } from "@/data/ultralearning";
@@ -8,6 +9,7 @@ import { masteryStatus, scoreRatio, isWeakScore, MASTERY_THRESHOLD } from "@/lib
 import type { MasteryStatus } from "@/lib/mastery";
 import { overdueDays, isDue } from "@/lib/spaced-repetition";
 import { UI, fmtNum } from "@/lib/i18n";
+import { formatDuration, lessonHref } from "@/lib/roadmap-schema";
 import { topicPriority, recommendNext } from "@/lib/priority";
 import { LEARNING_GUIDES } from "@/data/ultralearning-guides";
 import type { LearningGuide } from "@/data/ultralearning-guides";
@@ -50,6 +52,16 @@ function useNow(): number {
     };
   }, []);
   return now;
+}
+
+/** "Tier 2" in English, "টায়ার ২" in Bangla. */
+function tierWord(lang: Lang, tier: number): string {
+  return lang === "bn" ? `টায়ার ${fmtNum(lang, tier)}` : `Tier ${tier}`;
+}
+
+/** A share such as "~20%", with the digits of `lang`. */
+function tierShare(lang: Lang, share: string): string {
+  return lang === "bn" ? share.replace(/\d+/g, (digits) => fmtNum(lang, Number(digits))) : share;
 }
 
 function StatusBadge({ status, lang }: { status: MasteryStatus; lang: Lang }) {
@@ -211,6 +223,66 @@ function GuidePanel({ topicId, guide, lang }: { topicId: string; guide: Learning
   );
 }
 
+/**
+ * The lesson-level 80/20 path of a lesson-phase topic: the lessons to read first (Tier 1 and 2) or to begin
+ * with when a task needs the topic (Tier 3 and 4), and the groups of lessons to put off, with the hours saved.
+ * Lessons keep their pages; the links go to them.
+ */
+function PathPanel({ topic, lang }: { topic: RuntimeUltraTopic; lang: Lang }) {
+  const ui = UI[lang];
+  const path = topic.path;
+  if (!path) return null;
+  const fmt = (n: number) => fmtNum(lang, n);
+  const phase = { folder: topic.id };
+  const title =
+    path.role === "essential" ? ui.pathEssentialTitle : topic.tier === 3 ? ui.pathStarterTitle3 : ui.pathStarterTitle4;
+  return (
+    <details className="mt-3" data-path={topic.id}>
+      <summary className="cursor-pointer text-[13px] font-medium text-text">
+        {title}:{" "}
+        {ui.pathSummary(
+          path.picks.length,
+          path.totalLessons,
+          formatDuration(path.pickMinutes, lang, fmt),
+          formatDuration(path.totalMinutes, lang, fmt),
+        )}
+      </summary>
+      <ol className="m-0 mt-2 list-none space-y-2 p-0">
+        {path.picks.map((pick) => (
+          <li key={pick.n} className="text-[13px] leading-relaxed text-text-dim">
+            <span className="mr-2 font-mono text-[12px] text-text-faint">{String(pick.n).padStart(2, "0")}</span>
+            <Link
+              href={lessonHref(phase, pick, lang)}
+              prefetch={false}
+              className="font-medium text-accent no-underline hover:underline"
+            >
+              {pick.title}
+            </Link>
+            <span className="text-text-faint"> · {formatDuration(pick.minutes, lang, fmt)}</span>
+            <span className="block text-text-faint">{pick.why}</span>
+          </li>
+        ))}
+      </ol>
+      {path.skips.length > 0 && (
+        <>
+          <p className="m-0 mt-3 font-mono text-[12px] uppercase tracking-wide text-text-faint">{ui.pathSkipTitle}</p>
+          <ul className="m-0 mt-1 list-disc pl-4 text-[13px] leading-relaxed text-text-dim">
+            {path.skips.map((group) => (
+              <li key={group.from}>
+                <strong className="text-text">
+                  {ui.pathSkipItem(group.from, group.to, group.count, formatDuration(group.minutes, lang, fmt))}
+                </strong>{" "}
+                {group.reason}
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-1 text-[12px] text-text-faint">{ui.pathNothingDeleted}</p>
+        </>
+      )}
+    </details>
+  );
+}
+
 function TopicCard({
   topic,
   status,
@@ -286,6 +358,7 @@ function TopicCard({
           <strong>{ui.masteryCriteriaLabel}:</strong> {topic.masteryCriteria}
         </p>
       </details>
+      <PathPanel topic={topic} lang={lang} />
       {(() => {
         const p = topicPriority(topic, ULTRA_TOPICS);
         const pr = topic.priority;
@@ -443,7 +516,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
                   href={`#topic-${topic.id}`}
                   className={CARD + " block no-underline transition-colors hover:border-accent"}
                 >
-                  <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">Tier {topic.tier}</p>
+                  <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">{tierWord(lang, topic.tier)}</p>
                   <p className="m-0 mt-1 text-[15px] font-medium text-text">{topic.title}</p>
                   <p className="m-0 mt-2 text-[12px] leading-relaxed text-text-dim">{reason}</p>
                   <p className="m-0 mt-3 text-[12px] font-semibold text-accent">{ui.startHereGoTo}</p>
@@ -467,10 +540,10 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
             return (
               <div key={tier} className={CARD}>
                 <p className="m-0 font-mono text-[12px] text-text-faint">
-                  Tier {tier} · {meta.share}
+                  {tierWord(lang, tier)} · {tierShare(lang, meta.share)}
                 </p>
                 <p className="mt-1 mb-0 text-[17px] font-semibold text-text">
-                  {meta.label}
+                  {ui.tierNames[tier]}
                 </p>
                 <p className="mt-1 text-[12px] text-text-faint">{tier <= 2 ? ui.tierCriticalNote : ui.tierOptionalNote}</p>
                 <p className="mt-3 mb-0 font-mono text-[12px] text-text-dim">
@@ -571,7 +644,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
       {([1, 2, 3, 4] as Tier[]).map((tier) => (
         <section key={tier} aria-labelledby={`tier-${tier}-heading`}>
           <h2 id={`tier-${tier}-heading`} className={H2}>
-            Tier {tier}: {TIER_META[tier].label} ({TIER_META[tier].share})
+            {tierWord(lang, tier)}: {ui.tierNames[tier]} ({tierShare(lang, TIER_META[tier].share)})
           </h2>
           <div className="space-y-4">
             {byTier(tier).map((topic) => (

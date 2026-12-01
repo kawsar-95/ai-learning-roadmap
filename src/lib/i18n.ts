@@ -346,6 +346,24 @@ const en = {
   sortEffort: "Effort (low to high)",
   sortEfficiency: "Efficiency (points per hour)",
 
+  // The lesson-level 80/20 path: which lessons to read first and which to put off.
+  tierNames: { 1: "Critical", 2: "Important", 3: "Supporting", 4: "Specialization" } as Record<1 | 2 | 3 | 4, string>,
+  pathEssentialTitle: "Essential lessons",
+  pathStarterTitle3: "Start here when you need this topic",
+  pathStarterTitle4: "Put off until a task needs it. If one does, start here",
+  pathSummary: (picks: number, total: number, pickTime: string, totalTime: string) =>
+    `${picks} of ${total} lessons · about ${pickTime} of ${totalTime}`,
+  pathSkipTitle: "Skip for now",
+  pathSkipItem: (from: number, to: number, count: number, time: string) =>
+    from === to ? `Lesson ${from} (${time})` : `Lessons ${from}–${to} (${count} lessons, ${time})`,
+  pathNothingDeleted: "Nothing is removed. Every lesson keeps its page; these are only put off.",
+  roadmapTierChip: (tier: number, name: string) => `Tier ${tier} · ${name}`,
+  roadmapEssentialChip: "Essential",
+  roadmapSkipChip: "Skip for now",
+  roadmapPathOnly: "Show my 80/20 path only",
+  roadmapPathNote:
+    "Shows only the essential lessons of the Tier 1 and Tier 2 phases. Switch it off to see everything.",
+
   // Progress on a topic page.
   markDone: "Mark as done",
   markedDone: "Done · click to undo",
@@ -717,6 +735,24 @@ const bn: Dict = {
   sortTier: "টায়ার",
   sortEffort: "সময় (কম থেকে বেশি)",
   sortEfficiency: "এফিশিয়েন্সি (পয়েন্ট প্রতি ঘণ্টা)",
+
+  tierNames: { 1: "জরুরি", 2: "গুরুত্বপূর্ণ", 3: "সহায়ক", 4: "বিশেষায়িত" } as Record<1 | 2 | 3 | 4, string>,
+  pathEssentialTitle: "জরুরি লেসন",
+  pathStarterTitle3: "এই টপিক দরকার হলে এখান থেকে শুরু করুন",
+  pathStarterTitle4: "কোনো কাজে দরকার না হওয়া পর্যন্ত রেখে দিন। দরকার হলে এখান থেকে শুরু করুন",
+  pathSummary: (picks: number, total: number, pickTime: string, totalTime: string) =>
+    `${fmtNum("bn", total)}টি লেসনের মধ্যে ${fmtNum("bn", picks)}টি · প্রায় ${pickTime} (পুরো ফেজ ${totalTime})`,
+  pathSkipTitle: "আপাতত বাদ দিন",
+  pathSkipItem: (from: number, to: number, count: number, time: string) =>
+    from === to
+      ? `লেসন ${fmtNum("bn", from)} (${time})`
+      : `লেসন ${fmtNum("bn", from)}–${fmtNum("bn", to)} (${fmtNum("bn", count)}টি লেসন, ${time})`,
+  pathNothingDeleted: "কিছু মোছা হয়নি। প্রতিটি লেসনের পাতা আগের মতোই আছে; এগুলো শুধু পরে পড়ার জন্য সরিয়ে রাখা হয়েছে। কারণগুলো আপাতত ইংরেজিতে।",
+  roadmapTierChip: (tier: number, name: string) => `টায়ার ${fmtNum("bn", tier)} · ${name}`,
+  roadmapEssentialChip: "জরুরি",
+  roadmapSkipChip: "আপাতত বাদ",
+  roadmapPathOnly: "শুধু আমার ৮০/২০ পথ দেখান",
+  roadmapPathNote: "টায়ার ১ ও টায়ার ২ ফেজের শুধু জরুরি লেসনগুলো দেখায়। সবকিছু দেখতে এটি বন্ধ করুন।",
 
   markDone: "শেষ হয়েছে, চিহ্ন দিন",
   markedDone: "শেষ · বাতিল করতে ক্লিক করুন",
