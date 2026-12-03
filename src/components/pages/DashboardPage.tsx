@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { TOPICS, sectionText, topicText } from "@/lib/topics";
 import { progressKey } from "@/lib/progress";
-import { UI, topicHref } from "@/lib/i18n";
+import { UI, learningDashboardHref, topicHref } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 import { BookmarkList, ContinueCard } from "@/components/progress/DashboardWidgets";
 import type { DashboardSection } from "@/components/progress/DashboardWidgets";
@@ -26,6 +27,21 @@ export function DashboardPage({ lang }: { lang: Lang }) {
       <PageHeader title={ui.dashboardTitle} intro={ui.dashboardIntro} />
 
       <ContinueCard sections={sections} lang={lang} />
+
+      <section aria-labelledby="learning-dashboard-heading" className="mt-14">
+        <h2 id="learning-dashboard-heading" className={H2}>
+          {ui.learningDashboard}
+        </h2>
+        <div className="rounded-2xl border border-border bg-bg-raised p-6 shadow-card sm:p-7">
+          <p className="m-0 text-[15px] leading-relaxed text-text-dim">{ui.learningDashboardCard}</p>
+          <Link
+            href={learningDashboardHref(lang)}
+            className="mt-4 inline-block text-[15px] font-medium text-accent no-underline hover:underline"
+          >
+            {ui.learningDashboardOpen}
+          </Link>
+        </div>
+      </section>
 
       <section aria-labelledby="bookmarks-heading" className="mt-14">
         <h2 id="bookmarks-heading" className={H2}>

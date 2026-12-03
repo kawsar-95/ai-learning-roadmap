@@ -11,6 +11,16 @@ import {
 } from "@/lib/progress";
 import { QUIZ_SCORES_STORAGE_KEY, parseScores, recordBest } from "@/lib/quiz";
 import type { QuizScores } from "@/lib/quiz";
+import { MASTERY_THRESHOLD, masteryStatus } from "@/lib/mastery";
+import type { MasteryStatus } from "@/lib/mastery";
+import {
+  SPACED_REPETITION_STORAGE_KEY,
+  applyReviewAttempt,
+  isDue,
+  parseSchedule,
+  serializeSchedule,
+} from "@/lib/spaced-repetition";
+import type { ReviewSchedule } from "@/lib/spaced-repetition";
 import { createStore } from "./createStore";
 
 const EMPTY: ReadonlySet<string> = new Set();
@@ -73,4 +83,55 @@ export const useQuizScores = quizScores.use;
 /** Records one quiz attempt. The best score stays unless this one is higher. */
 export function saveQuizScore(slug: string, correct: number, total: number) {
   quizScores.write(recordBest(quizScores.get(), slug, correct, total));
+}
+
+const NO_SCHEDULE: ReviewSchedule = {};
+
+const reviewSchedule = createStore<ReviewSchedule>({
+  storageKey: SPACED_REPETITION_STORAGE_KEY,
+  eventName: "spaced-repetition-change",
+  parse: parseSchedule,
+  serialize: serializeSchedule,
+  empty: NO_SCHEDULE,
+  isEmpty: (schedule) => Object.keys(schedule).length === 0,
+});
+
+/** The spaced-repetition schedule of every topic that has reached mastery at least once. */
+export const useReviewSchedule = reviewSchedule.use;
+
+/**
+ * Records one Ultralearning quiz attempt for `topicId`: saves the best score
+ * (same store and rules as `saveQuizScore`), and updates the spaced-repetition
+ * schedule — through `applyReviewAttempt`: it starts on first mastery, advances one stage on a pass
+ * that is due, ignores an early pass (no cramming), and resets to "due now" on a fail.
+ */
+export function recordUltraQuizAttempt(topicId: string, correct: number, total: number, now = Date.now()) {
+  const scoresBefore = quizScores.get();
+  quizScores.write(recordBest(scoresBefore, topicId, correct, total));
+
+  const passed = total > 0 && correct / total >= MASTERY_THRESHOLD;
+  const schedule = reviewSchedule.get();
+  const next = applyReviewAttempt(schedule[topicId], passed, now);
+  if (next && next !== schedule[topicId]) reviewSchedule.write({ ...schedule, [topicId]: next });
+}
+
+/** The mastery status of each Ultralearning topic: visited sections plus the best quiz score. */
+export function ultraMasteryStatuses(
+  visitedSectionKeys: ReadonlySet<string>,
+  topics: { id: string; sectionKeys: string[] }[],
+  scores: QuizScores,
+): Record<string, MasteryStatus> {
+  const result: Record<string, MasteryStatus> = {};
+  for (const topic of topics) {
+    const visited = topic.sectionKeys.some((key) => visitedSectionKeys.has(key));
+    result[topic.id] = masteryStatus(visited, scores[topic.id]);
+  }
+  return result;
+}
+
+/** The ids due for review right now. */
+export function dueReviewIds(schedule: ReviewSchedule, now = Date.now()): string[] {
+  return Object.entries(schedule)
+    .filter(([, state]) => isDue(state, now))
+    .map(([id]) => id);
 }

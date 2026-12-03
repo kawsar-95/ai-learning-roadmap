@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { firstUndone, summarize } from "@/lib/progress";
 import { formatDuration } from "@/lib/roadmap-schema";
@@ -159,14 +159,37 @@ export function RoadmapSummary({ lessons, lang }: { lessons: LessonLink[]; lang:
 }
 
 /**
- * The "suggested path only" switch. The phases stay server-rendered; a phase
- * marked data-core="false" is hidden while the switch is on.
+ * The two path switches. "Suggested path only" is the course's own: a phase marked data-core="false" is
+ * hidden while it is on. "My 80/20 path only" is the learner's: only the essential lessons of the Tier 1 and
+ * Tier 2 phases stay (data-essential="false" is hidden), and the lesson lists open so they can be seen.
+ * The phases stay server-rendered; both switches only set a data attribute that the classes read.
  */
 export function CoreFilter({ lang, children }: { lang: Lang; children: ReactNode }) {
   const ui = UI[lang];
   const [coreOnly, setCoreOnly] = useState(false);
+  const [pathOnly, setPathOnly] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const opened = useRef<Set<HTMLDetailsElement>>(new Set());
+
+  function changePathOnly(on: boolean) {
+    setPathOnly(on);
+    const lists = root.current?.querySelectorAll<HTMLDetailsElement>("details[data-lessons]") ?? [];
+    if (on) {
+      for (const list of lists) {
+        if (!list.open) {
+          list.open = true;
+          opened.current.add(list);
+        }
+      }
+    } else {
+      // Close only the lists this switch opened, so a list the reader opened by hand stays open.
+      for (const list of opened.current) list.open = false;
+      opened.current.clear();
+    }
+  }
+
   return (
-    <div data-core-only={coreOnly} className="group/filter">
+    <div ref={root} data-core-only={coreOnly} data-path-only={pathOnly} className="group/filter">
       <label className="mt-8 flex cursor-pointer items-start gap-3 text-[15px] text-text-dim">
         <input
           type="checkbox"
@@ -177,6 +200,18 @@ export function CoreFilter({ lang, children }: { lang: Lang; children: ReactNode
         <span>
           <span className="font-medium text-text">{ui.roadmapCoreOnly}</span>
           <span className="mt-0.5 block text-[13px] text-text-faint">{ui.roadmapCoreNote}</span>
+        </span>
+      </label>
+      <label className="mt-4 flex cursor-pointer items-start gap-3 text-[15px] text-text-dim">
+        <input
+          type="checkbox"
+          checked={pathOnly}
+          onChange={(event) => changePathOnly(event.target.checked)}
+          className="mt-1 size-4 accent-accent"
+        />
+        <span>
+          <span className="font-medium text-text">{ui.roadmapPathOnly}</span>
+          <span className="mt-0.5 block text-[13px] text-text-faint">{ui.roadmapPathNote}</span>
         </span>
       </label>
       {children}

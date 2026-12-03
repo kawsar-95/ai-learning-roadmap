@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { STAGES } from "@/lib/roadmap";
 import { getTopic, topicText } from "@/lib/topics";
+import { getUltraTopic } from "@/data/ultralearning";
+import { lessonRole } from "@/lib/core-path";
 import { CURRICULUM_URL, formatDuration, lessonHref, lessonKey } from "@/lib/roadmap-schema";
-import { UI, fmtNum, resourcesHref, roadmapHref, topicHref } from "@/lib/i18n";
+import { UI, fmtNum, learningDashboardHref, resourcesHref, roadmapHref, topicHref } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 import { PageHeader } from "@/components/layout/PageHeader";
 import {
@@ -184,12 +186,17 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
                     const topic = getTopic(slug);
                     return topic ? [{ slug, title: topicText(topic, lang).title }] : [];
                   });
+                  // The learner's own 80/20 tier for this phase (see /dashboard/learning/), next to the
+                  // course's generic "Suggested" flag. Tier 1 and 2 phases are on the essential path.
+                  const tier = getUltraTopic(phase.folder)?.tier;
+                  const onPath = tier !== undefined && tier <= 2;
                   return (
                     <li
                       key={phase.phase}
                       id={`phase-${phase.phase}`}
                       data-core={phase.core}
-                      className="rounded-2xl border border-border bg-bg-raised p-6 shadow-card group-data-[core-only=true]/filter:data-[core=false]:hidden sm:p-7"
+                      data-essential={onPath}
+                      className="rounded-2xl border border-border bg-bg-raised p-6 shadow-card group-data-[core-only=true]/filter:data-[core=false]:hidden group-data-[path-only=true]/filter:data-[essential=false]:hidden sm:p-7"
                     >
                       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                         <span className="font-mono text-[12px] text-accent">
@@ -203,6 +210,19 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
                         >
                           {phase.core ? ui.roadmapCore : ui.roadmapOptional}
                         </span>
+                        {tier !== undefined && (
+                          <Link
+                            href={`${learningDashboardHref(lang)}#topic-${phase.folder}`}
+                            prefetch={false}
+                            data-tier={tier}
+                            className={
+                              "rounded-full border px-2 py-0.5 text-[12px] font-medium no-underline hover:underline " +
+                              (onPath ? "border-good bg-good/10 text-good" : "border-border-strong text-text-faint")
+                            }
+                          >
+                            {ui.roadmapTierChip(tier, ui.tierNames[tier])}
+                          </Link>
+                        )}
                       </div>
                       <h3 className="m-0 mt-1 font-display text-[22px] font-medium leading-snug text-text">
                         {phase.title}
@@ -233,7 +253,7 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
                         <PhaseDoneButton keys={keys} lang={lang} />
                       </div>
 
-                      <details className="group mt-4">
+                      <details data-lessons="" className="group mt-4">
                         <summary className="cursor-pointer list-none text-[14px] font-medium text-text-dim hover:text-text">
                           <span aria-hidden="true" className="mr-1.5 inline-block transition-transform group-open:rotate-90">
                             ›
@@ -241,27 +261,45 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
                           {ui.roadmapLessons(fmt(phase.lessons.length))}
                         </summary>
                         <ol className="m-0 mt-2 list-none divide-y divide-border p-0">
-                          {phase.lessons.map((lesson) => (
-                            <li key={lesson.n} className="flex items-center gap-3 py-2">
-                              <LessonCheck lessonKey={lessonKey(phase.phase, lesson.n)} title={lesson.title} lang={lang} />
-                              <span className="w-7 shrink-0 font-mono text-[12px] text-text-faint">
-                                {String(lesson.n).padStart(2, "0")}
-                              </span>
-                              <Link
-                                href={lessonHref(phase, lesson, lang)}
-                                // A lesson page holds the whole lesson, so
-                                // its payload is large. This page lists
-                                // every lesson in the roadmap.
-                                prefetch={false}
-                                className="min-w-0 flex-1 text-[15px] leading-snug text-text no-underline hover:text-accent"
+                          {phase.lessons.map((lesson) => {
+                            const role = lessonRole(phase.folder, lesson.n);
+                            const essential = onPath && role === "core";
+                            return (
+                              <li
+                                key={lesson.n}
+                                data-essential={essential}
+                                className="flex items-center gap-3 py-2 group-data-[path-only=true]/filter:data-[essential=false]:hidden"
                               >
-                                {lesson.title}
-                              </Link>
-                              <span className="shrink-0 font-mono text-[12px] text-text-faint">
-                                {formatDuration(lesson.minutes, lang, fmt)}
-                              </span>
-                            </li>
-                          ))}
+                                <LessonCheck lessonKey={lessonKey(phase.phase, lesson.n)} title={lesson.title} lang={lang} />
+                                <span className="w-7 shrink-0 font-mono text-[12px] text-text-faint">
+                                  {String(lesson.n).padStart(2, "0")}
+                                </span>
+                                <Link
+                                  href={lessonHref(phase, lesson, lang)}
+                                  // A lesson page holds the whole lesson, so
+                                  // its payload is large. This page lists
+                                  // every lesson in the roadmap.
+                                  prefetch={false}
+                                  className="min-w-0 flex-1 text-[15px] leading-snug text-text no-underline hover:text-accent"
+                                >
+                                  {lesson.title}
+                                </Link>
+                                {essential && (
+                                  <span className="shrink-0 rounded-full border border-good px-2 py-0.5 text-[12px] font-semibold text-good">
+                                    {ui.roadmapEssentialChip}
+                                  </span>
+                                )}
+                                {role === "skip" && (
+                                  <span className="shrink-0 rounded-full border border-border-strong px-2 py-0.5 text-[12px] font-medium text-text-faint">
+                                    {ui.roadmapSkipChip}
+                                  </span>
+                                )}
+                                <span className="shrink-0 font-mono text-[12px] text-text-faint">
+                                  {formatDuration(lesson.minutes, lang, fmt)}
+                                </span>
+                              </li>
+                            );
+                          })}
                         </ol>
                       </details>
                     </li>
