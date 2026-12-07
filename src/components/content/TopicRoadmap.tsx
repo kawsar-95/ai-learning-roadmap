@@ -101,10 +101,11 @@ export function TopicRoadmapView({
                 <p className="m-0 text-[14px] leading-[1.7] text-text-dim">
                   <strong className="font-medium text-text">{ui.topicRoadmapGoal}:</strong> {text.goal}
                 </p>
-                <ol className="my-2 list-decimal space-y-1 pl-5 text-[14px] leading-snug">
+                {/* The links are 25 px tall (WCAG 2.5.8 asks for 24 px). The padding replaces the gap between the items. */}
+                <ol className="my-2 list-decimal pl-5 text-[14px] leading-snug">
                   {stage.targets.map((id) => (
                     <li key={id}>
-                      <a href={`#${id}`} className="text-text no-underline hover:text-accent hover:underline">
+                      <a href={`#${id}`} className="inline-block py-[3px] text-text no-underline hover:text-accent hover:underline">
                         {targetTitle(topic, id, lang)}
                       </a>
                     </li>
