@@ -240,7 +240,7 @@ export function PracticeList({
         {ui.openChat}{" "}
         {CHATS.map((chat, i) => (
           <span key={chat.name}>
-            <a href={chat.url} target="_blank" rel="noreferrer noopener" className="text-accent">
+            <a href={chat.url} target="_blank" rel="noreferrer noopener" className="text-accent underline underline-offset-2">
               {chat.name}
             </a>
             {i < CHATS.length - 1 ? " · " : ""}
