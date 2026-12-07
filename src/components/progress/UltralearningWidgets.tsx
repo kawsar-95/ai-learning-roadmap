@@ -303,8 +303,10 @@ function TopicCard({
 }) {
   const ui = UI[lang];
   const missingPrereqs = topic.prerequisites.filter((id) => !masteredIds.has(id));
+  // The link is at least 24 px tall (WCAG 2.5.8). These links sit in rows of
+  // small text, so the padding is on the link, not on the row.
   const prereqLink = (id: string) => (
-    <a key={id} href={`#topic-${id}`} className="text-accent no-underline hover:underline">
+    <a key={id} href={`#topic-${id}`} className="inline-block py-1 text-accent no-underline hover:underline">
       {topicsById.get(id)?.title ?? id}
     </a>
   );
