@@ -60,7 +60,10 @@
   --wk-on-badge: #1a1d1f;
   --wk-people: #8a7420;
   --wk-compute: #2f6db5;
-  --wk-memory: #2c7a4f;
+  /* The Next button of a walk-through puts --wk-ink on this fill. With #2c7a4f
+     that was 4.44:1 (4.5:1 is the minimum). #2c764f gives 4.66:1, and the fill
+     stays above 3:1 against --wk-paper (3.14:1) and --wk-canvas (3.43:1). */
+  --wk-memory: #2c764f;
   --wk-data: #6a55b0;
   --wk-queue: #b0602b;
   --wk-guard: #a8426b;
