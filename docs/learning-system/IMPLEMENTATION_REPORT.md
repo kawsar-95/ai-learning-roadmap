@@ -4,7 +4,7 @@ Snapshot of 2026-12-02. Both repos have a branch `feat/ultralearning-system`. No
 
 - Testing guide: `/ultralearning/`. Source: `lib/ultralearning/`, `components/ultralearning/`. Branch base: `fix/iso-links-and-reference-look`.
 - Roadmap: `/dashboard/learning/`, `/bn/dashboard/learning/` and a path switch on `/roadmap/`. Source: `src/data/ultralearning*.ts`, `src/lib/{priority,spaced-repetition,mastery,core-path}.ts`. Branch base: `main`.
-- Plans for each app: `docs/ultralearning-roadmap.md` (in git). Audits, the overlap report and this report: `docs/learning-system/` (on disk, not in git).
+- Plans for each app: `docs/ultralearning-roadmap.md` (in git). Audits, the overlap report and this report: `docs/learning-system/` (in git).
 
 ## 1. What each app has now
 
@@ -21,7 +21,7 @@ Snapshot of 2026-12-02. Both repos have a branch `feat/ultralearning-system`. No
 | Mastery bar | 80%, enforced by the engine | 80% |
 | Spaced review | Same day, 1, 3, 7, 30 days. An early pass changes nothing | Same, through `applyReviewAttempt` |
 | Weak areas, due list, analytics | Yes | Yes |
-| Where to start inside a topic | "Pages to read first" on each of the 12 essential topics: 92 of 325 pages, about 14.2 h of 50.6 h of reading | "Essential lessons" on each of the 20 phases. The 9 essential phases have 259 lessons: 82 are essential (88.7 h of 305.3 h), 137 are put off by name with a reason (175.7 h), and 40 are extra depth (40.9 h) |
+| Where to start inside a topic | "Pages to read first" on each of the 12 essential topics: 96 of 329 pages, about 14.9 h of 51.3 h of reading | "Essential lessons" on each of the 20 phases. The 9 essential phases have 259 lessons: 82 are essential (88.7 h of 305.3 h), 137 are put off by name with a reason (175.7 h), and 40 are extra depth (40.9 h) |
 | English and Bangla, offline, themes, saved progress | Kept | Kept |
 
 Nothing is deleted in either app. A page or lesson that is not on the path keeps its link.
@@ -53,7 +53,7 @@ The full tables are in `overlap-report.md` and in sections 3 and 4 of each audit
 ## 4. Gaps, and how the two apps fit together
 
 - The roadmap has no Playwright, no API test tooling, no Agent Skills and no Claude Code hooks. The testing guide covers these (`automate`, `extend`, `agentic-qa`, `sdet`).
-- The testing guide lacked coding-agent testing, API contract testing, accessibility and visual testing, and flaky-test management. Five new Agentic QA lessons close these gaps (commit `fb07c1b`).
+- The audit found nine content gaps in the testing guide. Nine new Agentic QA lessons close them (the audit's gap 10, quizzes, is closed by the quiz system itself). Commit `fb07c1b`: API and contract testing, accessibility and visual testing, flaky tests and suite health, testing your own Claude setup, securing a coding agent. Commit `1c9a5a3`: debugging an agent with traces, mobile app testing (Maestro first, Appium second), testing agent memory, and a map from testing job to tool. The guide has 43 tutorial pages and 329 content pages now.
 - Suggested order: testing guide Tier 1 (`foundations` → `extend` → `agentic-qa` → `automate` → `harness` → `ai-ml-testing`), with roadmap Tier 1 (`llm-fundamentals` → `11-llm-engineering` → `13-tools-and-protocols` → `evaluation-engineering`) as the theory behind it. The prerequisite list of each topic gives the exact order.
 
 ## 5. Evidence
@@ -62,12 +62,12 @@ All commands ran on Node 24, the version of the CI workflow.
 
 | Check | Roadmap | Testing guide |
 |---|---|---|
-| `npm test` | 322 of 322 pass (before: 274) | 3182 of 3182 pass (before: 3135) |
+| `npm test` | 322 of 322 pass (before: 274) | 3182 of 3182 pass (before: 3135; the count includes the tests for the nine new lessons) |
 | `npx tsc --noEmit` | Exit 0, no output | Exit 0, no output |
 | `npm run lint` | Exit 0, no warning | The repo has no lint script |
 | `npm run build` | Exit 0 | Exit 0 |
 | Build with the GitHub Pages base path | Exit 0. 0 of 1692 internal links on 4 pages lack the prefix | Exit 0. 139 of 139 path links carry the prefix |
-| Clean `npm ci --no-audit` of the final commit, then test, lint, build | Next 16.4.3 (the lockfile). Tests 322 of 322. Lint exit 0. The first build stops with a Next.js advisory notice (exit 1). The same command passes the second time (see section 6) | Next 16.4.6. Tests 3182 of 3182. Build exit 0 |
+| Clean `npm ci --no-audit` of the final commit, then test, lint, build | Next 16.4.3 (the lockfile). Tests 322 of 322. Lint exit 0. When an AI agent runs the build, the first run stops with a Next.js advisory notice (exit 1) and the second run passes. The GitHub Actions build of `main` passed on 16.4.3 (see section 6) | Next 16.4.6. Tests 3182 of 3182. Build exit 0 |
 | Package files compared with the base branch | No change | No change |
 | Pushed to a remote | No | No |
 
@@ -95,13 +95,13 @@ New or extended tests:
 
 ## 6. Limits you should know
 
-1. **Roadmap and Next.js.** The roadmap pins Next 16.4.3. On a clean install, the first `npm run build` stops with a security advisory notice and exits 1. The second run passes. The guide is on Next 16.4.6 (commit `0710a0c`). The bump is not in this branch, because it changes dependencies. To apply it: `npm install next@16.4.6` in the roadmap repo.
-2. **Code samples.** The 12 samples in the nine-step guides (13 to 30 lines each) are not verified by me. The earlier workers report that they ran the offline samples with fake models. The `claude -p`, hook and GitHub Action snippets were checked against the docs but not run. My own run of all samples was blocked by the approval gate, so I did not retry it.
+1. **Roadmap and Next.js.** The roadmap pinned Next 16.4.3 when I wrote this report. Next.js shows its advisory notice to AI agents only. A build that an agent runs stops once (exit 1) and passes on the second run. The GitHub Actions build of the roadmap `main` passed on 16.4.3 (run 47024400128), so CI was never stopped. The guide is on Next 16.4.6 (commit `0710a0c`). The roadmap upgrade to 16.4.6 is a separate change (roadmap PR #95).
+2. **Code samples.** The 12 samples in the nine-step guides (13 to 32 lines each) were run on 2026-12-07 with Node 24.23.0 and Python 3.14.4: 7 in the roadmap and 5 in the guide. Each ran as written, and with the change that its note describes. 11 notes match the real output. The Playwright sample passed 10 of 10 runs (Playwright 1.65.2). One roadmap note was wrong: it said to change the bug report, but the fake model returns a fixed draft. Roadmap PR #96 fixes it. Other snippets in the guide text (for example `claude -p` and GitHub Action examples) were checked against the docs but not run.
 3. **The quiz banks are small and fixed.** Each topic has 4 to 6 questions. After a wrong answer the app shows the right answer and the reason. A learner can then pass the same quiz from memory. The review a day later asks the same questions again. A larger bank with random choice is the next step.
 4. **The same-day review is due at once.** An immediate second pass moves a topic to the 1-day stage one time. After that, every step waits for its date. A test fixes this as the intended behaviour.
 5. **Bangla covers the interface, not the lesson text.** Guides, lesson titles, page titles and the short reasons on the path come from English sources.
 6. **Mastery is a quiz score of 80% or more.** The exercise and project steps are not checked by the app. The learner checks them with a "done when" line.
-7. **The guide branch contains `fb07c1b`.** It adds five Agentic QA lessons. A parallel worker made it. The tests and the build pass with it. I did not review the prose.
+7. **The nine new lessons** (`fb07c1b`, `1c9a5a3`) were written by workers. Each page passes the structure, voice, citation and search tests, and each code sample was run offline (see each page for what ran). Not run: `claude -p`, Claude Code hooks in a live session, Langfuse and LangSmith calls (no account or key), and any Android emulator, iOS simulator or device (none was started). The pages say so. Each Technical voice is 1,765 to 2,700 words, longer than the 900 to 1,600 target for the first five. A person has not read the prose.
 8. **Tier 3 and Tier 4 topics have no picks in the guide.** They are put off as a whole. The roadmap gives them a short starter list.
 9. **Effort hours and ratings are estimates.** They come from the audit and the written reasons, not from timing real learners. Facts in the guides were checked against official docs on 2026-12-01.
 10. **Overlap scores are a flag for a person.** They compare word use. They do not prove a copy.
@@ -114,6 +114,7 @@ New or extended tests:
 | Content audits | `docs/learning-system/audit-ai-learning-roadmap.md` (roadmap repo), `docs/learning-system/audit-ai-testing-guide.md` (guide repo) |
 | Overlap and duplicate report, with the scripts that make it | `docs/learning-system/overlap-report.md` in both repos. Scripts: `docs/learning-system/tools/` in the roadmap repo |
 | Topic records, tiers, priority score, techniques, dependency order, mastery model, path tables | `docs/ultralearning-roadmap.md` in both repos |
-| Master inventory: every lesson (542), Part section (153) and page (325) with its tier, time and role on the path | `docs/ultralearning-inventory.md` in each repo, from `node scripts/ultralearning-inventory.mjs` (add `--check` to test that the file is current) |
+| Master inventory: every lesson (542), Part section (153) and page (329) with its tier, time and role on the path | `docs/ultralearning-inventory.md` in each repo, from `node scripts/ultralearning-inventory.mjs` (add `--check` to test that the file is current) |
 | Tables generated from live data | `node scripts/generate-priority-table.mjs` and `node scripts/generate-core-path-table.mjs` (roadmap). `node scripts/generate-priority-table.mjs` and `node scripts/generate-core-pages-table.mjs` (guide) |
-| Commits | Roadmap: 10 commits, 32 files, +6643 and -28 lines. Guide: 9 commits, 47 files, +8166 and -23 lines (2398 of those lines are the five lessons) |
+| Bangla review sheets for the new screens | `docs/bangla-review-ultralearning.md` in each repo (roadmap PR #97, guide PR #423) |
+| Commits | Roadmap: 10 commits, 32 files, +6643 and -28 lines. Guide: see `git log` (the figures here were counted before the last two commits), +8166 and -23 lines (2398 of those lines are the five lessons) |
