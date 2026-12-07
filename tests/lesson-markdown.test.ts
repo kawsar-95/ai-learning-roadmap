@@ -45,9 +45,21 @@ test("renderLesson escapes raw HTML and blocks script links", () => {
 
 test("renderLesson renders math with KaTeX, figures as a curriculum link, and code escaped", () => {
   const html = renderLesson("```math\nx^2\n```\n\n```figure\ns1-demo\n```\n\n```python\nif a < b: pass\n```\n", src);
-  assert.match(html, /class="lesson-math"><span class="katex-display">/);
+  assert.match(html, /class="lesson-math" tabindex="0"><span class="katex-display">/);
   assert.match(html, /href="https:\/\/aiengineeringfromscratch\.com\/lesson\?path=phases\/01-math\/02-vectors"/);
-  assert.match(html, /code-block-lang">python<\/span><pre class="shiki"><code>if a &lt; b: pass/);
+  assert.match(html, /code-block-lang">python<\/span><pre class="shiki" tabindex="0"><code>if a &lt; b: pass/);
+});
+
+test("renderLesson makes every box that can scroll sideways reachable with the keyboard", () => {
+  const md = "| a | b |\n|---|---|\n| 1 | 2 |\n\n```math\nx^2\n```\n\n```python\nprint(1)\n```\n\nA raw <table><tr><td>x</td></tr></table> in the text.\n";
+  const html = renderLesson(md, src);
+  // The table, the display math and the code block all scroll in a narrow box.
+  assert.match(html, /<table tabindex="0">/);
+  assert.match(html, /<div class="lesson-math" tabindex="0">/);
+  assert.match(html, /<pre class="shiki" tabindex="0">/);
+  // Raw HTML from the markdown stays escaped, so it cannot add its own tag.
+  assert.doesNotMatch(html, /<table><tr>/);
+  assert.equal(html.match(/<table\b/g)?.length, 1);
 });
 
 test("renderLesson renders $inline$ math but leaves prices and code spans alone", () => {
