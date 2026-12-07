@@ -44,7 +44,8 @@ function CoverCard({ lang }: { lang: Lang }) {
           </span>
         )}
       </div>
-      <pre tabIndex={0} className="m-0 overflow-x-auto px-6 py-5 font-[inherit] text-[inherit]">
+      {/* No tabIndex here. This card is aria-hidden decoration, and a focusable element inside hidden content is a violation (axe aria-hidden-focus). */}
+      <pre className="m-0 overflow-x-auto px-6 py-5 font-[inherit] text-[inherit]">
         <span className="text-[#2dd4bf]">&gt;</span> <span className="text-[#e6e6e6]">python ask.py &quot;why did my bill double?&quot;</span>
         {"\n"}retrieve  hybrid search, top 20 chunks
         {"\n"}rerank    cross-encoder, keep 3
