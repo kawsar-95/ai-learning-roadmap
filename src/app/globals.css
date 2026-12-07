@@ -358,6 +358,21 @@ html {
   border: none;
   padding: 0;
 }
+/* The box scrolls and the <pre> fills it, so the global focus ring (outside the
+   <pre>) is clipped by the box and nobody sees it. The ring is drawn inside the
+   <pre> instead. The block is dark in both themes, so the ring has a fixed
+   color: #2dd4bf is 8:1 on #22272e, and the accent of the light theme is 2.7:1. */
+.code-block .shiki:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: -4px;
+}
+/* The same, for a box that clips the ring of the scroll box inside it (the
+   prompt box of the practice list). This is a plain rule and not a Tailwind
+   utility: the global :focus-visible rule has no layer, and an unlayered rule
+   beats a utility in @layer utilities whatever its specificity. */
+.focus-ring-inset:focus-visible {
+  outline-offset: -4px;
+}
 .code-block-lang {
   position: absolute;
   top: 6px;

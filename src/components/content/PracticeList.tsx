@@ -95,11 +95,12 @@ function PromptBox({ text, label, lang }: { text: string; label: string; lang: L
           fallbackTarget={() => textRef.current}
         />
       </figcaption>
+      {/* The figure clips an outline that is outside the pre, so the focus ring is drawn inside it (globals.css). */}
       <pre
         ref={textRef}
         tabIndex={0}
         lang={lang === "bn" && /[ঀ-৿]/.test(text) ? "bn" : undefined}
-        className="m-0 max-h-80 overflow-auto whitespace-pre-wrap break-words px-3.5 py-3 font-mono text-[13px] leading-relaxed text-text"
+        className="focus-ring-inset m-0 max-h-80 overflow-auto whitespace-pre-wrap break-words px-3.5 py-3 font-mono text-[13px] leading-relaxed text-text"
       >
         {text}
       </pre>
