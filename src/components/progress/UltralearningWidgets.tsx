@@ -173,9 +173,9 @@ function GuidePanel({ topicId, guide, lang }: { topicId: string; guide: Learning
       </ul>
       <p className={H}>{ui.guideStep4}</p>
       <p className={P}>{guide.technical.explanation}</p>
-      <pre className="mt-2 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim">{guide.technical.diagram}</pre>
+      <pre tabIndex={0} className="mt-2 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim">{guide.technical.diagram}</pre>
       <p className="m-0 mt-2 font-mono text-[12px] text-text-faint">{guide.technical.code.language}</p>
-      <pre className="mt-1 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim"><code>{guide.technical.code.code}</code></pre>
+      <pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg border border-border bg-bg-raised p-3 text-[12px] leading-snug text-text-dim"><code>{guide.technical.code.code}</code></pre>
       {guide.technical.code.note && <p className={P}>{guide.technical.code.note}</p>}
       <p className={H}>{ui.guideStep5}</p>
       <p className={P}>{guide.directApplication}</p>
