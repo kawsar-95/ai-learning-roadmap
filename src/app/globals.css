@@ -271,7 +271,10 @@ html {
   line-height: 0;
   border: none;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
+  /* The accent alone is 4.47:1 on this tint over --bg (4.5:1 is the minimum).
+     Mixing in 15% of the text color gives 4.9:1 or better on every surface
+     in the light theme, and leaves the dark theme above 7:1. */
+  color: color-mix(in srgb, var(--accent) 85%, var(--text));
   padding: 2px 5px;
   border-radius: 4px;
   margin: 0 1px;
