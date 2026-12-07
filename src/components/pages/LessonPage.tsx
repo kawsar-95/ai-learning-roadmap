@@ -12,6 +12,7 @@ import { UI, fmtNum, homeHref, roadmapHref } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 import { LessonDoneButton } from "@/components/progress/RoadmapWidgets";
 import { PrevNextLinks } from "@/components/content/PrevNext";
+import { ScrollFocus } from "@/components/content/ScrollFocus";
 import { PAGE_TITLE } from "@/components/layout/PageHeader";
 import { OutlineDetails } from "@/components/navigation/OutlineDetails";
 import { SectionNav } from "@/components/navigation/SectionNav";
@@ -105,6 +106,8 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
         {showOutline && <OutlineDetails items={outline} lang={lang} className="mt-8" />}
 
         <div lang="en" className="lesson-prose mt-8" dangerouslySetInnerHTML={{ __html: html }} />
+        {/* An inline formula that is wider than its line scrolls inside its own box (globals.css). */}
+        <ScrollFocus selector=".lesson-prose :not(.katex-display) > .katex" />
 
         <div className="mt-14">
           <PrevNextLinks

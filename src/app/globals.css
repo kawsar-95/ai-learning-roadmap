@@ -320,7 +320,8 @@ html {
 .lesson-prose .lesson-math { overflow-x: auto; overflow-y: hidden; color: var(--text); }
 /* A wide inline formula (a fraction under a root, a long sum) cannot wrap.
    Let it scroll inside its own box instead of widening the page.
-   Display formulas already scroll inside .lesson-math. */
+   Display formulas already scroll inside .lesson-math. ScrollFocus.tsx gives an
+   inline box the keyboard focus when it overflows, with this same selector. */
 .lesson-prose :not(.katex-display) > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
 /* The "Type / Language / Prerequisites / Time" lines at the top of a lesson. */
 .lesson-prose .lesson-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; font-size: 14px; line-height: 1.5; }
