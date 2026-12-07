@@ -96,7 +96,8 @@ export function TopicRoadmapView({
                   </span>
                   {minutes !== null && <span>{ui.minRead(fmtNum(lang, minutes))}</span>}
                 </p>
-                <h3 className="mt-1 mb-1 font-display text-[18px] leading-snug text-text">{text.title}</h3>
+                {/* An h2, not an h3: this box sits between the Part's h1 and the first section's h2, so an h3 skips a level. */}
+                <h2 className="mt-1 mb-1 font-display text-[18px] leading-snug text-text">{text.title}</h2>
                 <p className="m-0 text-[14px] leading-[1.7] text-text-dim">
                   <strong className="font-medium text-text">{ui.topicRoadmapGoal}:</strong> {text.goal}
                 </p>
