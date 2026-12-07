@@ -211,7 +211,7 @@ export const LEARNING_GUIDES: Record<string, LearningGuide> =
       "code": {
         "language": "js",
         "code": "// Prompt chaining (a workflow) with a gate, using a fake model so it runs offline.\nconst fakeModel = (prompt) => {\n  if (prompt.startsWith(\"DRAFT:\")) return \"Login fails when the password has a space.\";\n  if (prompt.startsWith(\"CHECK:\")) return prompt.includes(\"password\") ? \"PASS\" : \"FAIL\";\n  return \"\";\n};\n\nfunction chain(report) {\n  const draft = fakeModel(\"DRAFT: summarise bug report: \" + report);\n  const verdict = fakeModel(\"CHECK: \" + draft);\n  if (verdict !== \"PASS\") return { ok: false, draft };\n  return { ok: true, draft };\n}\n\nconsole.log(chain(\"User cannot log in; password is 'my pass'\"));",
-        "note": "Run with Node: node agentic.js. Expected output: { ok: true, draft: 'Login fails when the password has a space.' }. Change the bug report so the draft has no word password, and the CHECK step returns FAIL and ok becomes false."
+        "note": "Run with Node: node agentic.js. Expected output: { ok: true, draft: 'Login fails when the password has a space.' }. The fake model returns the same draft for every bug report. To see the gate fail, change the text that the fake model returns for DRAFT so that it has no word password. Then the CHECK step returns FAIL and ok becomes false."
       }
     },
     "directApplication": "Build a bug-report cleaner as a three-step chain: summarize, add steps to reproduce, then check that the severity field is set. Add a gate after each step. Keep the model fake in unit tests, and test each gate with a good and a bad input.",
