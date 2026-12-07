@@ -15,7 +15,7 @@ export type Block =
   | { type: "table"; headers: Inline[]; rows: Inline[][] }
   | { type: "panels"; panels: { heading: Inline; blocks: Block[] }[] }
   | { type: "divider" }
-  | { type: "html"; html: string };
+  | { type: "html"; html: Inline };
 
 export type Video = {
   id: string;
@@ -347,7 +347,9 @@ export const BlockSchema: z.ZodType<Block> = z.lazy(() =>
       ),
     }),
     z.strictObject({ type: z.literal("divider") }),
-    z.strictObject({ type: z.literal("html"), html: z.string() }),
+    // Raw HTML is rendered as it is, so it must pass the same allowlist as every
+    // other inline string. A bare z.string() here let any markup through.
+    z.strictObject({ type: z.literal("html"), html: InlineSchema }),
   ]),
 );
 

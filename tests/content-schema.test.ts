@@ -30,6 +30,34 @@ test("TopicFileSchema rejects unknown block types and bad variants", () => {
   assert.throws(() => TopicFileSchema.parse(base));
 });
 
+const topicWithBlock = (block: unknown) => ({
+  slug: "x",
+  title: "X",
+  lede: "L",
+  bn: { title: "X", lede: "L" },
+  sources: [],
+  sections: [{ id: "s1", num: "01", title: "T", sub: "", bn: { title: "T", sub: "" }, layman: [], bangla: [], body: [block] }],
+});
+
+test("TopicFileSchema rejects executable markup in an html block", () => {
+  for (const bad of [
+    '<img src=x onerror="alert(1)">',
+    "<script>alert(1)</script>",
+    '<a href="javascript:alert(1)">x</a>',
+    "<svg onload=alert(1)>",
+    '<iframe src="https://example.com"></iframe>',
+    '<div onclick="x()">y</div>',
+  ]) {
+    const result = TopicFileSchema.safeParse(topicWithBlock({ type: "html", html: bad }));
+    assert.equal(result.success, false, `the html block accepted: ${bad}`);
+  }
+});
+
+test("TopicFileSchema accepts an html block that stays inside the inline allowlist", () => {
+  const file = topicWithBlock({ type: "html", html: 'Read <strong>this</strong> at <a href="https://example.com/x">example</a>' });
+  assert.deepEqual(TopicFileSchema.parse(file), file);
+});
+
 test("TopicFileSchema rejects an unknown key on a section", () => {
   const file = { slug: "x", title: "X", lede: "L", bn: { title: "X", lede: "L" }, sources: [], sections: [{ id: "s1", num: "01", title: "T", sub: "", bn: { title: "T", sub: "" }, layman: [], bangla: [], body: [], tag_line: "oops" }] };
   assert.throws(() => TopicFileSchema.parse(file));
