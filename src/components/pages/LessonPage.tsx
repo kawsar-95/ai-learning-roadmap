@@ -96,7 +96,7 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
         {lang === "bn" && (
           <p role="note" className="mt-6 mb-0 rounded-lg border border-border bg-bg-raised-2 px-4 py-3 text-[14px] leading-relaxed text-text-dim">
             {ui.lessonEnglishNote}{" "}
-            <Link href={`${homeHref(lang)}#parts`} className="text-accent">
+            <Link href={`${homeHref(lang)}#parts`} className="text-accent underline underline-offset-2">
               {ui.lessonEnglishParts} →
             </Link>
           </p>
@@ -116,7 +116,7 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
 
         <p className="mt-10 text-[13px] text-text-faint">
           {ui.lessonCredit}{" "}
-          <a href={`${CURRICULUM_URL}/blob/${source.commit}/LICENSE`} target="_blank" rel="noopener noreferrer" className="text-accent">
+          <a href={`${CURRICULUM_URL}/blob/${source.commit}/LICENSE`} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
             MIT ↗
           </a>
         </p>
