@@ -438,9 +438,14 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // A scene that scrolls sideways takes the keyboard focus (see the frame
+    // below), and then the left and right arrows must scroll it. The step
+    // buttons and the other keys still change the step.
+    const frame = frameRef.current;
+    const scenePans = frame !== null && event.target === frame && frame.scrollWidth > frame.clientWidth;
     let next: number;
-    if (event.key === "ArrowRight") next = index + 1;
-    else if (event.key === "ArrowLeft") next = index - 1;
+    if (event.key === "ArrowRight" && !scenePans) next = index + 1;
+    else if (event.key === "ArrowLeft" && !scenePans) next = index - 1;
     else if (event.key === "Home") next = 0;
     else if (event.key === "End") next = steps.length - 1;
     else if (event.key === "r" || event.key === "R") {
@@ -516,7 +521,15 @@ export function StepPlayer({ walkthrough, sectionId, lang, look }: { walkthrough
       )}
       {walkthrough.caption && <p className="mt-1.5 text-[12px] text-text-faint">{walkthrough.caption[lang]}</p>}
 
-      <div ref={frameRef} className="wk-frame mt-3 overflow-x-auto rounded-lg">
+      <div
+        ref={frameRef}
+        // The scene scrolls sideways on a narrow screen, so it takes the
+        // keyboard focus (WCAG 2.1.1). A focusable box needs a role and a name.
+        role="region"
+        tabIndex={0}
+        aria-label={ui.walkDiagram(text.title)}
+        className="wk-frame mt-3 overflow-x-auto rounded-lg"
+      >
         <Scene look={look} walk={walkthrough} step={step} lang={lang} svgRef={svgRef} idBase={headingId} label={ui.walkDiagram(text.title)} />
       </div>
       <p className="wk-key mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-text-dim">
