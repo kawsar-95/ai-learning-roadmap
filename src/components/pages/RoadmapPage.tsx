@@ -239,7 +239,7 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
                           {topics.map((topic, i) => (
                             <span key={topic.slug}>
                               {i > 0 && ", "}
-                              <Link href={topicHref(topic.slug, lang)} prefetch={false} className="text-accent">
+                              <Link href={topicHref(topic.slug, lang)} prefetch={false} className="text-accent underline underline-offset-2">
                                 {topic.title}
                               </Link>
                             </span>
@@ -313,7 +313,7 @@ export function RoadmapPage({ lang }: { lang: Lang }) {
 
       <p className="mt-12 text-[13px] text-text-faint">
         {ui.roadmapSource}{" "}
-        <a href={CURRICULUM_URL} target="_blank" rel="noopener noreferrer" className="text-accent">
+        <a href={CURRICULUM_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
           GitHub ↗
         </a>
       </p>

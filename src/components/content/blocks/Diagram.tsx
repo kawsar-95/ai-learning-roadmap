@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { CSSProperties } from "react";
 import type { Block } from "@/lib/content-schema";
 import { Inline } from "../Inline";
@@ -15,15 +16,23 @@ function minWidth(svg: string): number {
 }
 
 export function Diagram(block: Extract<Block, { type: "diagram" }>) {
+  // The box scrolls sideways when the diagram is wider than the screen. A box
+  // that scrolls must take the keyboard focus (WCAG 2.1.1), and a box that
+  // takes the focus needs a role and a name. The caption is the name.
+  const captionId = useId();
   return (
     <figure className="my-5 rounded-lg border border-[var(--border)] bg-[var(--bg-raised)] p-4">
       <div
+        role="region"
+        tabIndex={0}
+        aria-labelledby={block.caption ? captionId : undefined}
+        aria-label={block.caption ? undefined : "Diagram"}
         style={{ "--diagram-min": `${minWidth(block.svg)}px` } as CSSProperties}
         className="diagram-svg overflow-x-auto [&>svg]:block [&>svg]:h-auto [&>svg]:w-full [&>svg]:min-w-[var(--diagram-min)]"
         dangerouslySetInnerHTML={{ __html: block.svg }}
       />
       {block.caption && (
-        <figcaption className="mt-2.5 border-t border-dashed border-[var(--border-strong)] pt-2.5 text-[13px] italic text-[var(--text-dim)]">
+        <figcaption id={captionId} className="mt-2.5 border-t border-dashed border-[var(--border-strong)] pt-2.5 text-[13px] italic text-[var(--text-dim)]">
           <Inline html={block.caption} />
         </figcaption>
       )}

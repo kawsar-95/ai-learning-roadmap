@@ -12,6 +12,7 @@ import { UI, fmtNum, homeHref, roadmapHref } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
 import { LessonDoneButton } from "@/components/progress/RoadmapWidgets";
 import { PrevNextLinks } from "@/components/content/PrevNext";
+import { ScrollFocus } from "@/components/content/ScrollFocus";
 import { PAGE_TITLE } from "@/components/layout/PageHeader";
 import { OutlineDetails } from "@/components/navigation/OutlineDetails";
 import { SectionNav } from "@/components/navigation/SectionNav";
@@ -96,7 +97,7 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
         {lang === "bn" && (
           <p role="note" className="mt-6 mb-0 rounded-lg border border-border bg-bg-raised-2 px-4 py-3 text-[14px] leading-relaxed text-text-dim">
             {ui.lessonEnglishNote}{" "}
-            <Link href={`${homeHref(lang)}#parts`} className="text-accent">
+            <Link href={`${homeHref(lang)}#parts`} className="text-accent underline underline-offset-2">
               {ui.lessonEnglishParts} →
             </Link>
           </p>
@@ -105,6 +106,8 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
         {showOutline && <OutlineDetails items={outline} lang={lang} className="mt-8" />}
 
         <div lang="en" className="lesson-prose mt-8" dangerouslySetInnerHTML={{ __html: html }} />
+        {/* An inline formula that is wider than its line scrolls inside its own box (globals.css). */}
+        <ScrollFocus selector=".lesson-prose :not(.katex-display) > .katex" />
 
         <div className="mt-14">
           <PrevNextLinks
@@ -116,7 +119,7 @@ export async function LessonPage({ params, lang }: { params: Promise<LessonParam
 
         <p className="mt-10 text-[13px] text-text-faint">
           {ui.lessonCredit}{" "}
-          <a href={`${CURRICULUM_URL}/blob/${source.commit}/LICENSE`} target="_blank" rel="noopener noreferrer" className="text-accent">
+          <a href={`${CURRICULUM_URL}/blob/${source.commit}/LICENSE`} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
             MIT ↗
           </a>
         </p>

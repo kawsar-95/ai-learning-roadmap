@@ -60,7 +60,10 @@
   --wk-on-badge: #1a1d1f;
   --wk-people: #8a7420;
   --wk-compute: #2f6db5;
-  --wk-memory: #2c7a4f;
+  /* The Next button of a walk-through puts --wk-ink on this fill. With #2c7a4f
+     that was 4.44:1 (4.5:1 is the minimum). #2c764f gives 4.66:1, and the fill
+     stays above 3:1 against --wk-paper (3.14:1) and --wk-canvas (3.43:1). */
+  --wk-memory: #2c764f;
   --wk-data: #6a55b0;
   --wk-queue: #b0602b;
   --wk-guard: #a8426b;
@@ -256,7 +259,11 @@ html {
   border: 1px solid var(--border);
 }
 .prose-inline a {
-  color: var(--accent);
+  /* The accent alone is 4.13:1 to 4.33:1 on the tint of a callout (4.5:1 is the
+     minimum). Mixing in 15% of the text color gives 4.9:1 or better on every
+     callout over every surface in the light theme, and above 7:1 in the dark
+     theme. The citation marker below uses the same mix. */
+  color: color-mix(in srgb, var(--accent) 85%, var(--text));
   text-decoration: none;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   transition: color 0.15s, border-color 0.15s;
@@ -271,7 +278,10 @@ html {
   line-height: 0;
   border: none;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
+  /* The accent alone is 4.47:1 on this tint over --bg (4.5:1 is the minimum).
+     Mixing in 15% of the text color gives 4.9:1 or better on every surface
+     in the light theme, and leaves the dark theme above 7:1. */
+  color: color-mix(in srgb, var(--accent) 85%, var(--text));
   padding: 2px 5px;
   border-radius: 4px;
   margin: 0 1px;
@@ -310,7 +320,8 @@ html {
 .lesson-prose .lesson-math { overflow-x: auto; overflow-y: hidden; color: var(--text); }
 /* A wide inline formula (a fraction under a root, a long sum) cannot wrap.
    Let it scroll inside its own box instead of widening the page.
-   Display formulas already scroll inside .lesson-math. */
+   Display formulas already scroll inside .lesson-math. ScrollFocus.tsx gives an
+   inline box the keyboard focus when it overflows, with this same selector. */
 .lesson-prose :not(.katex-display) > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
 /* The "Type / Language / Prerequisites / Time" lines at the top of a lesson. */
 .lesson-prose .lesson-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 16px 0 0; font-size: 14px; line-height: 1.5; }
@@ -346,6 +357,21 @@ html {
   background: none;
   border: none;
   padding: 0;
+}
+/* The box scrolls and the <pre> fills it, so the global focus ring (outside the
+   <pre>) is clipped by the box and nobody sees it. The ring is drawn inside the
+   <pre> instead. The block is dark in both themes, so the ring has a fixed
+   color: #2dd4bf is 8:1 on #22272e, and the accent of the light theme is 2.7:1. */
+.code-block .shiki:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: -4px;
+}
+/* The same, for a box that clips the ring of the scroll box inside it (the
+   prompt box of the practice list). This is a plain rule and not a Tailwind
+   utility: the global :focus-visible rule has no layer, and an unlayered rule
+   beats a utility in @layer utilities whatever its specificity. */
+.focus-ring-inset:focus-visible {
+  outline-offset: -4px;
 }
 .code-block-lang {
   position: absolute;

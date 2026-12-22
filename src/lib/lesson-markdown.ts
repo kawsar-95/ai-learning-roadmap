@@ -146,18 +146,26 @@ export function renderLessonWithOutline(markdown: string, source: LessonSource):
       code({ text, lang }) {
         const kind = (lang ?? "").trim().split(/\s/)[0];
         if (kind === "math") {
-          return `<div class="lesson-math">${katex.renderToString(text, { displayMode: true, throwOnError: false })}</div>\n`;
+          return `<div class="lesson-math" tabindex="0">${katex.renderToString(text, { displayMode: true, throwOnError: false })}</div>\n`;
         }
         if (kind === "figure") {
           const href = escape(lessonUrl({ folder: source.folder }, { dir: source.dir }));
           return `<p class="lesson-figure"><a href="${href}" target="_blank" rel="noopener noreferrer">Interactive figure “${escape(text.trim())}”: open it on the curriculum site ↗</a></p>\n`;
         }
         const label = kind ? `<span class="code-block-lang">${escape(kind)}</span>` : "";
-        return `<div class="code-block">${label}<pre class="shiki"><code>${escape(text)}</code></pre></div>\n`;
+        return `<div class="code-block">${label}<pre class="shiki" tabindex="0"><code>${escape(text)}</code></pre></div>\n`;
       },
     },
   });
-  const html = marked.parse(markdown.replace(/^# .*\n+/, ""), { async: false }) as string;
+  // A table, a block of display math and a code block all scroll sideways in a
+  // narrow box. A box that scrolls must take the keyboard focus (WCAG 2.1.1),
+  // so each carries tabindex 0. The table is the only one that marked writes
+  // itself. Raw HTML in the markdown is escaped (the html renderer above), so a
+  // literal <table> in the output can only be marked's own.
+  const html = (marked.parse(markdown.replace(/^# .*\n+/, ""), { async: false }) as string).replace(
+    /<table>/g,
+    '<table tabindex="0">',
+  );
   return { html, outline };
 }
 
