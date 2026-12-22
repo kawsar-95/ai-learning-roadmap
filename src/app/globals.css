@@ -282,7 +282,7 @@ html {
 /* Curriculum lessons (src/lib/lesson-markdown.ts): HTML from markdown. */
 .lesson-prose { color: var(--text-dim); font-size: 17px; line-height: 1.75; overflow-wrap: break-word; }
 .lesson-prose > * + * { margin-top: 1em; }
-.lesson-prose h2 { margin-top: 2.2em; color: var(--text); font-family: var(--font-display); font-size: 1.6em; font-weight: 700; line-height: 1.25; }
+.lesson-prose h2 { margin-top: 2.2em; color: var(--text); font-family: var(--font-display); font-size: 1.6em; font-weight: 500; line-height: 1.25; }
 .lesson-prose h3 { margin-top: 1.8em; color: var(--text); font-size: 1.2em; font-weight: 600; line-height: 1.35; }
 .lesson-prose h4 { margin-top: 1.5em; color: var(--text); font-weight: 600; }
 .lesson-prose strong { color: var(--text); font-weight: 600; }

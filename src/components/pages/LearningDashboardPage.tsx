@@ -9,7 +9,7 @@ export function LearningDashboardPage({ lang }: { lang: Lang }) {
   const ui = UI[lang];
   const topics = buildRuntimeUltraTopics();
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16">
+    <div className="mx-auto max-w-4xl px-4 pt-12 pb-20 sm:px-6 sm:pt-16">
       <PageHeader title={ui.learningDashboardTitle} intro={ui.learningDashboardIntro} />
       <UltralearningDashboard topics={topics} lang={lang} />
     </div>

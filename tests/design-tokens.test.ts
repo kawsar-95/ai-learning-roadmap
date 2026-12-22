@@ -54,6 +54,24 @@ test("scale: letter-spacing in components is one of four values", () => {
   assert.deepEqual(bad, []);
 });
 
+test("scale: Tailwind tracking keywords are on the scale (only tracking-tight, -0.025em)", () => {
+  const bad: string[] = [];
+  for (const file of tsx) {
+    for (const [match] of readFileSync(file, "utf8").matchAll(/(?<![\w-])tracking-(?:tighter|wide|wider|widest|normal)(?![\w-])/g)) bad.push(`${rel(file)}: ${match}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test("scale: utility pages share one container width (max-w-4xl)", () => {
+  const bad: string[] = [];
+  for (const name of ["ContentsPage", "DashboardPage", "InterviewPage", "ResourcesPage", "RoadmapPage", "LearningDashboardPage"]) {
+    const file = tsx.find((p) => p.endsWith(`/pages/${name}.tsx`));
+    assert.ok(file, `${name}.tsx exists`);
+    if (!/mx-auto max-w-4xl px-4/.test(readFileSync(file, "utf8"))) bad.push(name);
+  }
+  assert.deepEqual(bad, []);
+});
+
 /** The rules of globals.css that are not part of the walk-through sketch (`.wk-`). */
 function siteRules(): { selector: string; body: string }[] {
   const rules: { selector: string; body: string }[] = [];

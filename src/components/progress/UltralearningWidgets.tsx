@@ -149,7 +149,7 @@ function QuizPanel({ topic, lang }: { topic: RuntimeUltraTopic; lang: Lang }) {
 /** The nine-step guide of a Tier 1 topic. Recall answers stay hidden until the learner opens them. */
 function GuidePanel({ topicId, guide, lang }: { topicId: string; guide: LearningGuide; lang: Lang }) {
   const ui = UI[lang];
-  const H = "m-0 mt-3 font-mono text-[12px] uppercase tracking-wide text-text-faint";
+  const H = "m-0 mt-3 font-mono text-[12px] uppercase tracking-[0.06em] text-text-faint";
   const P = "m-0 mt-1 text-[13px] leading-relaxed text-text-dim";
   const levels = [
     ["basic", ui.drillBasic],
@@ -270,7 +270,7 @@ function PathPanel({ topic, lang }: { topic: RuntimeUltraTopic; lang: Lang }) {
       )}
       {path.skips.length > 0 && (
         <>
-          <p className="m-0 mt-3 font-mono text-[12px] uppercase tracking-wide text-text-faint">{ui.pathSkipTitle}</p>
+          <p className="m-0 mt-3 font-mono text-[12px] uppercase tracking-[0.06em] text-text-faint">{ui.pathSkipTitle}</p>
           <ul className="m-0 mt-1 list-disc pl-4 text-[13px] leading-relaxed text-text-dim">
             {path.skips.map((group) => (
               <li key={group.from}>
@@ -312,7 +312,7 @@ function TopicCard({
     <div id={`topic-${topic.id}`} className="scroll-mt-20 rounded-2xl border border-border bg-bg p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">{topic.location}</p>
+          <p className="m-0 font-mono text-[12px] uppercase tracking-[0.06em] text-text-faint">{topic.location}</p>
           <h3 className="m-0 mt-1 text-[16px] font-medium text-text">{topic.title}</h3>
         </div>
         <StatusBadge status={status} lang={lang} />
@@ -521,7 +521,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
                   href={`#topic-${topic.id}`}
                   className={CARD + " block no-underline transition-colors hover:border-accent"}
                 >
-                  <p className="m-0 font-mono text-[12px] uppercase tracking-wide text-text-faint">{tierWord(lang, topic.tier)}</p>
+                  <p className="m-0 font-mono text-[12px] uppercase tracking-[0.06em] text-text-faint">{tierWord(lang, topic.tier)}</p>
                   <p className="m-0 mt-1 text-[15px] font-medium text-text">{topic.title}</p>
                   <p className="m-0 mt-2 text-[12px] leading-relaxed text-text-dim">{reason}</p>
                   <p className="m-0 mt-3 text-[12px] font-semibold text-accent">{ui.startHereGoTo}</p>
@@ -536,7 +536,7 @@ export function UltralearningDashboard({ topics, lang }: { topics: RuntimeUltraT
         <h2 id="tier-overview-heading" className={H2}>
           {ui.tierOverviewTitle}
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {([1, 2, 3, 4] as Tier[]).map((tier) => {
             const list = byTier(tier);
             const mastered = list.filter((t) => statuses[t.id] === "mastered").length;
